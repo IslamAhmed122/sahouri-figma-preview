@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Way — A 3D journey into brand growth</title>
+<meta name="description" content="The Way engineers brand behavior, builds emotional connections, and drives real growth through data, creativity, and neuromarketing science.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06100E;--txt:#ECF6F2;--mut:#8EA7A1;--line:rgba(190,240,228,.14);
+  --teal:#17B3A0;--teal2:#0C7E73;--mint:#A6EBDC;--vio:#7B5CFF;--mag:#FF4FA3;
+  --grad:linear-gradient(100deg,var(--mint),var(--teal) 35%,var(--vio) 70%,var(--mag));
+  --pad:clamp(20px,5vw,72px);
+  --fd:"Unbounded",system-ui,sans-serif;--fb:"Manrope",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:transparent;color:var(--txt);font-family:var(--fb);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--teal);color:var(--ink)}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(3,8,7,.75))}
+main,footer{position:relative;z-index:2}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#loader .lw{font-family:var(--fd);font-weight:900;font-size:clamp(34px,6vw,72px);letter-spacing:-.03em}
+#loader .bar{width:min(320px,60vw);height:2px;background:var(--line);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--grad)}
+
+/* nav */
+nav{position:fixed;top:18px;left:var(--pad);right:var(--pad);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(6,16,14,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:42px;height:22px}
+.logo b{font-family:var(--fd);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--mint);display:block;line-height:1}
+.logo small{display:block;font-family:var(--fm);font-size:7.5px;letter-spacing:.3em;color:var(--mut);margin-top:3px}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500}
+.links a{opacity:.8;transition:opacity .2s}.links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .25s,background .25s}
+.btn.pri{background:var(--mint);color:#04110f}.btn.pri:hover{transform:translateY(-2px);background:#fff}
+.btn.gh{border:1px solid rgba(236,246,242,.3)}.btn.gh:hover{background:rgba(236,246,242,.08)}
+
+/* hud */
+.hud{position:fixed;right:calc(var(--pad) - 10px);top:50%;transform:translateY(-50%);z-index:15;display:flex;gap:14px;align-items:stretch}
+.hud .track{width:2px;background:var(--line);position:relative;border-radius:2px}
+.hud .track i{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(var(--mint),var(--vio),var(--mag));transform-origin:top;transform:scaleY(0)}
+.hud ol{list-style:none;display:flex;flex-direction:column;gap:12px;text-align:right}
+.hud li{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);opacity:.45;transition:opacity .3s,color .3s}
+.hud li.on{opacity:1;color:var(--mint)}
+.coords{position:fixed;left:var(--pad);bottom:22px;z-index:15;font-family:var(--fm);font-size:11px;letter-spacing:.16em;color:var(--mut)}
+.coords b{color:var(--mint);font-weight:500}
+
+/* chapters */
+.ch{min-height:130vh;display:flex;align-items:center;padding:0 var(--pad)}
+.ch.r{justify-content:flex-end}
+.panel{max-width:520px;padding:34px 36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(11,25,23,.72),rgba(6,16,14,.5));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.panel.wide{max-width:1120px;width:100%}
+.panel h2{font-family:var(--fd);font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 16px}
+.panel p{color:#c3d6d1}
+.num{font-family:var(--fd);font-weight:900;font-size:64px;line-height:1;letter-spacing:-.04em}
+.tagl{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mint)}
+ul.dots{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:16px}
+ul.dots li{font-size:15px;color:#d4e4e0;display:flex;gap:10px;align-items:center}
+ul.dots li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.stats strong{display:block;font-family:var(--fd);font-weight:900;font-size:40px;line-height:1}
+.stats span{font-size:13px;color:var(--mut)}
+.clients{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.9}
+.clients b{color:#dfeeea;font-weight:600}
+
+/* hero */
+#top{height:100vh;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 var(--pad) 12vh;text-align:center}
+#top .eyebrow{display:flex;align-items:center;gap:14px}
+#top .eyebrow:before,#top .eyebrow:after{content:"";width:34px;height:1px;background:var(--teal)}
+#top .q{font-family:var(--fd);font-weight:300;font-size:clamp(20px,2.3vw,34px);margin:18px 0 6px}
+#top .q b{font-weight:700}
+.cycle{position:relative;height:clamp(52px,7.4vw,112px);width:100%;overflow:hidden}
+.cycle span{position:absolute;left:0;right:0;font-family:var(--fd);font-weight:900;font-size:clamp(40px,7vw,104px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+#top .cta{display:flex;gap:12px;margin-top:28px;justify-content:center;flex-wrap:wrap}
+.hint{margin-top:30px}
+.hint i{display:block;width:1px;height:40px;margin:10px auto 0;background:linear-gradient(var(--mint),transparent);animation:dr 2s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.steps{display:grid;gap:14px;margin-top:20px}
+.st{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.st .n{font-family:var(--fm);color:var(--teal);font-size:13px;padding-top:4px}
+.st h4{font-family:var(--fd);font-weight:500;font-size:18px;margin-bottom:4px}
+.st p{font-size:14.5px}
+.rcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.rc{border:1px solid var(--line);border-radius:20px;padding:24px;background:rgba(6,16,14,.4)}
+.rc .m{font-family:var(--fd);font-weight:900;font-size:clamp(42px,4vw,64px);line-height:1;white-space:nowrap}
+.rc .l{font-size:13px;color:var(--mut);margin:6px 0 16px}
+.rc q{display:block;font-size:16px;line-height:1.45;quotes:"“" "”"}
+.rc .who{margin-top:16px;font-size:13px;color:var(--mut)}.rc .who b{display:block;color:#e6f2ef}
+.inds{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:18px}
+.in{padding:13px 0;border-top:1px solid var(--line)}
+.in h4{font-family:var(--fd);font-weight:500;font-size:17px}
+.in p{font-size:13.5px;color:var(--mut)}
+#contact{min-height:150vh;justify-content:center;text-align:center}
+#contact .big{font-family:var(--fd);font-weight:900;font-size:clamp(36px,6vw,96px);line-height:.98;letter-spacing:-.04em;max-width:1150px;margin:18px auto 0}
+#contact .cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+#contact .meta{display:flex;gap:30px;justify-content:center;margin-top:30px;flex-wrap:wrap;font-weight:600}
+
+footer{background:linear-gradient(transparent,var(--ink) 18%);padding:16vh var(--pad) 28px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+footer h5{font-family:var(--fm);font-weight:500;font-size:11px;letter-spacing:.2em;color:var(--mut);margin-bottom:14px}
+footer li{list-style:none;margin:7px 0;font-weight:500}
+.fbot{display:flex;justify-content:space-between;padding-top:22px;font-size:13px;color:var(--mut)}
+
+#err{position:fixed;left:10px;bottom:10px;z-index:99;max-width:60vw;background:#300;color:#fbb;font:12px/1.4 monospace;padding:10px;white-space:pre-wrap;display:none}
+
+@media(max-width:900px){
+  .links,.hud{display:none}
+  .ch,.ch.r{justify-content:center;align-items:flex-end;padding-bottom:10vh}
+  .panel{padding:26px 22px;max-width:none;width:100%}
+  ul.dots,.inds{grid-template-columns:1fr}
+  .rcs{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .coords{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="vignette"></div>
+<div id="loader"><div class="lw">THE<span class="gt">WAY</span></div><div class="bar"><i id="lbar"></i></div><div class="mono" id="lpc">Building the way · 0%</div></div>
+<pre id="err"></pre>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7FBF5"/><stop offset="1" stop-color="#7FD9C6"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0C7E73"/><stop offset="1" stop-color="#26C4AF"/></linearGradient>
+  <symbol id="mark" viewBox="0 0 200 104">
+    <path d="M8 10 L44 10 L82 94 L46 94 Z" fill="url(#gA)"/><path d="M46 94 L82 94 L118 10 L82 10 Z" fill="url(#gB)"/>
+    <path d="M82 10 L118 10 L154 94 L118 94 Z" fill="#17B3A0"/><path d="M118 94 L154 94 L192 10 L156 10 Z" fill="url(#gA)"/>
+  </symbol></defs></svg>
+
+<nav>
+  <a href="#top" class="logo" aria-label="The Way home"><svg><use href="#mark"/></svg><span><b>THEWAY</b><small>MARKETING SOLUTIONS</small></span></a>
+  <div class="links"><a href="#services">Services</a><a href="#method">Method</a><a href="#neuro">Neuro</a><a href="#work">Results</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div>
+  <a href="#contact" class="btn pri">Get a Quote →</a>
+</nav>
+
+<div class="hud" aria-hidden="true"><ol id="hudl"><li>Start</li><li>Story</li><li>Divisions</li><li>Method</li><li>Neuro</li><li>Results</li><li>Industries</li><li>First step</li></ol><div class="track"><i id="hudf"></i></div></div>
+<div class="coords" aria-hidden="true">THE WAY · <b id="km">0.00</b> KM TRAVELLED</div>
+
+<main>
+  <section id="top" data-ch="0">
+    <div class="mono eyebrow">Full-funnel marketing &amp; brand experience partner</div>
+    <div class="q">What do you want <b>your brand</b> to become?</div>
+    <h1 class="cycle" aria-label="More visual, more trusted, more premium, more profitable, impossible to ignore">
+      <span class="gt">More visual</span><span class="gt">More trusted</span><span class="gt">More premium</span><span class="gt">More profitable</span><span class="gt">Impossible to ignore</span>
+    </h1>
+    <div class="cta"><a href="#services" class="btn pri">Enter The Way →</a><a href="#contact" class="btn gh">Talk to our team</a></div>
+    <div class="mono hint">Scroll to travel<i></i></div>
+  </section>
+
+  <section class="ch" id="about" data-ch="1" data-obj="story">
+    <div class="panel">
+      <div class="mono">( 01 ) — Our story</div>
+      <h2>We don't follow trends. <span class="gt">We create them.</span></h2>
+      <p>The way to success begins with a single step. We use neuromarketing — psychology, and the science of colors and shapes — to understand how your audience thinks, feels and decides. AI analyzes the data; people craft the feeling.</p>
+      <div class="stats"><div><strong class="gt">8+</strong><span>Years of experience</span></div><div><strong class="gt">2.5X</strong><span>Avg. growth in leads</span></div><div><strong class="gt">5</strong><span>Specialist divisions</span></div></div>
+      <div class="clients">Trusted by <b>Ministry of Defence</b> · <b>British Council</b> · <b>Burger King</b> · <b>King Saud University</b> · <b>Domino's</b> · <b>Dunkin'</b> · <b>Sadafko</b> · <b>Smart Ex</b> · <b>Lords of the Wings</b> · <b>Narcissus</b> · <b>SMI</b> · <b>Sky</b> · <b>Top Snap</b></div>
+    </div>
+  </section>
+
+  <section class="ch r" id="services" data-ch="2" data-obj="identity">
+    <div class="panel">
+      <div class="mono">( 02 ) — Division 01 of 05</div>
+      <h2>The Identity Lab</h2>
+      <p>Your brand's DNA, engineered. Strategy, identity and voice built on how people actually perceive.</p>
+      <ul class="dots"><li>Brand Strategy</li><li>Visual Identity</li><li>Brand Voice</li><li>Profile Design</li></ul>
+      <span class="tagl">Neuro Branding →</span>
+    </div>
+  </section>
+  <section class="ch" data-ch="2" data-obj="growth">
+    <div class="panel">
+      <div class="mono">Division 02 of 05</div>
+      <h2>The Growth Engine</h2>
+      <p>Always-on demand. Content, social and performance media tuned to move the numbers that matter.</p>
+      <ul class="dots"><li>Digital Marketing</li><li>Social Media</li><li>Performance Ads</li><li>SEO</li></ul>
+      <span class="tagl">Digital Marketing →</span>
+    </div>
+  </section>
+  <section class="ch r" data-ch="2" data-obj="experience">
+    <div class="panel">
+      <div class="mono">Division 03 of 05</div>
+      <h2>The Experience Division</h2>
+      <p>Spaces people walk into and remember. Booths, exhibitions, activations and gifts that carry your brand in the real world.</p>
+      <ul class="dots"><li>Booths &amp; Exhibitions</li><li>Event Marketing</li><li>Activations</li><li>Brand Spaces</li></ul>
+      <span class="tagl">Booths, Exhibitions &amp; Gifts →</span>
+    </div>
+  </section>
+  <section class="ch" data-ch="2" data-obj="visual">
+    <div class="panel">
+      <div class="mono">Division 04 of 05</div>
+      <h2>The Visual Impact Studio</h2>
+      <p>Stop-the-scroll visuals. Film, photography and motion that make people feel before they think.</p>
+      <ul class="dots"><li>Video Production</li><li>Photography</li><li>Motion Graphics</li><li>2D/3D &amp; More</li></ul>
+      <span class="tagl">Video &amp; Photography →</span>
+    </div>
+  </section>
+  <section class="ch r" data-ch="2" data-obj="domination">
+    <div class="panel">
+      <div class="mono">Division 05 of 05</div>
+      <h2>The Domination Unit</h2>
+      <p>Digital products that convert. Websites, stores, UI/UX and AI solutions built to lead the market.</p>
+      <ul class="dots"><li>Web Development</li><li>E-commerce</li><li>UI/UX Design</li><li>AI Solutions</li></ul>
+      <span class="tagl">Web &amp; Software →</span>
+    </div>
+  </section>
+
+  <section class="ch" id="method" data-ch="3" data-obj="stairs">
+    <div class="panel">
+      <div class="mono">( 03 ) — The Way Method™</div>
+      <h2>Four steps from strategy to <span class="gt">domination</span></h2>
+      <div class="steps">
+        <div class="st"><span class="n">01</span><div><h4>Attention Engineering</h4><p>We stop the scroll and capture attention with science and creativity.</p></div></div>
+        <div class="st"><span class="n">02</span><div><h4>Emotional Positioning</h4><p>We place your brand in the right spot in the customer's mind.</p></div></div>
+        <div class="st"><span class="n">03</span><div><h4>Conversion Architecture</h4><p>We turn interest into action with strategic funnels and persuasive touchpoints.</p></div></div>
+        <div class="st"><span class="n">04</span><div><h4>Market Authority</h4><p>We scale your brand into an authority that leads the market, not follows it.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch r" id="neuro" data-ch="4" data-obj="brain">
+    <div class="panel">
+      <div class="mono">( 04 ) — Neuromarketing</div>
+      <h2>We understand how people <span class="gt">think, feel, and decide.</span></h2>
+      <div class="steps">
+        <div class="st"><span class="n">N-01</span><div><h4>Attention Triggers</h4><p>We design to capture attention instantly.</p></div></div>
+        <div class="st"><span class="n">N-02</span><div><h4>Emotional Imprinting</h4><p>We create emotions that build loyalty and trust.</p></div></div>
+        <div class="st"><span class="n">N-03</span><div><h4>Memory Association</h4><p>Easy to remember, impossible to forget.</p></div></div>
+        <div class="st"><span class="n">N-04</span><div><h4>Buying Psychology</h4><p>We influence decisions with proven psychological principles.</p></div></div>
+        <div class="st"><span class="n">N-05</span><div><h4>Behavioral Insights</h4><p>We use data and behavior to predict and drive action.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="work" data-ch="5" data-obj="pillars" style="align-items:flex-end;padding-bottom:12vh">
+    <div class="panel wide">
+      <div class="mono">( 05 ) — Results</div>
+      <h2>Real brands. <span class="gt">Real impact.</span></h2>
+      <div class="rcs">
+        <div class="rc"><div class="m gt" data-c="150" data-f="+{}%">+0%</div><div class="l">Appointments</div><q>Professionalism, creativity, and measurable results.</q><div class="who"><b>Dr. Mohamed Al-Harthi</b>Head of Marketing</div></div>
+        <div class="rc"><div class="m gt" data-c="2.4" data-f="+{}X">+0X</div><div class="l">Leads</div><q>From a local brand to a multi-location success.</q><div class="who"><b>BURGERIZZR</b>CEO</div></div>
+        <div class="rc"><div class="m gt" data-c="320" data-f="+{}%">+0%</div><div class="l">In sales</div><q>The Way didn't just run ads. They built our growth engine.</q><div class="who"><b>KUUDU</b>Managing Director</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch r" id="industries" data-ch="6" data-obj="orbit">
+    <div class="panel">
+      <div class="mono">( 06 ) — Industries</div>
+      <h2>Where we play <span class="gt">to win</span></h2>
+      <div class="inds">
+        <div class="in"><h4>Hospitality</h4><p>Elevating guest experiences and direct bookings.</p></div>
+        <div class="in"><h4>Medical</h4><p>Building trust, visibility, and patient conversion.</p></div>
+        <div class="in"><h4>Construction</h4><p>Creating authority and high-value leads.</p></div>
+        <div class="in"><h4>Technology</h4><p>Positioning innovators as market leaders.</p></div>
+        <div class="in"><h4>Government</h4><p>Strategic communication and public engagement.</p></div>
+        <div class="in"><h4>Education</h4><p>Attracting students, strengthening reputation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="contact" data-ch="7" data-obj="finale">
+    <div>
+      <div class="mono">( 07 ) — Start here</div>
+      <h2 class="big">The way to success begins with a <span class="gt">single step.</span></h2>
+      <div class="cta"><a class="btn pri" href="https://wa.me/966570896180">Take the first step on WhatsApp →</a><a class="btn gh" href="mailto:info@theway.sa">info@theway.sa</a></div>
+      <div class="meta"><a href="tel:+966570896180">+966 57 089 6180</a><span>Kingdom of Saudi Arabia</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="fgrid">
+    <div><a href="#top" class="logo"><svg><use href="#mark"/></svg><span><b>THEWAY</b><small>MARKETING SOLUTIONS</small></span></a><p style="color:var(--mut);margin-top:16px;max-width:340px">We engineer brands for growth through strategy, creativity, and data intelligence.</p></div>
+    <div><h5>QUICK LINKS</h5><ul><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h5>FOLLOW</h5><ul><li><a href="https://www.instagram.com/thewayconnect">Instagram</a></li><li><a href="https://x.com/thewayconnect">X</a></li><li><a href="https://www.tiktok.com/@thewayconnect">TikTok</a></li><li><a href="https://www.linkedin.com/company/the-way-event-management-marketing-solutions/">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>Copyright © 2026 theway.sa</span><span>The way to success begins with a single step.</span></div>
+</footer>
+
+<script>
+if(/debug/.test(location.search)){const e=document.getElementById('err');const show=m=>{e.style.display='block';e.textContent+=m+'\n'};window.addEventListener('error',x=>show(x.message+' @'+x.lineno));window.addEventListener('unhandledrejection',x=>show('promise: '+(x.reason&&x.reason.message||x.reason)));}
+</script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+gsap.registerPlugin(ScrollTrigger);
+const Q=new URLSearchParams(location.search);
+const mobile=matchMedia('(max-width:900px)').matches;
+const C={ink:0x06100E,teal:0x17B3A0,teal2:0x0C7E73,mint:0xA6EBDC,vio:0x7B5CFF,mag:0xFF4FA3,white:0xE7FBF5};
+
+/* ---------- renderer / scene ---------- */
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.5));
+renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();scene.background=new THREE.Color(C.ink);scene.fog=new THREE.FogExp2(C.ink,0.028);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(mobile?62:50,innerWidth/innerHeight,0.1,260);
+scene.add(new THREE.AmbientLight(0xffffff,.25));
+const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(5,8,6);scene.add(key);
+const rim=new THREE.PointLight(C.vio,40,40,1.6);scene.add(rim);
+const rim2=new THREE.PointLight(C.teal,40,40,1.6);scene.add(rim2);
+
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),mobile?.7:.85,.55,.18);composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- the way (path) ---------- */
+const P=[new THREE.Vector3(0,.6,16),new THREE.Vector3(0,-.2,6),new THREE.Vector3(0,-.35,-2)];
+for(let i=1;i<=46;i++){P.push(new THREE.Vector3(Math.sin(i*.42)*6.5,Math.sin(i*.27)*2.6+Math.sin(i*.9)*.6,-2-i*11));}
+const curve=new THREE.CatmullRomCurve3(P,false,'centripetal');
+const LEN=curve.getLength();
+const UP=new THREE.Vector3(0,1,0);
+const frame=t=>{const p=curve.getPointAt(t),tg=curve.getTangentAt(t),side=new THREE.Vector3().crossVectors(tg,UP).normalize();return{p,tg,side}};
+
+// ribbon road
+{
+  const N=1600,W=1.15,DROP=1.05,pos=[],uv=[],col=[],idx=[];
+  const stops=[new THREE.Color(C.mint),new THREE.Color(C.teal),new THREE.Color(C.vio),new THREE.Color(C.mag),new THREE.Color(C.teal)];
+  const cAt=u=>{const f=u*(stops.length-1),i=Math.min(Math.floor(f),stops.length-2);return stops[i].clone().lerp(stops[i+1],f-i)};
+  for(let i=0;i<=N;i++){const u=i/N,{p,side}=frame(u);const b=p.clone().addScaledVector(UP,-DROP);
+    const a=b.clone().addScaledVector(side,-W),c=b.clone().addScaledVector(side,W);
+    pos.push(a.x,a.y,a.z,c.x,c.y,c.z);uv.push(0,u*LEN,1,u*LEN);const k=cAt(u);col.push(k.r,k.g,k.b,k.r,k.g,k.b);
+    if(i<N){const j=i*2;idx.push(j,j+1,j+2,j+1,j+3,j+2);}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);
+  var roadMat=new THREE.ShaderMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uTime:{value:0}},
+    vertexShader:`varying vec2 vUv;varying vec3 vC;varying float vD;void main(){vUv=uv;vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform float uTime;varying vec2 vUv;varying vec3 vC;varying float vD;void main(){float x=abs(vUv.x-.5)*2.;float edge=smoothstep(.82,.98,x)*(1.-smoothstep(.98,1.,x));
+      float dash=step(.55,fract(vUv.y*.35-uTime*.9))*(1.-smoothstep(.03,.08,x));float grid=smoothstep(.96,1.,fract(vUv.y*.5))*.35;
+      float fade=smoothstep(.5,3.5,vD)*(1.-smoothstep(45.,95.,vD));float a=(.07+edge*1.1+dash*.9+grid)*fade;gl_FragColor=vec4(vC*(.8+edge+dash*1.4),a);}`});
+  scene.add(new THREE.Mesh(g,roadMat));
+}
+
+// milestone rings
+const rings=[];
+for(let i=0;i<14;i++){const t=.05+i*.067;if(t>.97)break;const{p,tg}=frame(t);
+  const m=new THREE.Mesh(new THREE.TorusGeometry(3.4,.025,8,120),new THREE.MeshBasicMaterial({color:[C.mint,C.teal,C.vio,C.mag][i%4],transparent:true,opacity:.85}));
+  m.position.copy(p);m.lookAt(p.clone().add(tg));scene.add(m);rings.push(m);
+  const tick=new THREE.Mesh(new THREE.TorusGeometry(3.75,.012,6,120,Math.PI*.35),m.material);tick.position.copy(p);tick.lookAt(p.clone().add(tg));scene.add(tick);rings.push(tick);}
+
+// dust particles along the way
+const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+{
+  const n=mobile?1800:3600,pos=new Float32Array(n*3),col=new Float32Array(n*3),pal=[C.mint,C.teal,C.vio,C.mag,C.white].map(c=>new THREE.Color(c));
+  for(let i=0;i<n;i++){const p=curve.getPointAt(Math.random());const r=3+Math.random()*16,a=Math.random()*Math.PI*2;
+    pos.set([p.x+Math.cos(a)*r,p.y+Math.sin(a)*r*.7,p.z+(Math.random()-.5)*10],i*3);const k=pal[i%5];col.set([k.r,k.g,k.b],i*3);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:.14,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+}
+
+/* ---------- materials ---------- */
+const glossy=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,metalness:.15,roughness:.22,clearcoat:1,clearcoatRoughness:.12,...o});
+const glow=c=>new THREE.MeshBasicMaterial({color:c});
+const wire=c=>new THREE.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:.35});
+
+/* ---------- hero logo: extruded W ---------- */
+const logo=new THREE.Group();
+{
+  const bands=[[[8,10],[44,10],[82,94],[46,94]],[[46,94],[82,94],[118,10],[82,10]],[[82,10],[118,10],[154,94],[118,94]],[[118,94],[154,94],[192,10],[156,10]]];
+  const cols=[0xD8F7EF,0x0E8C7F,0x17B3A0,0xF0FFFB],s=.06;
+  bands.forEach((b,i)=>{const sh=new THREE.Shape();b.forEach(([x,y],k)=>{const X=(x-100)*s,Y=(52-y)*s;k?sh.lineTo(X,Y):sh.moveTo(X,Y)});sh.closePath();
+    const g=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:4});g.translate(0,0,-.45+(i%2?-.06:0));
+    const m=new THREE.Mesh(g,glossy(cols[i],{metalness:i%2?.35:.1,roughness:i%2?.3:.18}));m.userData.i=i;logo.add(m);});
+  const edge=new THREE.Mesh(new THREE.TorusGeometry(6.4,.02,8,160),glow(C.teal));edge.rotation.x=Math.PI/2;edge.position.y=-2.7;logo.add(edge);
+  logo.position.set(0,1.35,0);scene.add(logo);
+}
+
+/* ---------- chapter objects ---------- */
+const objs={};
+function mk(name,build){const g=new THREE.Group();build(g);scene.add(g);objs[name]=g;g.userData.spin=g.userData.spin||.25;return g;}
+mk('story',g=>{const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),glossy(C.teal2,{flatShading:true,metalness:.4}));g.add(core);
+  [2.4,3.1].forEach((r,i)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,.018,6,140),glow(i?C.vio:C.mint));o.rotation.set(1.2+i*.5,i*.6,0);g.add(o);
+    const moon=new THREE.Mesh(new THREE.SphereGeometry(.16,20,20),glow(i?C.mag:C.mint));moon.position.x=r;o.add(moon);});g.userData.rings=true;});
+mk('identity',g=>{g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,0),glossy(C.mint,{flatShading:true})));const s=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,1),wire(C.teal));g.add(s);
+  const dna=new THREE.Group();for(let i=0;i<26;i++){const a=i*.55,y=-2.4+i*.19;[0,Math.PI].forEach((o,k)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.07,10,10),glow(k?C.vio:C.mint));b.position.set(Math.cos(a+o)*2.7,y,Math.sin(a+o)*2.7);dna.add(b)})}g.add(dna);});
+mk('growth',g=>{for(let i=0;i<5;i++){const h=.6+i*.55;const b=new THREE.Mesh(new THREE.BoxGeometry(.55,h,.55),glossy(i==4?C.mint:C.teal,{metalness:.3}));b.position.set(-1.6+i*.8,-1.6+h/2,0);g.add(b);
+    const cap=new THREE.Mesh(new THREE.BoxGeometry(.58,.05,.58),glow(i==4?C.mag:C.mint));cap.position.set(b.position.x,-1.6+h+.03,0);g.add(cap);}
+  const pts=[[-1.6,-.6],[-.8,-.1],[0,.2],[.8,.9],[1.6,1.9]].map(([x,y])=>new THREE.Vector3(x,y+.4,.6));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.035,8),glow(C.mag)));
+  const head=new THREE.Mesh(new THREE.ConeGeometry(.16,.4,16),glow(C.mag));head.position.copy(pts[4]);head.rotation.z=-.7;g.add(head);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.06,64),glossy(0x0B1917,{metalness:.6}));base.position.y=-1.65;g.add(base);g.userData.spin=.15;});
+mk('experience',g=>{const k=new THREE.Mesh(new THREE.TorusKnotGeometry(1.15,.34,200,32,2,3),glossy(C.vio,{metalness:.35,roughness:.15,iridescence:.8}));g.add(k);
+  const fl=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,.05,64),glossy(0x0B1917,{metalness:.6}));fl.position.y=-2;g.add(fl);
+  for(let i=0;i<3;i++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,4.2,6),glow(C.mag));const a=i/3*Math.PI*2;sp.position.set(Math.cos(a)*2.2,.1,Math.sin(a)*2.2);g.add(sp);}});
+mk('visual',g=>{const body=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.45,1.6,64,1,true),glossy(0x111a19,{metalness:.8,roughness:.25,side:THREE.DoubleSide}));body.rotation.x=Math.PI/2;g.add(body);
+  [1.32,1.08,.84].forEach((r,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.06,12,90),i==1?glow(C.mag):glossy(0x2a3a38,{metalness:.9}));t.position.z=.8-i*.12;g.add(t)});
+  const lens=new THREE.Mesh(new THREE.SphereGeometry(.85,48,48,0,Math.PI*2,0,Math.PI/2.4),glossy(0x0a0f1f,{metalness:.1,roughness:.02,iridescence:1,iridescenceIOR:1.8}));lens.rotation.x=Math.PI/2;lens.position.z=.45;g.add(lens);
+  const iris=new THREE.Mesh(new THREE.CircleGeometry(.28,40),glow(C.vio));iris.position.z=.55;g.add(iris);g.userData.face=true;});
+mk('domination',g=>{const geo=new THREE.BoxGeometry(.34,.34,.34);const n=4;let c=0;const im=new THREE.InstancedMesh(geo,glossy(C.teal,{metalness:.35}),120);const d=new THREE.Object3D();
+  for(let l=0;l<n;l++){const s=n-l;for(let x=0;x<s;x++)for(let z=0;z<s;z++){d.position.set((x-(s-1)/2)*.4,-1.4+l*.4,(z-(s-1)/2)*.4);d.updateMatrix();im.setMatrixAt(c++,d.matrix);}}im.count=c;g.add(im);
+  const top=new THREE.Mesh(new THREE.OctahedronGeometry(.42),glow(C.mint));top.position.y=.55;g.add(top);
+  const crown=new THREE.Mesh(new THREE.TorusGeometry(1.9,.02,6,120),glow(C.vio));crown.rotation.x=Math.PI/2;crown.position.y=-1.55;g.add(crown);});
+mk('stairs',g=>{for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(1.5,.35,1.1),glossy(i==3?C.mint:0x123230,{metalness:.4}));s.position.set(-1.6+i*1.05,-1.5+i*.7,0);g.add(s);
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(s.geometry),new THREE.LineBasicMaterial({color:[C.mint,C.teal,C.vio,C.mag][i]}));e.position.copy(s.position);g.add(e);}
+  const flag=new THREE.Mesh(new THREE.SphereGeometry(.22,24,24),glow(C.mag));flag.position.set(1.55,.9,0);g.add(flag);g.userData.spin=.12;});
+mk('brain',g=>{const n=mobile?520:900,pts=[];
+  for(let i=0;i<n;i++){const h=i%2?1:-1;const u=Math.random()*Math.PI*2,v=Math.acos(2*Math.random()-1);const r=1+Math.sin(u*5)*.06+Math.sin(v*7)*.05;
+    pts.push(new THREE.Vector3(h*.12+Math.sin(v)*Math.cos(u)*1.15*r*(h>0?1:1)+h*.95*Math.abs(Math.sin(v)*Math.cos(u))*.15,Math.cos(v)*1.25*r,Math.sin(v)*Math.sin(u)*1.6*r).multiplyScalar(1.25).add(new THREE.Vector3(h*.55,0,0)));}
+  const pg=new THREE.BufferGeometry().setFromPoints(pts);const cols=new Float32Array(n*3);pts.forEach((p,i)=>{const k=new THREE.Color(C.mint).lerp(new THREE.Color(C.mag),(p.y+1.6)/3.2);cols.set([k.r,k.g,k.b],i*3)});pg.setAttribute('color',new THREE.BufferAttribute(cols,3));
+  g.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.13,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+  const lp=[];for(let i=0;i<n;i++){let best=[];for(let j=0;j<n;j++){if(i==j)continue;const d=pts[i].distanceToSquared(pts[j]);if(d<.22)best.push([d,j])}best.sort((a,b)=>a[0]-b[0]);best.slice(0,2).forEach(([,j])=>lp.push(pts[i],pts[j]))}
+  g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lp),new THREE.LineBasicMaterial({color:C.vio,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false})));
+  g.userData.spin=.18;});
+mk('pillars',g=>{[[1.5,C.teal],[2.4,C.vio],[3.2,C.mag]].forEach(([h,c],i)=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,h,40),glossy(c,{transmission:.6,thickness:1,roughness:.1,metalness:0}));p.position.set(-1.4+i*1.4,-1.6+h/2,0);g.add(p);
+    const t=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.06,40),glow(c));t.position.set(p.position.x,-1.6+h,0);g.add(t);});
+  const fl=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.05,64),glossy(0x0B1917,{metalness:.6}));fl.position.y=-1.62;g.add(fl);g.userData.spin=.14;});
+mk('orbit',g=>{const hub=new THREE.Mesh(new THREE.SphereGeometry(.7,48,48),glossy(C.teal,{metalness:.4}));g.add(hub);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,.015,6,160),glow(C.mint));ring.rotation.x=Math.PI/2.3;g.add(ring);
+  const pl=new THREE.Group();pl.rotation.x=Math.PI/2.3-Math.PI/2;[C.mint,C.teal,C.vio,C.mag,C.white,C.vio].forEach((c,i)=>{const a=i/6*Math.PI*2;const s=new THREE.Mesh(new THREE.SphereGeometry(.2,24,24),glossy(c,{emissive:c,emissiveIntensity:.6}));s.position.set(Math.cos(a)*2.2,0,Math.sin(a)*2.2);pl.add(s)});g.add(pl);g.userData.orb=pl;g.userData.spin=.08;});
+mk('finale',g=>{const l=logo.clone();l.scale.setScalar(.55);l.position.set(0,.6,0);g.add(l);
+  const step=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.12,80),glossy(0x0e2a27,{metalness:.5}));step.position.y=-1.5;g.add(step);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(2.25,.05,10,160),glow(C.mint));halo.rotation.x=Math.PI/2;halo.position.y=-1.43;g.add(halo);g.userData.spin=.2;});
+
+/* ---------- layout: map sections to positions on the way ---------- */
+const secs=[...document.querySelectorAll('section[data-ch]')];
+const AHEAD=.026;let maxScroll=1;
+function layout(){
+  maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  secs.forEach(s=>{const name=s.dataset.obj;if(!name)return;const o=objs[name];
+    const mid=s.offsetTop+s.offsetHeight/2-innerHeight/2;const t=Math.min(.985,Math.max(0,mid/maxScroll)+AHEAD);
+    const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?2.9:-2.9));
+    o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?1.3:(name=='pillars'?1.9:.25));o.userData.t=t;
+    if(name=='finale')o.position.addScaledVector(UP,1.4);
+    if(mobile)o.scale.setScalar(.72);});
+}
+
+/* ---------- scroll + pointer ---------- */
+let target=0,cur=Q.has('p')?+Q.get('p'):0;const ptr={x:0,y:0},pt={x:0,y:0};
+const readScroll=()=>{target=Q.has('p')?+Q.get('p'):scrollY/maxScroll};
+addEventListener('scroll',readScroll,{passive:true});
+addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY/innerHeight-.5});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);layout();readScroll();ScrollTrigger.refresh()});
+
+const hudLis=[...document.querySelectorAll('#hudl li')],hudf=document.getElementById('hudf'),km=document.getElementById('km');
+const clock=new THREE.Clock();const look=new THREE.Vector3(),tmp=new THREE.Vector3();
+function tick(){
+  const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;
+  cur+=(target-cur)*(1-Math.pow(.0009,dt));const t=Math.min(Math.max(cur,0),.995);
+  pt.x+=(ptr.x-pt.x)*.05;pt.y+=(ptr.y-pt.y)*.05;
+  const{p,side}=frame(t);camera.position.copy(p).addScaledVector(side,pt.x*.9).addScaledVector(UP,-pt.y*.6);
+  look.copy(curve.getPointAt(Math.min(t+.018,1))).addScaledVector(UP,.15);camera.lookAt(look);
+  camera.rotateZ(-curve.getTangentAt(t).x*.12);
+  rim.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,-4).addScaledVector(UP,3);
+  rim2.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,4).addScaledVector(UP,-1);
+  roadMat.uniforms.uTime.value=T;
+  // hero logo
+  const h=Math.min(t/.035,1);logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=1.35+Math.sin(T*.8)*.08+h*2.2;
+  for(const k in objs){const o=objs[k];o.rotation.y+=dt*o.userData.spin;if(o.userData.orb)o.userData.orb.rotation.y-=dt*.5;
+    if(o.userData.face){o.lookAt(camera.position);o.rotateY(Math.sin(T*.7)*.35)}
+    const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1)*(.55+.45*Math.max(0,1-d/.06));o.scale.setScalar(s);o.visible=d<.12;}
+  rings.forEach((r,i)=>r.rotation.z+=dt*(i%2?.2:-.15));
+  hudf.style.transform=`scaleY(${t})`;km.textContent=(t*LEN/100).toFixed(2);
+  composer.render();requestAnimationFrame(tick);
+}
+
+/* ---------- HTML motion ---------- */
+const words=gsap.utils.toArray('.cycle span');gsap.set(words,{yPercent:110,opacity:0});
+const cyc=gsap.timeline({repeat:-1});words.forEach(w=>cyc.to(w,{yPercent:0,opacity:1,duration:.7,ease:'expo.out'}).to(w,{yPercent:-110,opacity:0,duration:.6,ease:'expo.in'},'+=1.5'));
+gsap.utils.toArray('.panel').forEach(p=>gsap.from(p,{y:80,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 85%',toggleActions:'play none none reverse'}}));
+secs.forEach(s=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:e=>{if(e.isActive)hudLis.forEach((l,i)=>l.classList.toggle('on',i==+s.dataset.ch))}}));
+document.querySelectorAll('[data-c]').forEach(el=>{const v=+el.dataset.c,f=el.dataset.f,o={n:0};
+  ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{n:v,duration:2,ease:'power3.out',onUpdate:()=>el.textContent=f.replace('{}',v%1?o.n.toFixed(1):Math.round(o.n))})})});
+gsap.from('#contact .big',{y:60,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#contact',start:'top 60%'}});
+
+/* ---------- boot ---------- */
+const lbar=document.getElementById('lbar'),lpc=document.getElementById('lpc');const L={v:0};
+renderer.compile(scene,camera);layout();readScroll();
+gsap.to(L,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>{lbar.style.width=L.v+'%';lpc.textContent='Building the way · '+Math.round(L.v)+'%'},onComplete:()=>{
+  gsap.to('#loader',{opacity:0,duration:.7,onComplete:()=>document.getElementById('loader').remove()});
+  logo.children.forEach((m,i)=>{if(m.userData.i===undefined)return;gsap.from(m.position,{x:(i-1.5)*6,y:i%2?-5:5,z:-8,duration:1.8,ease:'expo.out',delay:.1*i});gsap.from(m.rotation,{z:(i%2?1:-1)*1.2,y:1.5,duration:1.8,ease:'expo.out',delay:.1*i});});
+  gsap.from('#top>*',{y:40,opacity:0,stagger:.1,duration:1,ease:'expo.out',delay:.5});}});
+document.fonts.ready.then(()=>{layout();readScroll();ScrollTrigger.refresh()});
+tick();
+</script>
+</body>
+</html>
