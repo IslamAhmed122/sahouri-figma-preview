@@ -1,443 +1,441 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sahouri Insurance · Option 4</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahouri · Editorial concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b2850;--deep:#061a38;--g:#3eb444;--g1:#1f7f37;--g2:#8ef0a0;--bg:#fff;--soft:#f4f6f9;--line:#e3e8ef;--mut:#5b6678}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--deep);font:400 16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--paper:#f3f1ec;--paper2:#ebe8e1;--ink:#0b2850;--deep:#061a38;--g:#3eb444;--gd:#1f7f37;--g2:#8ef0a0;--mut:#5b6470;--line:rgba(11,40,80,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Montserrat,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.w{max-width:1280px;margin:0 auto;padding:0 40px}
-.s{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400}
-.eb{display:inline-flex;align-items:center;gap:10px;font:700 12px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--g1)}
-.eb:before{content:"";width:22px;height:2px;border-radius:2px;background:var(--g)}
-.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 10px 0 24px;border-radius:99px;font:600 15px Montserrat;background:var(--ink);color:#fff;white-space:nowrap}
-.btn i{width:36px;height:36px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal}
-.btn.g{background:var(--g)}.btn.g i{background:#fff;color:var(--g1)}
-.btn.wh{background:#fff;color:var(--ink)}
-.lk{font:600 15px Montserrat;color:var(--ink);border-bottom:2px solid var(--g);padding-bottom:3px}
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
-.logo{display:flex;align-items:center;gap:10px}.logo svg{width:38px;height:38px}
-.logo span{font:800 20px/1 Montserrat;letter-spacing:.02em;color:var(--ink)}.logo small{display:block;font:600 8.5px Montserrat;letter-spacing:.32em;margin-top:4px}
-nav{display:flex;gap:30px;font:500 15px Montserrat}nav a{color:#24324a}
-.hr{display:flex;align-items:center;gap:22px}.hr .cl{font:600 14px Montserrat;display:flex;align-items:center;gap:8px}
-.hr .cl:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g)}
-.mb{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;flex-direction:column;gap:6px;align-items:center;justify-content:center}.mb i{width:18px;height:2px;background:var(--ink);border-radius:2px}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}
+em.s{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.dm{display:inline-block;width:9px;height:9px;background:var(--g);rotate:45deg;flex:none}
+.eb{display:flex;align-items:center;gap:12px;font:700 11px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--gd)}
+.eb b{font-weight:700;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 10px 0 26px;border-radius:99px;font:600 15px Montserrat;background:var(--ink);color:#fff}
+.btn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;font-style:normal}
+.btn.g{background:var(--g)}.btn.g i{background:#fff;color:var(--gd)}
+.btn.l{background:none;color:var(--ink);padding:0 4px;height:auto;border-bottom:2px solid var(--ink);border-radius:0;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px/1 Montserrat;letter-spacing:.02em}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font:600 7.5px Montserrat;letter-spacing:.42em;margin-top:4px}
+/* top bar */
+.util{border-bottom:1px solid var(--line);font:600 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.util .w{display:flex;justify-content:space-between;height:40px;align-items:center}
+.util span{display:flex;align-items:center;gap:10px}
+header .w{display:flex;align-items:center;justify-content:space-between;height:92px}
+nav.m{display:flex;gap:6px;padding:6px;border-radius:99px;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(11,40,80,.3)}
+nav.m a{font:600 14px Montserrat;padding:10px 18px;border-radius:99px}
+nav.m a:first-child{background:var(--paper)}
+.hr{display:flex;align-items:center;gap:22px;font:600 14px Montserrat}
+.hr .btn{height:48px;font-size:14px}.hr .btn i{width:32px;height:32px}
 /* hero */
-.hero{padding:70px 0 90px}
-.hero .gr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
-h1{font:800 70px/1.02 Montserrat;letter-spacing:-.045em;margin:26px 0 30px;color:var(--ink)}
-h1 .s{color:var(--g1);letter-spacing:-.02em;font-size:1.04em}
-.lead{font:400 20px/1.6 "Source Serif 4",Georgia,serif;color:#2c3a50;max-width:560px;margin:0 0 36px}
-.ctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.trust{display:flex;gap:26px;margin-top:46px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
-.trust div{font:500 13px/1.4 Montserrat;color:var(--mut)}.trust b{display:block;font:800 20px Montserrat;color:var(--ink);letter-spacing:-.02em}
-.pick{background:var(--soft);border-radius:32px;padding:30px;margin-top:8px}
-.pick .q{font:700 13px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chips span{font:600 14px Montserrat;padding:11px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
-.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.res{background:var(--deep);color:#fff;border-radius:24px;padding:30px;position:relative;overflow:hidden}
-.res:after{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(142,240,160,.28),rgba(142,240,160,0) 70%)}
-.res .k{font:700 12px Montserrat;letter-spacing:.16em;color:var(--g2);text-transform:uppercase}
-.res h3{font:700 28px/1.15 Montserrat;letter-spacing:-.02em;margin:14px 0 14px}.res h3 .s{color:var(--g2)}
-.res p{font-size:14.5px;color:rgba(255,255,255,.75);margin:0 0 22px}
-.res .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
-.res .row span{font:600 13px Montserrat;color:rgba(255,255,255,.75)}
-.res .row a{font:700 15px Montserrat;display:flex;gap:10px;align-items:center}.res .row a i{width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal}
-.pick .alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.pick .alt div{background:#fff;border-radius:18px;padding:16px 18px;font:700 15px Montserrat;color:var(--ink);display:flex;flex-direction:column;gap:2px}
-.pick .alt small{font:500 12px Montserrat;color:var(--mut)}
-/* numbers */
-.num{background:var(--deep);color:#fff;padding:90px 0}
-.num .hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
-.num h2{color:#fff;font:800 48px/1.05 Montserrat;letter-spacing:-.03em;margin:14px 0 0}.num h2 .s{color:var(--g2)}
-.num .eb{color:var(--g2)}.num .eb:before{background:var(--g2)}
-.num .hd p{max-width:380px;color:rgba(255,255,255,.7);margin:0;font:400 17px/1.6 "Source Serif 4",serif}
-.ng{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.14)}
-.ng div{padding:34px 30px 34px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.ng div:not(:nth-child(3n+1)){padding-left:30px;border-left:1px solid rgba(255,255,255,.14)}
-.ng b{display:block;font:800 72px/1 Montserrat;letter-spacing:-.05em}.ng b sup{font-size:.4em;color:var(--g2);vertical-align:top;margin-left:4px}
-.ng span{display:block;margin-top:12px;color:rgba(255,255,255,.7);font-size:15px}
+.hero{position:relative;padding:40px 0 0}
+.hero .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center}
+h1{font:800 clamp(56px,8.4vw,128px)/.92 Montserrat;letter-spacing:-.045em;margin:26px 0 34px}
+h1 .l2{display:block;font-weight:300;letter-spacing:-.04em;font-size:.6em;margin:.14em 0 .08em;white-space:nowrap}
+h1 em.s{color:var(--gd);font-size:1.04em;letter-spacing:-.03em}
+.hero p.lead{font:400 19px/1.6 "Source Serif 4",Georgia,serif;color:#2f3a48;max-width:520px;margin:0 0 34px}
+.ctas{display:flex;gap:30px;align-items:center}
+.dia{position:relative;aspect-ratio:1;width:92%;max-width:540px;justify-self:end;margin-right:2%}
+.dia .f{position:absolute;inset:8%;rotate:45deg;border-radius:46px;overflow:hidden;box-shadow:0 60px 100px -50px rgba(6,26,56,.7)}
+.dia .f img{position:absolute;inset:-21%;width:142%;height:142%;object-fit:cover;rotate:-45deg}
+.dia .f:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(6,26,56,0) 40%,rgba(6,26,56,.55))}
+.dia .o{position:absolute;inset:0;rotate:45deg;border:1.5px solid var(--ink);border-radius:56px;opacity:.14}
+.dia .tag{position:absolute;left:-2%;bottom:16%;background:#fff;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 30px 50px -30px rgba(11,40,80,.55)}
+.dia .tag .sq{width:44px;height:44px;border-radius:12px;rotate:45deg;background:var(--g);display:grid;place-items:center}
+.dia .tag .sq span{rotate:-45deg;color:#fff;font:800 13px Montserrat}
+.dia .tag b{display:block;font:700 15px/1.2 Montserrat}.dia .tag small{font-size:12px;color:var(--mut)}
+.dia .mini{position:absolute;right:2%;top:6%;width:96px;height:96px;rotate:45deg;border-radius:22px;background:var(--ink);display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(6,26,56,.8)}
+.dia .mini span{rotate:-45deg;color:#fff;text-align:center;font:800 22px/1 Montserrat}.dia .mini small{display:block;font:600 8.5px Montserrat;letter-spacing:.12em;color:var(--g2);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:70px}
+.stats div{padding:26px 26px 30px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:800 46px/1 Montserrat;letter-spacing:-.04em}
+.stats b sup{font-size:.5em;color:var(--g)}
+.stats span{font-size:13px;color:var(--mut)}
+/* partners */
+.part{background:var(--ink);color:#fff;overflow:hidden;padding:30px 0}
+.part .row{padding-left:40px;display:flex;gap:56px;align-items:center;white-space:nowrap;font:700 30px Montserrat;letter-spacing:-.02em}
+.part .row span{display:flex;align-items:center;gap:56px}
+.part .row span:after{content:"";width:10px;height:10px;background:var(--g);rotate:45deg}
+.part .row .o{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.part .lab{font:700 11px Montserrat;letter-spacing:.2em;color:var(--g2)}
 /* sections */
-.pad{padding:120px 0}
-h2{font:800 56px/1.02 Montserrat;letter-spacing:-.035em;margin:18px 0 22px;color:var(--ink)}h2 .s{color:var(--g1)}
-.intro{font:400 19px/1.65 "Source Serif 4",serif;color:#2c3a50;max-width:560px;margin:0}
-/* cost */
-.cost .gr{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
-.ice{border-radius:32px;overflow:hidden;border:1px solid var(--line)}
-.ice .top{background:var(--soft);padding:30px 32px 34px}
-.ice .top b{font:800 22px Montserrat;color:var(--ink)}.ice .top p{margin:6px 0 0;color:var(--mut);font-size:15px}
-.ice .wl{position:relative;height:0;border-top:2px dashed var(--g)}
-.ice .wl span{position:absolute;left:32px;top:-15px;background:var(--g);color:#fff;font:700 12px Montserrat;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:99px}
-.ice .bot{background:linear-gradient(180deg,#0b2850,#061a38);color:#fff;padding:40px 32px 30px}
-.ice .bot b{font:800 22px Montserrat}.ice .bot>p{margin:6px 0 18px;color:rgba(255,255,255,.7);font-size:15px}
-.ice ul{list-style:none;margin:0;padding:0;columns:2;column-gap:26px}
-.ice li{break-inside:avoid;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font:500 14px Montserrat;display:flex;gap:10px;align-items:center}
-.ice li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g2);flex:none}
-.ice small{display:block;margin-top:18px;font-size:12px;color:rgba(255,255,255,.5)}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
-.three div{padding:24px 24px 0 0}.three div+div{padding-left:24px;border-left:1px solid var(--line)}
-.three b{font:700 17px Montserrat;color:var(--ink)}.three p{margin:6px 0 0;font-size:14px;color:var(--mut)}
-/* consulting */
-.cons{background:var(--soft)}
-.cons .hd{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
-.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cg div{background:#fff;border-radius:26px;padding:30px 26px 28px;min-height:300px;display:flex;flex-direction:column}
-.cg .n{font:800 15px Montserrat;color:var(--g1);background:#eaf7ec;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
-.cg h3{font:800 24px/1.1 Montserrat;letter-spacing:-.02em;margin:auto 0 16px;color:var(--ink);padding-top:60px}
-.cg ul{list-style:none;margin:0;padding:0;min-height:124px}.cg li{font-size:14px;color:var(--mut);padding:7px 0;border-top:1px solid var(--line)}
-.cg div:nth-child(4){background:var(--ink)}.cg div:nth-child(4) h3{color:#fff}.cg div:nth-child(4) li{color:rgba(255,255,255,.72);border-color:rgba(255,255,255,.14)}.cg div:nth-child(4) .n{background:var(--g);color:#fff}
-/* practices index */
-.idx .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px}
-.ix{border-top:2px solid var(--ink)}
-.ix a{display:grid;grid-template-columns:70px 1.1fr 1.3fr 54px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
-.ix .n{font:700 14px Montserrat;color:var(--mut)}
-.ix h3{font:800 40px/1 Montserrat;letter-spacing:-.03em;margin:0;color:var(--ink);display:flex;align-items:center;gap:14px}
-.ix h3 em{font:700 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--g);padding:6px 11px;border-radius:99px;font-style:normal}
-.ix p{margin:0;font-size:15px;color:var(--mut)}
-.ix .ar{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--ink)}
-.ix a.on{background:var(--soft);border-radius:26px;padding:30px 26px;border-bottom-color:transparent;margin:0 -26px}
-.ix a.on .ar{background:var(--ink);color:#fff;border-color:var(--ink)}
-/* story */
-.story{background:#e9fbee;padding:110px 0}
-.story .gr{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end;margin-bottom:70px}
-.story p{font:400 18px/1.7 "Source Serif 4",serif;color:#24324a;margin:0}
-.tl{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.tl:before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--g),var(--g1))}
-.tl div{position:relative;padding-right:30px}
-.tl i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--g);margin-bottom:26px}
-.tl div:last-child i{background:var(--g);border-color:var(--ink)}
-.tl b{display:block;font:800 46px/1 Montserrat;letter-spacing:-.04em;color:var(--ink)}
-.tl strong{display:block;font:700 14px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--g1);margin:12px 0 8px}
-.tl span{font-size:14.5px;color:#3a475c}
-/* client services */
-.svc .hd{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
-.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pg>div{border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column}
-.pg .ic{width:52px;height:52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin-bottom:28px}
-.pg .ic svg{width:24px;height:24px}
-.pg h3{font:800 22px Montserrat;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
-.pg p{font-size:14.5px;color:var(--mut);margin:0 0 18px}
-.pg ul{list-style:none;margin:0 0 24px;padding:0}.pg li{font-size:14px;padding:8px 0;border-top:1px solid var(--line);color:#2c3a50;display:flex;gap:10px;align-items:center}
-.pg li:before{content:"✓";color:var(--g);font-weight:800}
-.pg .b{margin-top:auto;font:700 14px Montserrat;display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:99px;padding:8px 8px 8px 20px}
-.pg .b i{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal}
-.pg>div:first-child{background:var(--ink);border-color:var(--ink)}.pg>div:first-child h3{color:#fff}.pg>div:first-child p,.pg>div:first-child li{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.14)}.pg>div:first-child .ic{background:rgba(255,255,255,.1)}.pg>div:first-child .b{background:var(--g);color:#fff}.pg>div:first-child .b i{background:#fff;color:var(--g1)}
-.sec{margin-top:16px;display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:20px;padding:18px 24px;font-size:14px;color:#2c3a50}
-.sec b{font:700 14px Montserrat;color:var(--ink);white-space:nowrap}
+section.pad{padding:130px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+h2{font:800 clamp(40px,5vw,76px)/.98 Montserrat;letter-spacing:-.04em;margin:18px 0 0}
+h2 em.s{color:var(--gd)}
+.sh p{font:400 18px/1.6 "Source Serif 4",serif;color:#3b4652;margin:0;max-width:470px;justify-self:end}
+/* practices accordion */
+.acc{display:flex;gap:12px;height:560px}
+.acc .p{position:relative;flex:1;border-radius:26px;background:#fff;border:1px solid var(--line);overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.acc .p .n{font:700 12px Montserrat;letter-spacing:.16em;color:var(--mut)}
+.acc .p .vt{writing-mode:vertical-rl;rotate:180deg;font:800 30px Montserrat;letter-spacing:-.02em;white-space:nowrap}
+.acc .p .pl{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+.acc .p.on{flex:3.6;background:var(--deep);color:#fff;border:0}
+.acc .p.on .bg{position:absolute;inset:0;background:url(americas.jpg) center/cover;opacity:.55}
+.acc .p.on .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,56,.2),rgba(6,26,56,.95) 75%)}
+.acc .p.on>*{position:relative}
+.acc .p.on .n{color:var(--g2)}
+.acc .p.on .pl{display:none}
+.acc .p.on h3{font:800 44px/1 Montserrat;letter-spacing:-.03em;margin:0 0 14px}
+.acc .p.on p{font-size:15px;color:rgba(255,255,255,.8);max-width:460px;margin:0 0 20px}
+.acc .p.on ul{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.acc .p.on li{font:600 12px Montserrat;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.acc .p:nth-child(3){background:#eaf7ec;border-color:#cfeed4}
+.acc .p:nth-child(5){background:#e7eef8;border-color:#d3e0f1}
+.acc .p.g{background:var(--g);color:#fff;border:0}.acc .p.g .n{color:#eaffef}.acc .p.g .pl{border-color:rgba(255,255,255,.5)}
+/* apart */
+.apart{background:var(--paper2)}
+.apart .big{font:400 clamp(44px,6.4vw,104px)/1 "Source Serif 4",serif;letter-spacing:-.03em;margin:22px 0 60px}
+.apart .big b{font:800 1em Montserrat;letter-spacing:-.05em;font-style:normal}
+.apart .big em{color:var(--gd)}
+.ap{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:40px}
+.ap p{margin:0;color:#3b4652;font-size:15px}
+.ap h4{font:700 13px Montserrat;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.quote{background:#fff;border-radius:26px;padding:34px;box-shadow:0 30px 60px -40px rgba(11,40,80,.5)}
+.quote q{display:block;font:italic 400 21px/1.5 "Source Serif 4",serif;quotes:none;margin-bottom:22px}
+.quote .who{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.quote .who b{display:block;color:var(--ink);font-size:14px}
+.quote .av{width:42px;height:42px;rotate:45deg;border-radius:10px;background:var(--ink);display:grid;place-items:center}.quote .av span{rotate:-45deg;color:#fff;font:800 13px Montserrat}
+/* process */
+.proc{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.proc .stick h2{margin-bottom:26px}
+.proc .stick p{font:400 18px/1.6 "Source Serif 4",serif;color:#3b4652;max-width:420px}
+.step{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:34px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .k{width:62px;height:62px;rotate:45deg;border-radius:16px;border:1.5px solid var(--ink);display:grid;place-items:center;margin:8px}
+.step .k span{rotate:-45deg;font:800 18px Montserrat}
+.step:first-child .k{background:var(--ink);color:#fff}
+.step h3{font:700 28px/1.15 Montserrat;letter-spacing:-.02em;margin:0 0 10px}
+.step p{margin:0;color:#3b4652;font-size:15.5px;max-width:520px}
 /* team */
-.team{padding:0 0 120px}
-.tg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
-.tg .ph{aspect-ratio:3/4;border-radius:24px;background:linear-gradient(160deg,#eef2f7,#dfe6ef);display:grid;place-items:center;font:800 30px Montserrat;color:#9aa8bb;margin-bottom:14px}
-.tg b{display:block;font:700 15px Montserrat;color:var(--ink)}.tg span{font-size:13px;color:var(--mut)}
-/* cta */
-.cta{background:var(--g);color:#fff;border-radius:44px;margin:0 40px 40px;padding:100px 40px;text-align:center;position:relative;overflow:hidden}
-.cta:before,.cta:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
-.cta:before{width:700px;height:700px;left:-260px;top:-330px}.cta:after{width:560px;height:560px;right:-200px;bottom:-320px}
-.cta h2{color:#fff;font-size:72px;max-width:900px;margin:18px auto 22px}.cta h2 .s{color:var(--deep)}
-.cta .eb{color:#fff}.cta .eb:before{background:#fff}
-.cta p{font:400 19px/1.6 "Source Serif 4",serif;max-width:600px;margin:0 auto 36px;color:rgba(255,255,255,.9)}
-.cta .ctas{justify-content:center}.cta .lk{color:#fff;border-color:#fff}
-.cta .ct{margin-top:34px;font:600 15px Montserrat;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
-/* footer */
-footer{background:var(--deep);color:#fff;padding:80px 0 30px}
-footer .logo span{color:#fff}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-.fg p{color:rgba(255,255,255,.6);font-size:14px;max-width:320px}.fg .ab{font:italic 400 19px "Source Serif 4",serif;color:var(--g2)}
-.fg h4{font:700 12px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:var(--g2);margin:6px 0 16px}
-.fg ul{list-style:none;margin:0;padding:0}.fg li{font-size:14px;color:rgba(255,255,255,.72);padding:5px 0}
-.fb{display:flex;justify-content:space-between;gap:20px;margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,255,255,.5);flex-wrap:wrap}
-.note{text-align:center;font-size:12px;color:rgba(255,255,255,.4);margin-top:22px}
-/* responsive */
-@media (max-width:1100px){nav,.hr .cl{display:none}.mb{display:flex}
- .hero .gr,.cost .gr,.cons .hd,.story .gr,.svc .hd{grid-template-columns:minmax(0,1fr);gap:40px}
- h1{font-size:72px}h2{font-size:44px}.cg{grid-template-columns:1fr 1fr}.pg{grid-template-columns:1fr}.tg{grid-template-columns:repeat(3,1fr)}
- .ix a{grid-template-columns:50px 1fr 54px}.ix p{grid-column:2;grid-row:2}.ix .ar{grid-row:span 2}}
-@media (max-width:640px){h1 br{display:none}.w{padding:0 20px}header .w{height:72px}.hr .btn{display:none}
- .hero{padding:40px 0 60px}h1{font-size:46px}.lead{font-size:18px}.pick{padding:20px;border-radius:26px}.res{padding:24px}.res h3{font-size:23px}.pick .alt{grid-template-columns:1fr}
- .trust{gap:18px}.num{padding:70px 0}.num .hd{flex-direction:column;align-items:start}.num h2{font-size:36px}
- .ng{grid-template-columns:1fr 1fr}.ng div,.ng div:not(:nth-child(3n+1)){padding:24px 14px;border-left:0}.ng div:nth-child(even){border-left:1px solid rgba(255,255,255,.14)}.ng b{font-size:40px}
- .pad{padding:80px 0}h2{font-size:38px}.ice ul{columns:1}.three{grid-template-columns:1fr}.three div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
- .cg{grid-template-columns:1fr}.cg div{min-height:0}.cg h3{padding-top:30px}
- .idx .hd{flex-direction:column;align-items:start}.ix h3{font-size:26px;flex-wrap:wrap}.ix a{grid-template-columns:1fr 46px;gap:10px 14px}.ix .n{grid-column:1/-1}.ix h3{grid-column:1;grid-row:2}.ix p{grid-column:1;grid-row:3}.ix .ar{grid-row:2/4;grid-column:2;width:46px;height:46px}.ix a.on{margin:0 -14px;padding:24px 14px}
- .story{padding:80px 0}.tl{grid-template-columns:1fr;gap:30px}.tl:before{left:11px;right:auto;width:2px;top:0;bottom:0;height:auto}.tl div{padding-left:50px}.tl i{position:absolute;left:0;top:0}.tl b{font-size:36px}
- .sec{flex-direction:column;align-items:start}.tg{grid-template-columns:1fr 1fr}
- .cta{margin:0 12px 12px;padding:70px 22px;border-radius:32px}.cta h2{font-size:42px}.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
-.logo svg.slogo{width:auto;height:var(--lg-h,40px);display:block;flex:none}
-header .logo{--lg-acc:#3eb444;--lg-h:34px}
-nav a{white-space:nowrap}
-
-/* ---- animated credentials ---- */
-.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.nc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:28px 30px 30px;position:relative;overflow:hidden}
-.nc:before{content:"";position:absolute;inset:auto -80px -120px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(62,180,68,.16),rgba(62,180,68,0) 70%)}
-.nc .vz{height:156px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:18px}
-.nc .viz{height:150px;width:auto;overflow:visible}
-.nc b{display:block;font:800 60px/1 Montserrat;letter-spacing:-.05em;color:#fff}
-.nc b i{font-style:normal}
-.nc b sup{font-size:.4em;color:var(--g2);vertical-align:top;margin-left:4px}
-.nc span{display:block;margin-top:10px;color:rgba(255,255,255,.7);font-size:15px}
-.ring .tr{fill:none;stroke:rgba(255,255,255,.1);stroke-width:14}
-.ring .pr{fill:none;stroke:var(--g);stroke-width:14;stroke-linecap:round;transform:rotate(-90deg);transform-origin:70px 70px}
-.ring.full .pr{stroke:var(--g2)}
-.ring .hub{fill:rgba(255,255,255,.05)}
-.dots .d{fill:rgba(255,255,255,.14)}
-.dots .d.on{fill:var(--g2)}
-.tln .base{stroke:rgba(255,255,255,.14);stroke-width:6;stroke-linecap:round}
-.tln .run{stroke:var(--g);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.tln .tk{stroke:rgba(255,255,255,.35);stroke-width:2;stroke-linecap:round}
-.tln .a{fill:var(--g2)}.tln .b{fill:#fff;stroke:var(--g);stroke-width:4}.tln .bp{fill:none;stroke:var(--g2);stroke-width:2}
-.tln text{fill:rgba(255,255,255,.7);font:600 14px Montserrat}
-.pl .pc{fill:none;stroke:var(--g2);stroke-width:1.5;opacity:0}
-.pl .core{fill:var(--g)}
-.pl .shd{fill:#fff}
-/* ---- animated cost of risk ---- */
-.ice2{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto;border-radius:32px;overflow:hidden;border:1px solid var(--line);position:relative}
-.ice2 .t{background:var(--soft)}
-.ice2 .b{background:linear-gradient(180deg,#0b2850,#061a38);color:#fff}
-.ice2 .c1{display:flex;justify-content:flex-start;padding-left:28px}
-.ice2 .c1.t{grid-column:1;grid-row:1;padding-top:34px;align-items:stretch}
-.ice2 .c1.b{grid-column:1;grid-row:2;padding-bottom:34px;align-items:stretch}
-.ice2 .c2.t{grid-column:2;grid-row:1;padding:34px 32px 38px 4px}
-.ice2 .c2.b{grid-column:2;grid-row:2;padding:44px 32px 30px 4px}
-.ice2 .seg{display:block;width:40px;position:relative;overflow:hidden}
-.ice2 .st{border-radius:99px 99px 0 0;background:linear-gradient(180deg,var(--g2),var(--g));transform-origin:50% 100%}
-.ice2 .sb{border-radius:0 0 99px 99px;background:linear-gradient(180deg,var(--g),var(--g1) 55%,#0e4d2a);transform-origin:50% 0}
-.ice2 .sb u{position:absolute;bottom:-10px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);animation:bub 5s linear infinite}
-@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-420px);opacity:0}}
-.ice2 b{font:800 22px Montserrat;color:var(--ink)}
-.ice2 .b b{color:#fff}
-.ice2 .t p{margin:6px 0 0;color:var(--mut);font-size:15px}
-.ice2 .b>p{margin:6px 0 18px;color:rgba(255,255,255,.7);font-size:15px}
-.ice2 ul{list-style:none;margin:0;padding:0}
-.ice2 li{position:relative;padding:11px 0 11px 20px;border-top:1px solid rgba(255,255,255,.12);font:500 14px Montserrat}
-.ice2 li:before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;border-radius:50%;background:var(--g2)}
-.ice2 li span{position:relative}
-.ice2 small{display:block;margin-top:18px;font-size:12px;color:rgba(255,255,255,.5)}
-.ice2 .wv{grid-column:1/3;grid-row:2;align-self:start;height:28px;margin-top:-14px;overflow:hidden;position:relative;z-index:2;pointer-events:none}
-.ice2 .wv svg{width:200%;height:28px;display:block;animation:wave 7s linear infinite}
-.ice2 .wv path{fill:none;stroke:var(--g);stroke-width:2.5;stroke-dasharray:7 6}
-@keyframes wave{to{transform:translateX(-50%)}}
-.ice2 .br{position:absolute;left:90px;top:34px;bottom:34px;width:12px;pointer-events:none}
-.ice2 .br i{position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(142,240,160,.6);border-radius:2px;transform-origin:50% 0}
-.ice2 .br span{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font:700 10.5px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--g1);padding:5px 12px;border-radius:99px}
-.chips span{cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.chips span:hover{border-color:var(--ink)}
-.res .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--g2);width:0}
-@media(max-width:1000px){.ig{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
- .ig{grid-template-columns:minmax(0,1fr);gap:14px}
- .nc{padding:22px 22px 24px}.nc .vz{height:128px;margin-bottom:12px}.nc .viz{height:122px}.nc b{font-size:46px}
- .ice2{grid-template-columns:84px minmax(0,1fr)}.ice2 .c1{padding-left:16px}.ice2 .seg{width:28px}.ice2 .br{left:62px}
- .ice2 .c2.t,.ice2 .c2.b{padding-right:20px}
+.team{background:var(--deep);color:#fff;overflow:hidden}
+.team h2 em.s{color:var(--g2)}
+.team .sh p{color:rgba(255,255,255,.7)}
+.tg{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tm .ph{aspect-ratio:1;position:relative;margin-bottom:18px}
+.tm .ph i{position:absolute;inset:14%;rotate:45deg;border-radius:22px;background:linear-gradient(150deg,#1d3f73,#0e2a52);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
+.tm .ph i span{rotate:-45deg;font:800 26px Montserrat;color:var(--g2)}
+.tm .ph small{position:absolute;left:0;right:0;bottom:0;text-align:center;font:600 9px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.35)}
+.tm b{display:block;font:700 16px/1.3 Montserrat;text-align:center}
+.tm span.r{display:block;font-size:12.5px;color:rgba(255,255,255,.6);text-align:center;margin-top:4px}
+.tq{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin-top:70px;padding-top:50px;border-top:1px solid rgba(255,255,255,.12)}
+.tq q{font:italic 400 28px/1.45 "Source Serif 4",serif;quotes:none;max-width:900px}
+.tq .who{font-size:14px;color:rgba(255,255,255,.65);margin-top:14px;display:block}
+.tq .who b{color:#fff}
+.tq .big{width:120px;height:120px;rotate:45deg;border-radius:28px;background:var(--g);display:grid;place-items:center}
+.tq .big span{rotate:-45deg;font:800 34px Montserrat}
+/* tech + services */
+.ts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tech{background:#fff;border-radius:30px;padding:46px}
+.tech h3,.svc h3{font:800 36px/1.05 Montserrat;letter-spacing:-.03em;margin:16px 0 14px}
+.tech>p{color:#3b4652;margin:0 0 26px}
+.tl{border-top:1px solid var(--line)}
+.tl>div{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tl .ic{width:30px;height:30px;rotate:45deg;border-radius:8px;background:#eaf7ec;margin:6px}
+.tl b{display:block;font:700 16px Montserrat;margin-bottom:4px}
+.tl p{margin:0;font-size:14px;color:var(--mut)}
+.svc{background:var(--g);color:#fff;border-radius:30px;padding:46px;position:relative;overflow:hidden}
+.svc .eb{color:#eaffef}
+.svc>p{color:rgba(255,255,255,.85);margin:0 0 26px}
+.svc a.it{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-top:1px solid rgba(255,255,255,.3)}
+.svc a.it b{display:block;font:700 18px Montserrat}
+.svc a.it small{font-size:13.5px;color:rgba(255,255,255,.8)}
+.svc a.it i{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--gd);display:grid;place-items:center;font-style:normal}
+.svc .ghost{position:absolute;right:-90px;top:-90px;width:260px;height:260px;rotate:45deg;border-radius:50px;border:2px solid rgba(255,255,255,.18)}
+/* cta + footer */
+.end{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.cta{padding:140px 0 110px;text-align:center;position:relative;overflow:hidden}
+.cta .rings{position:absolute;left:50%;top:50%;translate:-50% -50%;width:900px;height:900px;pointer-events:none}
+.cta .rings i{position:absolute;inset:0;rotate:45deg;border-radius:120px;border:1px solid rgba(142,240,160,.16)}
+.cta .rings i:nth-child(2){inset:120px;border-color:rgba(142,240,160,.22)}
+.cta .rings i:nth-child(3){inset:240px;border-color:rgba(142,240,160,.3)}
+.cta .eb{justify-content:center;color:var(--g2)}
+.cta h2{font-size:clamp(44px,6vw,92px);max-width:1000px;margin:20px auto 24px}
+.cta h2 em.s{color:var(--g2)}
+.cta p{font:400 19px/1.6 "Source Serif 4",serif;color:rgba(255,255,255,.75);max-width:560px;margin:0 auto 40px}
+.cta .ctas{justify-content:center}
+.cta .btn.l{color:#fff;border-color:#fff}
+.cta .ct{margin-top:34px;font:600 14px Montserrat;color:rgba(255,255,255,.75);display:flex;justify-content:center;gap:16px;align-items:center}
+footer{border-top:1px solid rgba(255,255,255,.12);padding:60px 0 40px;position:relative}
+footer .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{font:700 11px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--g2);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px;color:rgba(255,255,255,.72)}
+footer .ab{font:italic 400 20px/1.4 "Source Serif 4",serif;color:var(--g2);margin:20px 0 10px}
+footer .ab+p{font-size:13.5px;color:rgba(255,255,255,.6);max-width:320px;margin:0}
+footer .fb{display:flex;justify-content:space-between;margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,255,255,.5)}
+.note{font-size:11.5px;color:rgba(255,255,255,.35);text-align:center;padding:0 0 26px}
+.mb{display:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);flex-direction:column;gap:6px;align-items:center;justify-content:center}.mb i{width:18px;height:2px;background:#fff;border-radius:2px}
+@media (max-width:1000px){
+ .mb{display:flex}.dia .o{display:none}.dia{margin-top:40px}
+ .w{padding:0 22px}.util{display:none}nav.m,.hr .tx{display:none}
+ .hero .grid,.sh,.proc,.ts,.ap{grid-template-columns:1fr}
+ .dia{max-width:420px;justify-self:center;margin-top:10px}
+ .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0;padding-left:0}
+ .stats div{padding:22px 16px}
+ .sh p{justify-self:start}
+ .acc{flex-direction:column;height:auto}.acc .p{min-height:84px;flex-direction:row;align-items:center}.acc .p .vt{writing-mode:horizontal-tb;rotate:none;font-size:22px}.acc .p.on{min-height:520px;flex-direction:column;align-items:stretch}.acc .p:not(.on){justify-content:flex-start;gap:18px;padding-right:70px}.acc .p .pl{top:50%;translate:0 -50%}
+ .tg{grid-template-columns:repeat(3,1fr)}
+ section.pad{padding:90px 0}.tech,.svc{padding:30px}
+ footer .fg{grid-template-columns:1fr 1fr}.tq{grid-template-columns:1fr}
 }
-</style></head>
-<body id="top">
+@media (max-width:560px){
+ h1{font-size:54px}.ctas{flex-wrap:wrap;gap:18px}.tg{grid-template-columns:1fr 1fr}.stats b{font-size:36px}.tq q{font-size:22px}
+ .hr .btn{display:none}footer .fg{grid-template-columns:1fr}footer .fb{flex-direction:column;gap:8px}
+}
+
+/* ===== round language: no diamonds or angled shapes ===== */
+.dm{rotate:none;border-radius:50%}
+.part .row span:after{rotate:none;border-radius:50%}
+.quote .av,.step .k,.tq .big,.tl .ic{rotate:none;border-radius:50%}
+.quote .av span,.step .k span,.tq .big span,.tm .ph i span{rotate:none}
+.tm .ph i{rotate:none;border-radius:50%;inset:10%}
+.svc .ghost{rotate:none;border-radius:50%}
+.cta .rings i{rotate:none;border-radius:50%}
+
+/* hero A: earth as a horizon under the headline */
+.ha{padding:56px 0 0;text-align:center}
+.ha .hc{max-width:1000px;margin:0 auto}
+.ha .eb{justify-content:center}
+.ha h1{margin-left:auto;margin-right:auto}
+.ha p.lead{margin-left:auto;margin-right:auto}
+.ha .ctas{justify-content:center}
+.hz{position:relative;margin-top:70px;height:620px;overflow:hidden;border-radius:48px 48px 0 0;background:radial-gradient(120% 90% at 50% 110%,#123a6e 0%,#0b2850 38%,#061a38 70%)}
+.hz .glow{position:absolute;left:50%;top:205px;width:1640px;height:1640px;translate:-50% 0;border-radius:50%;box-shadow:0 0 120px 30px rgba(110,190,255,.28),0 0 40px 6px rgba(142,240,160,.12)}
+.hz .earth{position:absolute;left:50%;top:205px;width:1640px;translate:-50% 0}
+.hz .earth img{width:100%;display:block}
+.hz .stats{position:relative;z-index:2;border:0;margin:0;padding-top:46px}
+.hz .stats>div{border-color:rgba(255,255,255,.14)}
+.hz .stats b{color:#fff}.hz .stats sup{color:var(--g2)}.hz .stats span{color:rgba(255,255,255,.7)}
+.hz .pin{position:absolute;z-index:3;left:calc(50% - 820px + 1640px*.398);top:calc(205px + 1640px*.137);translate:-7px -7px;display:flex;align-items:center;gap:10px}
+.hz .pin i{width:14px;height:14px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px rgba(62,180,68,.25),0 0 0 14px rgba(62,180,68,.12)}
+.hz .pin span{background:#fff;color:var(--ink);border-radius:99px;padding:9px 15px;font:700 13px Montserrat;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.hz .pin small{font-weight:500;color:var(--mut);margin-left:6px}
+@media (max-width:1000px){.hz{height:640px;border-radius:32px 32px 0 0}.hz .stats{grid-template-columns:1fr 1fr}.hz .earth,.hz .glow{top:330px;width:1000px;height:1000px}.hz .pin{left:calc(50% - 500px + 1000px*.398);top:calc(330px + 1000px*.137)}}
+@media (max-width:560px){.ha{text-align:left}.ha .eb,.ha .ctas{justify-content:flex-start}.hz{height:600px;margin-top:44px}.hz .earth,.hz .glow{top:320px;width:760px;height:760px}.hz .pin{left:calc(50% - 380px + 760px*.398);top:calc(320px + 760px*.137)}.hz .pin small{display:none}}
+.logo svg.slogo{width:auto;height:var(--lg-h,40px);display:block;flex:none}
+header .logo{--lg-acc:#3eb444}
+
+/* ===== motion layer ===== */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#3eb444,#8ef0a0);transform-origin:0 50%;transform:scaleX(0);z-index:200}
+header{transition:box-shadow .4s,background .4s}header.sc{box-shadow:0 10px 30px rgba(11,40,80,.08)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.14em}.hero h1 .ln>span{display:inline-block}
+.part .row{padding-left:0;gap:0}
+.part .lab{flex:none;padding:0 34px 0 40px;position:relative;z-index:2;background:var(--ink)}
+.mqv{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqt{display:flex;gap:56px;width:max-content}
+.acc .p{transition:flex .8s cubic-bezier(.7,0,.2,1),background-color .5s,color .5s,border-color .5s;cursor:pointer}
+.acc .p .bg{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:radial-gradient(120% 80% at 90% 0%,rgba(62,180,68,.35),transparent 60%)}
+.acc .p .bg.img{background:url(americas.jpg) center/cover}
+.acc .p.on .bg{opacity:.55}
+.acc .p.on .bg:not(.img){background:radial-gradient(120% 80% at 90% 0%,rgba(62,180,68,.45),transparent 60%)!important;opacity:1}
+.acc .p .n em{font-style:normal}
+.acc .p .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,56,.2),rgba(6,26,56,.95) 75%)}
+.acc .p:not(.on) .full,.acc .p:not(.on) .n em{display:none}
+.acc .p.on .vt,.acc .p.on .pl{display:none}
+.acc .p.on{background:var(--deep)!important;border-color:var(--deep)!important;color:#fff}
+.acc .p.on .full{position:relative;margin-top:auto}
+.acc .p .n b{font-weight:700}
+.acc .p:not(.on):hover{transform:translateY(-4px)}
+.acc .p .tmr{position:absolute;left:26px;right:26px;bottom:14px;height:3px;border-radius:9px;background:rgba(142,240,160,.9);transform-origin:0 50%;transform:scaleX(0);opacity:0}
+.acc .p.on .tmr{opacity:1}
+.acc .p .pl{transition:transform .4s}.acc .p:hover .pl{transform:rotate(90deg)}
+.step{position:relative}
+.step .k{position:relative;z-index:1;background:var(--paper)}
+.sl{position:absolute;left:31px;top:64px;width:2px;height:calc(var(--h,600px));background:linear-gradient(#3eb444,#8ef0a0);transform-origin:50% 0;transform:scaleY(0);z-index:0}
+.tm{will-change:transform}
+.tm .ph{overflow:hidden}
+.cta .rings i{animation:none}
+.btn{will-change:transform}
+.cur{position:fixed;left:0;top:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(62,180,68,.10),rgba(62,180,68,0) 65%)}
+@media(max-width:760px){.part .lab{display:none}.acc .p.on{min-height:460px}}
+</style>
+</head>
+<body>
+<div class="util"><div class="w"><span><i class="dm"></i>Independent · Family-owned · Consulting-led</span><span>703.883.0500 · advocacy@sahouri.com</span></div></div>
 <header><div class="w">
   <a class="logo" href="#top"><svg class="slogo" viewBox="0 0 283 55" role="img" aria-label="Sahouri Insurance"><g fill="currentColor"><g transform="translate(-99 0)"><polygon points="138.7,25.4 137.1,23.8 135.5,22.2 133.9,23.8 132.4,25.4 130.8,27 129.2,28.6 127.6,30.2 126,31.8 124.4,33.3 122.8,34.9 121.2,36.5 119.6,38.1 118.1,39.7 116.5,41.3 114.9,39.7 113.3,38.1 111.7,36.5 110.1,34.9 108.5,33.3 106.9,31.8 105.4,30.2 103.8,28.6 102.2,27 103.8,25.4 105.4,23.8 106.9,22.2 108.5,20.6 110.1,19 111.7,17.5 113.3,15.9 114.9,14.3 116.5,12.7 118.1,11.1 119.6,9.5 121.2,7.9 126,3.2 126,0 121.2,4.8 119.6,6.3 118.1,7.9 116.5,9.5 114.9,11.1 113.3,12.7 111.7,14.3 110.1,15.9 108.5,17.5 106.9,19 105.4,20.6 103.8,22.2 102.2,23.8 100.6,25.4 99,27 100.6,28.6 102.2,30.2 103.8,31.8 105.4,33.3 106.9,34.9 108.5,36.5 110.1,38.1 111.7,39.7 113.3,41.3 114.9,42.9 116.5,44.5 118.1,42.9 119.6,41.3 121.2,39.7 122.8,38.1 124.4,36.5 126,34.9 127.6,33.3 129.2,31.8 130.8,30.2 132.4,28.6 133.9,27 135.5,25.4 137.1,27 135.5,28.6 133.9,30.2 132.4,31.8 130.8,33.3 129.2,34.9 127.6,36.5 126,38.1 126,38.1 126,41.3 126,41.3 127.6,39.7 129.2,38.1 130.8,36.5 132.4,34.9 133.9,33.3 135.5,31.8 137.1,30.2 138.7,28.6 140.3,27"/><polygon points="151.4,25.4 149.8,23.8 148.2,22.2 146.6,20.6 145.1,19 143.5,17.5 141.9,15.9 140.3,14.3 138.7,12.7 137.1,11.1 135.5,9.5 133.9,11.1 132.4,12.7 130.8,14.3 129.2,15.9 127.6,17.5 126,19 124.4,20.6 122.8,22.2 121.2,23.8 119.6,25.4 118.1,27 116.5,28.6 114.9,27 116.5,25.4 118.1,23.8 119.6,22.2 121.2,20.6 122.8,19 124.4,17.5 126,15.9 126,12.7 122.8,15.9 121.2,17.5 119.6,19 118.1,20.6 116.5,22.2 114.9,23.8 113.3,25.4 111.7,27 113.3,28.6 114.9,30.2 116.5,31.8 118.1,30.2 119.6,28.6 121.2,27 122.8,25.4 124.4,23.8 126,22.2 127.6,20.6 129.2,19 130.8,17.5 132.4,15.9 133.9,14.3 135.5,12.7 137.1,14.3 138.7,15.9 140.3,17.5 141.9,19 143.5,20.6 145.1,22.2 146.6,23.8 148.2,25.4 149.8,27 148.2,28.6 146.6,30.2 145.1,31.8 143.5,33.3 141.9,34.9 140.3,36.5 138.7,38.1 137.1,39.7 135.5,41.3 133.9,42.9 132.4,44.5 130.8,46 129.2,47.6 127.6,49.2 126,50.8 126,50.8 126,54 126,54 127.6,52.4 129.2,50.8 130.8,49.2 132.4,47.6 133.9,46 135.5,44.5 137.1,42.9 138.7,41.3 140.3,39.7 141.9,38.1 143.5,36.5 145.1,34.9 146.6,33.3 148.2,31.8 149.8,30.2 151.4,28.6 153,27"/><polygon fill="var(--lg-acc,currentColor)" points="145.1,25.4 143.5,23.8 141.9,22.2 140.3,20.6 138.7,19 137.1,17.5 135.5,15.9 133.9,17.5 132.4,19 130.8,20.6 129.2,22.2 127.6,23.8 126,25.4 124.4,27 122.8,28.6 121.2,30.2 119.6,31.8 118.1,33.3 116.5,34.9 114.9,33.3 113.3,31.8 111.7,30.2 110.1,28.6 108.5,27 110.1,25.4 111.7,23.8 113.3,22.2 114.9,20.6 116.5,19 118.1,17.5 119.6,15.9 121.2,14.3 126,9.5 126,6.4 121.2,11.1 119.6,12.7 118.1,14.3 116.5,15.9 114.9,17.5 113.3,19 111.7,20.6 110.1,22.2 108.5,23.8 106.9,25.4 105.4,27 106.9,28.6 108.5,30.2 110.1,31.8 111.7,33.3 113.3,34.9 114.9,36.5 116.5,38.1 118.1,36.5 119.6,34.9 121.2,33.3 122.8,31.8 124.4,30.2 126,28.6 127.6,27 129.2,25.4 130.8,23.8 132.4,22.2 133.9,20.6 135.5,19 137.1,20.6 138.7,22.2 140.3,23.8 141.9,25.4 143.5,27 141.9,28.6 140.3,30.2 138.7,31.8 137.1,33.3 135.5,34.9 133.9,36.5 132.4,38.1 130.8,39.7 129.2,41.3 127.6,42.9 126,44.5 126,44.5 126,47.6 126,47.6 127.6,46 129.2,44.5 130.8,42.9 132.4,41.3 133.9,39.7 135.5,38.1 137.1,36.5 138.7,34.9 140.3,33.3 141.9,31.8 143.5,30.2 145.1,28.6 146.6,27"/></g><g transform="translate(48 -66)"><path d="M30.8,121.1v-9.6h1.2v9.6H30.8z"/><path d="M56.4,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H56.4z"/><path d="M80.2,118.3c0,1.8-1.8,3.1-4.9,3.1c-2.1,0-4.1-0.7-5.6-2l0.8-0.9c1.4,1.2,3,1.8,4.9,1.8c2.3,0,3.7-0.7,3.7-1.9 c0-1.2-1.4-1.5-4-1.7c-2.6-0.2-5-0.8-5-2.7c0-1.8,2.3-2.8,4.9-2.8c2.1,0,3.8,0.7,4.9,1.7l-0.9,0.8c-0.9-0.9-2.3-1.4-4-1.4 c-1.7,0-3.7,0.5-3.7,1.7c0,1.2,1.8,1.4,4.1,1.6C78.1,115.8,80.2,116.4,80.2,118.3z"/><path d="M103.4,111.4v5.1c0,2.8-1.8,4.8-5.1,4.8c-3.3,0-5.1-2-5.1-4.8v-5.1h1.2v5c0,2.4,1.4,3.8,3.9,3.8 c2.5,0,3.9-1.5,3.9-3.8v-5H103.4z"/><path d="M126.3,121.1l-3.2-3.7h-4.6v3.7h-1.2v-9.6h6.5c2.1,0,3.7,1.1,3.7,3c0,1.7-1.2,2.7-3,2.9l3.3,3.7H126.3z M123.7,116.3c1.6,0,2.6-0.6,2.6-1.9c0-1.3-1-1.9-2.6-1.9h-5.2v3.8H123.7z"/><path d="M148.8,118.5h-6.5l-1.4,2.6h-1.3l5.3-9.6h1.3l5.3,9.6h-1.3L148.8,118.5z M148.2,117.4l-2.7-4.9l-2.7,4.9H148.2z"/><path d="M174.5,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H174.5z"/><path d="M197.6,118.4l1.1,0.5c-0.9,1.4-2.6,2.4-4.9,2.4c-3.6,0-5.8-2-5.8-5.1c0-3.1,2.2-5.1,5.8-5.1 c2.3,0,4,0.9,4.9,2.4l-1.1,0.5c-0.8-1.3-2.1-1.8-3.8-1.8c-2.8,0-4.6,1.4-4.6,4c0,2.7,1.8,4,4.6,4 C195.5,120.3,196.9,119.7,197.6,118.4z"/><path d="M221.2,120v1.1h-9.3v-9.6h9.2v1.1h-8v3.1h6.8v1.1h-6.8v3.3H221.2z"/><path d="M203.4,84.6h6.8c0.6,0,1.3-0.1,1.9-0.4c0.7-0.1,1.3-0.6,1.7-1c0.6-0.6,1-1.2,1.3-1.9c0.4-0.7,0.6-1.6,0.6-2.6 c0-0.6-0.1-1.2-0.3-1.9c-0.1-0.7-0.3-1.3-0.7-2c-0.4-0.6-0.9-1.2-1.6-1.6c-0.7-0.4-1.7-0.7-2.9-0.7H201c0,9.8,0,19.5,0,29.3h-6.8 V66.5h16c1.9,0,3.5,0.3,4.9,0.9c1.6,0.6,2.9,1.4,3.9,2.5c1,1.2,1.9,2.5,2.5,3.9c0.6,1.4,0.9,3.2,0.9,4.9c0,2.6-0.6,4.9-1.9,6.9 c-1.4,2-3.2,3.5-5.3,4.3c2.9,3.9,5.8,7.8,8.7,11.8h-7.9c-1.4-1.9-2.9-3.7-4.2-5.6C208.9,92.4,206.2,88.5,203.4,84.6z"/><polygon points="234,101.7 227.2,101.7 227.2,66.5 234,66.5"/><polygon points="117.4,66.5 117.4,101.7 110.6,101.7 110.6,87.7 93.3,87.7 93.3,101.7 86.5,101.7 86.5,66.5 93.3,66.5 93.3,81.7 110.6,81.7 110.6,66.5"/><path d="M33.2,101.7c-5.6,0-11-1.8-15.2-5.2l4.2-4.7c3.7,2.8,7.3,4.1,11.2,4.1c3.7,0,6-1.5,6-3.8V92c0-2.4-1.7-3.5-8-5 c-8.2-2-12.1-4-12.1-10.3v-0.1c0-6,5.1-10.1,12.7-10.1c5,0,9.5,1.4,13.3,4.1l-3.7,5c-3.5-2.2-6.7-3.3-9.7-3.3c-4,0-5.4,1.9-5.4,3.6 V76c0,2.8,2.3,3.6,8.5,5.1c8.4,2.1,11.5,4.8,11.5,10.1v0.1C46.5,97.8,41.4,101.7,33.2,101.7z"/><path d="M138.9,101.7c-10.3,0-18-7.5-18-17.5v-0.1c0-9.9,8-17.6,18.1-17.6c10.3,0,18,7.5,18,17.5v0.1 C157.1,94,149.1,101.7,138.9,101.7z M138.9,72.8c-6.2,0-10.8,4.8-10.8,11.2v0.1c0,6.3,4.8,11.3,10.9,11.3c6.2,0,10.8-4.8,10.8-11.2 v-0.1C149.8,77.8,145.1,72.8,138.9,72.8z"/><path d="M175.5,101.7c-9.6,0-14.9-5.5-14.9-15.3V66.5h7v19.7c0,5.8,2.9,9.1,8,9.1s8-3.2,8-8.9V66.5h7v19.6 C190.7,96.2,185.3,101.7,175.5,101.7z"/><polygon points="59.6,90.3 64.6,90.3 67.6,96.1 56.3,96.1 53.7,101.7 46.3,101.7 64.4,66.5 64.9,66.5 83,101.7 75.8,101.7 64.6,79.7"/></g></g></svg></a>
-  <nav><a href="#">Benefits &amp; Business</a><a href="#">Industries</a><a href="#">Private Clients</a><a href="#">Why Sahouri</a><a href="#">About</a></nav>
-  <div class="hr"><a class="cl" href="#svc">Client Services</a><a class="btn" href="#">Talk to an Advocate<i>→</i></a><button class="mb" aria-label="Menu"><i></i><i></i></button></div>
+  <nav class="m"><a href="#">Benefits &amp; Business</a><a href="#">Industries</a><a href="#">Private Clients</a><a href="#">Why Sahouri</a><a href="#">About</a></nav>
+  <div class="hr"><a class="tx" href="#">Client Services</a><button class="mb" aria-label="Menu"><i></i><i></i></button><a class="btn" href="#">Talk to an Advocate<i>→</i></a></div>
 </div></header>
 
-<section class="hero"><div class="w"><div class="gr">
-  <div>
-    <div class="eb">Insurance consulting since 1970</div>
-    <h1>Advocates who<br> understand<br> <span class="s">your world.</span></h1>
-    <p class="lead">Insurance is decided in the details, and knowing them has been our work since 1970. Family-owned in Washington, DC, independent by choice, with global reach across 18+ major cities.</p>
-    <div class="ctas"><a class="btn g" href="#">Talk to an Advocate<i>→</i></a><a class="lk" href="#idx">See who we serve</a></div>
-    <div class="trust"><div><b>100%</b>Independently held</div><div><b>Top 1%</b>Independent broker</div><div><b>Top 10%</b>Best practices</div></div>
+<section class="hero ha" id="top">
+  <div class="w"><div class="hc">
+      <div class="eb"><i class="dm"></i>Insurance consulting since 1970</div>
+      <h1>Advocates<span class="l2">who understand</span><em class="s">your world.</em></h1>
+      <p class="lead">Insurance is decided in the details, and knowing them has been our work since 1970. Family-owned in Washington, DC, independent by choice, with global reach across 18+ major cities.</p>
+      <div class="ctas"><a class="btn g" href="#">Talk to an Advocate<i>→</i></a><a class="btn l" href="#serve">See who we serve ↓</a></div>
+  </div></div>
+  <div class="hz">
+    <div class="w"><div class="stats">
+      <div><b>$80B<sup>+</sup></b><span>Total insured value</span></div>
+      <div><b>95<sup>%</sup></b><span>Client retention</span></div>
+      <div><b>18<sup>+</sup></b><span>Major cities worldwide</span></div>
+      <div><b>1970</b><span>Year founded, still family-owned</span></div>
+    </div></div>
+    <div class="glow"></div><div class="earth"><img src="globe-h.webp" alt=""></div>
+    <div class="pin"><i></i><span>Washington, DC<small>Headquarters</small></span></div>
   </div>
-  <div class="pick">
-    <p class="q">Who are we protecting?</p>
-    <div class="chips"><span class="on">A diplomatic mission</span><span>A growing business</span><span>Global operations</span><span>A property</span><span>My family</span><span>Our employees</span></div>
-    <div class="res">
-      <span class="k">International · since 1972</span>
-      <h3>Insurance for diplomatic missions <span class="s">and the governments behind them.</span></h3>
-      <p>Embassies, consulates, and UN missions have trusted Sahouri for property, auto, and health coverage that meets State Department requirements.</p>
-      <div class="row"><span>Multilingual service team</span><a href="#">Explore International<i>→</i></a></div>
-    </div>
-    <div class="alt"><div>Middle Market<small>All 50 states</small></div><div>Multinational<small>18+ major cities</small></div></div>
-  </div>
-</div></div></section>
-
-<section class="num"><div class="w">
-  <div class="hd"><div><div class="eb">What sets us apart</div><h2>Credentials that were earned, <span class="s">not written.</span></h2></div><p>The record behind the two commitments.</p></div>
-  <div class="ig"><div class="nc"><div class="vz"><svg class="viz pl" viewBox="0 0 150 150" aria-hidden="true"><circle class="pc p1" cx="75" cy="75" r="30"/><circle class="pc p2" cx="75" cy="75" r="30"/><circle class="pc p3" cx="75" cy="75" r="30"/><circle class="core" cx="75" cy="75" r="30"/><path class="shd" d="M75 58 61 63v11c0 9 6 14 14 18 8-4 14-9 14-18V63Z"/></svg></div><b><i class="cnt" data-to="80" data-pre="$">$80</i>B<sup>+</sup></b><span>In total insured value</span></div><div class="nc"><div class="vz"><svg class="viz ring " viewBox="0 0 140 140" aria-hidden="true"><circle class="tr" cx="70" cy="70" r="52"/><circle class="pr" cx="70" cy="70" r="52" style="stroke-dasharray:326.7;stroke-dashoffset:16.3" data-off="16.3" data-c="326.7"/><circle class="hub" cx="70" cy="70" r="34"/></svg></div><b><i class="cnt" data-to="95">95</i><sup>%</sup></b><span>Client retention</span></div><div class="nc"><div class="vz"><svg class="viz tln" viewBox="0 0 280 150" aria-hidden="true"><line class="base" x1="14" y1="78" x2="266" y2="78"/><line class="run" x1="14" y1="78" x2="266" y2="78" pathLength="1"/><line class="tk" x1="59.0" y1="72" x2="59.0" y2="84"/><line class="tk" x1="104.0" y1="72" x2="104.0" y2="84"/><line class="tk" x1="149.0" y1="72" x2="149.0" y2="84"/><line class="tk" x1="194.0" y1="72" x2="194.0" y2="84"/><line class="tk" x1="239.0" y1="72" x2="239.0" y2="84"/><circle class="a" cx="14" cy="78" r="8"/><circle class="b" cx="266" cy="78" r="8"/><circle class="bp" cx="266" cy="78" r="8"/><text x="14" y="112">1970</text><text x="266" y="112" text-anchor="end">Today</text></svg></div><b><i class="cnt" data-to="1970" data-from="1900">1970</i></b><span>Year founded, still family-owned</span></div><div class="nc"><div class="vz"><svg class="viz ring full" viewBox="0 0 140 140" aria-hidden="true"><circle class="tr" cx="70" cy="70" r="52"/><circle class="pr" cx="70" cy="70" r="52" style="stroke-dasharray:326.7;stroke-dashoffset:0.0" data-off="0.0" data-c="326.7"/><circle class="hub" cx="70" cy="70" r="34"/></svg></div><b><i class="cnt" data-to="100">100</i><sup>%</sup></b><span>Independently held</span></div><div class="nc"><div class="vz"><svg class="viz dots" viewBox="0 0 150 150" aria-hidden="true"><circle class="d on" cx="12" cy="12" r="4.6"/><circle class="d" cx="26" cy="12" r="4.6"/><circle class="d" cx="40" cy="12" r="4.6"/><circle class="d" cx="54" cy="12" r="4.6"/><circle class="d" cx="68" cy="12" r="4.6"/><circle class="d" cx="82" cy="12" r="4.6"/><circle class="d" cx="96" cy="12" r="4.6"/><circle class="d" cx="110" cy="12" r="4.6"/><circle class="d" cx="124" cy="12" r="4.6"/><circle class="d" cx="138" cy="12" r="4.6"/><circle class="d" cx="12" cy="26" r="4.6"/><circle class="d" cx="26" cy="26" r="4.6"/><circle class="d" cx="40" cy="26" r="4.6"/><circle class="d" cx="54" cy="26" r="4.6"/><circle class="d" cx="68" cy="26" r="4.6"/><circle class="d" cx="82" cy="26" r="4.6"/><circle class="d" cx="96" cy="26" r="4.6"/><circle class="d" cx="110" cy="26" r="4.6"/><circle class="d" cx="124" cy="26" r="4.6"/><circle class="d" cx="138" cy="26" r="4.6"/><circle class="d" cx="12" cy="40" r="4.6"/><circle class="d" cx="26" cy="40" r="4.6"/><circle class="d" cx="40" cy="40" r="4.6"/><circle class="d" cx="54" cy="40" r="4.6"/><circle class="d" cx="68" cy="40" r="4.6"/><circle class="d" cx="82" cy="40" r="4.6"/><circle class="d" cx="96" cy="40" r="4.6"/><circle class="d" cx="110" cy="40" r="4.6"/><circle class="d" cx="124" cy="40" r="4.6"/><circle class="d" cx="138" cy="40" r="4.6"/><circle class="d" cx="12" cy="54" r="4.6"/><circle class="d" cx="26" cy="54" r="4.6"/><circle class="d" cx="40" cy="54" r="4.6"/><circle class="d" cx="54" cy="54" r="4.6"/><circle class="d" cx="68" cy="54" r="4.6"/><circle class="d" cx="82" cy="54" r="4.6"/><circle class="d" cx="96" cy="54" r="4.6"/><circle class="d" cx="110" cy="54" r="4.6"/><circle class="d" cx="124" cy="54" r="4.6"/><circle class="d" cx="138" cy="54" r="4.6"/><circle class="d" cx="12" cy="68" r="4.6"/><circle class="d" cx="26" cy="68" r="4.6"/><circle class="d" cx="40" cy="68" r="4.6"/><circle class="d" cx="54" cy="68" r="4.6"/><circle class="d" cx="68" cy="68" r="4.6"/><circle class="d" cx="82" cy="68" r="4.6"/><circle class="d" cx="96" cy="68" r="4.6"/><circle class="d" cx="110" cy="68" r="4.6"/><circle class="d" cx="124" cy="68" r="4.6"/><circle class="d" cx="138" cy="68" r="4.6"/><circle class="d" cx="12" cy="82" r="4.6"/><circle class="d" cx="26" cy="82" r="4.6"/><circle class="d" cx="40" cy="82" r="4.6"/><circle class="d" cx="54" cy="82" r="4.6"/><circle class="d" cx="68" cy="82" r="4.6"/><circle class="d" cx="82" cy="82" r="4.6"/><circle class="d" cx="96" cy="82" r="4.6"/><circle class="d" cx="110" cy="82" r="4.6"/><circle class="d" cx="124" cy="82" r="4.6"/><circle class="d" cx="138" cy="82" r="4.6"/><circle class="d" cx="12" cy="96" r="4.6"/><circle class="d" cx="26" cy="96" r="4.6"/><circle class="d" cx="40" cy="96" r="4.6"/><circle class="d" cx="54" cy="96" r="4.6"/><circle class="d" cx="68" cy="96" r="4.6"/><circle class="d" cx="82" cy="96" r="4.6"/><circle class="d" cx="96" cy="96" r="4.6"/><circle class="d" cx="110" cy="96" r="4.6"/><circle class="d" cx="124" cy="96" r="4.6"/><circle class="d" cx="138" cy="96" r="4.6"/><circle class="d" cx="12" cy="110" r="4.6"/><circle class="d" cx="26" cy="110" r="4.6"/><circle class="d" cx="40" cy="110" r="4.6"/><circle class="d" cx="54" cy="110" r="4.6"/><circle class="d" cx="68" cy="110" r="4.6"/><circle class="d" cx="82" cy="110" r="4.6"/><circle class="d" cx="96" cy="110" r="4.6"/><circle class="d" cx="110" cy="110" r="4.6"/><circle class="d" cx="124" cy="110" r="4.6"/><circle class="d" cx="138" cy="110" r="4.6"/><circle class="d" cx="12" cy="124" r="4.6"/><circle class="d" cx="26" cy="124" r="4.6"/><circle class="d" cx="40" cy="124" r="4.6"/><circle class="d" cx="54" cy="124" r="4.6"/><circle class="d" cx="68" cy="124" r="4.6"/><circle class="d" cx="82" cy="124" r="4.6"/><circle class="d" cx="96" cy="124" r="4.6"/><circle class="d" cx="110" cy="124" r="4.6"/><circle class="d" cx="124" cy="124" r="4.6"/><circle class="d" cx="138" cy="124" r="4.6"/><circle class="d" cx="12" cy="138" r="4.6"/><circle class="d" cx="26" cy="138" r="4.6"/><circle class="d" cx="40" cy="138" r="4.6"/><circle class="d" cx="54" cy="138" r="4.6"/><circle class="d" cx="68" cy="138" r="4.6"/><circle class="d" cx="82" cy="138" r="4.6"/><circle class="d" cx="96" cy="138" r="4.6"/><circle class="d" cx="110" cy="138" r="4.6"/><circle class="d" cx="124" cy="138" r="4.6"/><circle class="d" cx="138" cy="138" r="4.6"/></svg></div><b>Top <i class="cnt" data-to="1" data-from="100">1</i><sup>%</sup></b><span>Independent broker</span></div><div class="nc"><div class="vz"><svg class="viz dots" viewBox="0 0 150 150" aria-hidden="true"><circle class="d on" cx="12" cy="12" r="4.6"/><circle class="d on" cx="26" cy="12" r="4.6"/><circle class="d on" cx="40" cy="12" r="4.6"/><circle class="d on" cx="54" cy="12" r="4.6"/><circle class="d on" cx="68" cy="12" r="4.6"/><circle class="d on" cx="82" cy="12" r="4.6"/><circle class="d on" cx="96" cy="12" r="4.6"/><circle class="d on" cx="110" cy="12" r="4.6"/><circle class="d on" cx="124" cy="12" r="4.6"/><circle class="d on" cx="138" cy="12" r="4.6"/><circle class="d" cx="12" cy="26" r="4.6"/><circle class="d" cx="26" cy="26" r="4.6"/><circle class="d" cx="40" cy="26" r="4.6"/><circle class="d" cx="54" cy="26" r="4.6"/><circle class="d" cx="68" cy="26" r="4.6"/><circle class="d" cx="82" cy="26" r="4.6"/><circle class="d" cx="96" cy="26" r="4.6"/><circle class="d" cx="110" cy="26" r="4.6"/><circle class="d" cx="124" cy="26" r="4.6"/><circle class="d" cx="138" cy="26" r="4.6"/><circle class="d" cx="12" cy="40" r="4.6"/><circle class="d" cx="26" cy="40" r="4.6"/><circle class="d" cx="40" cy="40" r="4.6"/><circle class="d" cx="54" cy="40" r="4.6"/><circle class="d" cx="68" cy="40" r="4.6"/><circle class="d" cx="82" cy="40" r="4.6"/><circle class="d" cx="96" cy="40" r="4.6"/><circle class="d" cx="110" cy="40" r="4.6"/><circle class="d" cx="124" cy="40" r="4.6"/><circle class="d" cx="138" cy="40" r="4.6"/><circle class="d" cx="12" cy="54" r="4.6"/><circle class="d" cx="26" cy="54" r="4.6"/><circle class="d" cx="40" cy="54" r="4.6"/><circle class="d" cx="54" cy="54" r="4.6"/><circle class="d" cx="68" cy="54" r="4.6"/><circle class="d" cx="82" cy="54" r="4.6"/><circle class="d" cx="96" cy="54" r="4.6"/><circle class="d" cx="110" cy="54" r="4.6"/><circle class="d" cx="124" cy="54" r="4.6"/><circle class="d" cx="138" cy="54" r="4.6"/><circle class="d" cx="12" cy="68" r="4.6"/><circle class="d" cx="26" cy="68" r="4.6"/><circle class="d" cx="40" cy="68" r="4.6"/><circle class="d" cx="54" cy="68" r="4.6"/><circle class="d" cx="68" cy="68" r="4.6"/><circle class="d" cx="82" cy="68" r="4.6"/><circle class="d" cx="96" cy="68" r="4.6"/><circle class="d" cx="110" cy="68" r="4.6"/><circle class="d" cx="124" cy="68" r="4.6"/><circle class="d" cx="138" cy="68" r="4.6"/><circle class="d" cx="12" cy="82" r="4.6"/><circle class="d" cx="26" cy="82" r="4.6"/><circle class="d" cx="40" cy="82" r="4.6"/><circle class="d" cx="54" cy="82" r="4.6"/><circle class="d" cx="68" cy="82" r="4.6"/><circle class="d" cx="82" cy="82" r="4.6"/><circle class="d" cx="96" cy="82" r="4.6"/><circle class="d" cx="110" cy="82" r="4.6"/><circle class="d" cx="124" cy="82" r="4.6"/><circle class="d" cx="138" cy="82" r="4.6"/><circle class="d" cx="12" cy="96" r="4.6"/><circle class="d" cx="26" cy="96" r="4.6"/><circle class="d" cx="40" cy="96" r="4.6"/><circle class="d" cx="54" cy="96" r="4.6"/><circle class="d" cx="68" cy="96" r="4.6"/><circle class="d" cx="82" cy="96" r="4.6"/><circle class="d" cx="96" cy="96" r="4.6"/><circle class="d" cx="110" cy="96" r="4.6"/><circle class="d" cx="124" cy="96" r="4.6"/><circle class="d" cx="138" cy="96" r="4.6"/><circle class="d" cx="12" cy="110" r="4.6"/><circle class="d" cx="26" cy="110" r="4.6"/><circle class="d" cx="40" cy="110" r="4.6"/><circle class="d" cx="54" cy="110" r="4.6"/><circle class="d" cx="68" cy="110" r="4.6"/><circle class="d" cx="82" cy="110" r="4.6"/><circle class="d" cx="96" cy="110" r="4.6"/><circle class="d" cx="110" cy="110" r="4.6"/><circle class="d" cx="124" cy="110" r="4.6"/><circle class="d" cx="138" cy="110" r="4.6"/><circle class="d" cx="12" cy="124" r="4.6"/><circle class="d" cx="26" cy="124" r="4.6"/><circle class="d" cx="40" cy="124" r="4.6"/><circle class="d" cx="54" cy="124" r="4.6"/><circle class="d" cx="68" cy="124" r="4.6"/><circle class="d" cx="82" cy="124" r="4.6"/><circle class="d" cx="96" cy="124" r="4.6"/><circle class="d" cx="110" cy="124" r="4.6"/><circle class="d" cx="124" cy="124" r="4.6"/><circle class="d" cx="138" cy="124" r="4.6"/><circle class="d" cx="12" cy="138" r="4.6"/><circle class="d" cx="26" cy="138" r="4.6"/><circle class="d" cx="40" cy="138" r="4.6"/><circle class="d" cx="54" cy="138" r="4.6"/><circle class="d" cx="68" cy="138" r="4.6"/><circle class="d" cx="82" cy="138" r="4.6"/><circle class="d" cx="96" cy="138" r="4.6"/><circle class="d" cx="110" cy="138" r="4.6"/><circle class="d" cx="124" cy="138" r="4.6"/><circle class="d" cx="138" cy="138" r="4.6"/></svg></div><b>Top <i class="cnt" data-to="10" data-from="100">10</i><sup>%</sup></b><span>Best practices</span></div></div>
-</div></section>
-
-<section class="pad cost"><div class="w"><div class="gr">
-  <div>
-    <div class="eb">Cost optimization</div>
-    <h2>Spend intelligently, <span class="s">protect strategically.</span></h2>
-    <p class="intro">Cost optimization goes beyond simply paying less. It is understanding where money is being spent, where risk may result in avoidable costs, and where better strategy, data, market access, and coordination can enhance long-term financial outcomes.</p>
-    <div class="three"><div><b>Market strategy</b><p>Strategic market access, independent advice and proactive renewal planning.</p></div><div><b>Data and insight</b><p>Benchmarking, analytics and smarter insurance program design.</p></div><div><b>Risk and claims</b><p>Loss control, claims advocacy and integrated consulting.</p></div></div>
-  </div>
-  <div class="ice2">
-    <div class="c1 t"><i class="seg st"></i></div>
-    <div class="c2 t"><b>Visible costs</b><p>The insurance premiums you see and budget for.</p></div>
-    <div class="c1 b"><i class="seg sb"><u style="left:22%;animation-delay:-0s;animation-duration:5.2s"></u><u style="left:58%;animation-delay:-1.7s;animation-duration:6.1s"></u><u style="left:38%;animation-delay:-3.1s;animation-duration:4.6s"></u><u style="left:70%;animation-delay:-4.2s;animation-duration:5.6s"></u><u style="left:30%;animation-delay:-2.4s;animation-duration:6.6s"></u><u style="left:62%;animation-delay:-0.9s;animation-duration:4.9s"></u></i></div>
-    <div class="c2 b"><b>Hidden costs</b><p>The often-overlooked costs that can significantly increase your total cost of risk.</p>
-      <ul><li><span>Retained losses and deductibles</span></li><li><span>Claims costs and recoveries</span></li><li><span>Coverage gaps and overlaps</span></li><li><span>Administrative inefficiencies</span></li><li><span>Uninsured exposures</span></li><li><span>Poor market alignment</span></li><li><span>Reactive renewals and higher long-term costs</span></li></ul>
-      <small>Illustrative only. Actual cost distribution varies by organization.</small></div>
-    <div class="wv"><svg viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 50 2 100 14 T 200 14 T 300 14 T 400 14 T 500 14 T 600 14 T 700 14 T 800 14 T 900 14 T 1000 14 T 1100 14 T 1200 14 T 1300 14 T 1400 14 T 1500 14 T 1600 14 T 1700 14 T 1800 14 T 1900 14 T 2000 14 T 2100 14 T 2200 14 T 2300 14 T 2400 14"/></svg></div>
-    <div class="br"><i></i><span>Total cost of risk</span></div>
-  </div>
-</div></div></section>
-
-<section class="pad cons"><div class="w">
-  <div class="hd"><div><div class="eb">Consulting</div><h2>Your strategic Advocate, <span class="s">not just a broker.</span></h2></div><p class="intro">We paint a holistic view for our clients, from cost to coverage to people, operations, data, and risk, so that insurance decisions support the larger goals of the organizations, families, and individuals we serve.</p></div>
-  <div class="cg">
-    <div><span class="n">01</span><h3>Know your world</h3><ul><li>Industry specialization</li><li>Holistic risk advisory</li><li>Compliance guidance</li></ul></div>
-    <div><span class="n">02</span><h3>Decide with evidence</h3><ul><li>Data-driven decision support</li><li>Technology-enabled consulting</li><li>Education and executive guidance</li></ul></div>
-    <div><span class="n">03</span><h3>Stay accountable</h3><ul><li>Proactive lifecycle advocacy</li><li>Peer-level advisory and accountability</li><li>Claims advocacy</li></ul></div>
-    <div><span class="n">04</span><h3>See the whole picture</h3><ul><li>Integrated consulting</li><li>Strategic resource network</li><li>People, process and data</li></ul></div>
-  </div>
-</div></section>
-
-<section class="pad idx" id="idx"><div class="w">
-  <div class="hd"><div><div class="eb">Industries</div><h2>Built around the clients <span class="s">we know best.</span></h2></div><a class="btn" href="#">All industries<i>→</i></a></div>
-  <div class="ix">
-    <a class="on" href="#"><span class="n">01</span><h3>International <em>Flagship</em></h3><p>Diplomatic missions in the U.S. and worldwide, foreign governments and the citizens they sponsor abroad, international NGOs and foreign-owned assets.</p><span class="ar">→</span></a>
-    <a href="#"><span class="n">02</span><h3>Middle Market</h3><p>Strategic consulting and cost optimization for growing businesses through one centralized team across all 50 states.</p><span class="ar">→</span></a>
-    <a href="#"><span class="n">03</span><h3>Multinational</h3><p>Greater visibility, consistency, and coordination across borders for U.S.-based organizations with overseas operations.</p><span class="ar">→</span></a>
-    <a href="#"><span class="n">04</span><h3>Real Estate</h3><p>Insurance and risk guidance for owners, property managers, boards and the communities they serve.</p><span class="ar">→</span></a>
-    <a href="#"><span class="n">05</span><h3>Private Clients</h3><p>Guidance on protecting family, wealth, personal assets, and business interests through a holistic approach to mitigating risk.</p><span class="ar">→</span></a>
-    <a href="#"><span class="n">06</span><h3>Employee Benefits</h3><p>We help you understand what is driving cost, benchmark your program, manage risk and compliance, and build a strategy around your workforce.</p><span class="ar">→</span></a>
-  </div>
-</div></section>
-
-<section class="story"><div class="w">
-  <div class="gr"><div><div class="eb">Our Story</div><h2>From Palestine <span class="s">to Washington, DC.</span></h2></div><p>Fuad M. Sahouri came to the United States from Palestine as a child, with little more than a work ethic and a conviction that trust is built one kept promise at a time. In 1970 he and his wife Mary founded the agency that still carries the family name.</p></div>
-  <div class="tl">
-    <div><i></i><b>1962</b><strong>Arrival</strong><span>Fuad M. Sahouri arrives in the United States from Palestine.</span></div>
-    <div><i></i><b>1970</b><strong>Founding</strong><span>Fuad and Mary Sahouri found the agency in Great Falls.</span></div>
-    <div><i></i><b>1972</b><strong>Diplomatic program</strong><span>The program for diplomatic missions begins.</span></div>
-    <div><i></i><b>Today</b><strong>Second generation</strong><span>Michael, Fuad J. and Sophia Sahouri lead the firm, with Mary still a principal.</span></div>
-  </div>
-</div></section>
-
-<section class="pad svc" id="svc"><div class="w">
-  <div class="hd"><div><div class="eb">Client Services</div><h2>Self-service when convenient, <span class="s">human support when needed.</span></h2></div><p class="intro">Request a certificate, pull a policy document or pay a bill yourself, or hand it to your Advocacy Team and we'll handle it.</p></div>
-  <div class="pg">
-    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8ef0a0" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Business &amp; Personal Portal</h3><p>Policies, auto ID cards, certificates and claim status, available whenever you need them.</p><ul><li>View and download policy documents</li><li>Print auto ID cards</li><li>Track an open claim</li></ul><a class="b" href="#">Sign in to the portal<i>→</i></a></div>
-    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b2850" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 5 2 5 5"/></svg></span><h3>Benefits Portal</h3><p>Employee benefits administration for plan administrators and enrolled employees.</p><ul><li>Manage enrollment and life events</li><li>Review plan documents</li><li>Add and remove employees</li></ul><a class="b" href="#">Sign in to benefits<i>→</i></a></div>
-    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b2850" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span><h3>Billing</h3><p>Pay a premium online through the secure processor, or send payment by post.</p><ul><li>Pay online by card or bank transfer</li><li>Review payment history</li><li>Set up recurring payment</li></ul><a class="b" href="#">Pay a bill<i>→</i></a></div>
-  </div>
-  <div class="sec"><b>A note on security</b>Sahouri never asks for your portal password by phone or email, and you will never be asked to enter one on this site.</div>
-</div></section>
-
-<section class="team"><div class="w">
-  <div class="eb">Our Team</div><h2>The Advocates <span class="s">behind every account.</span></h2>
-  <div class="tg">
-    <div><div class="ph">MS</div><b>Mary Sahouri</b><span>Founder &amp; Principal</span></div>
-    <div><div class="ph">MS</div><b>Michael Sahouri</b><span>Chief Executive Officer</span></div>
-    <div><div class="ph">FS</div><b>Fuad J. Sahouri</b><span>Chief Client Officer</span></div>
-    <div><div class="ph">MA</div><b>Dr. Malikah Alturki</b><span>Chief Operations Officer</span></div>
-    <div><div class="ph">SS</div><b>Sophia Sahouri</b><span>VP of Principal Relations</span></div>
-    <div><div class="ph">DM</div><b>Doug McLellan</b><span>Chief Financial Officer</span></div>
-  </div>
-</div></section>
-
-<section class="cta">
-  <div class="eb">Get started</div>
-  <h2>Tell us what you need, <span class="s">we've got you covered.</span></h2>
-  <p>We will tell you exactly how we would handle it. No jargon, no pressure. An Advocate reads every request and follows up personally.</p>
-  <div class="ctas"><a class="btn wh" href="#">Talk to an Advocate<i>→</i></a><a class="lk" href="#">advocacy@sahouri.com</a></div>
-  <div class="ct"><span>703.883.0500</span><span>Monday to Friday, 8:30am to 5:30pm ET</span></div>
 </section>
 
-<footer><div class="w">
-  <div class="fg">
-    <div><a class="logo" href="#top"><svg class="slogo" viewBox="0 0 283 55" role="img" aria-label="Sahouri Insurance"><g fill="currentColor"><g transform="translate(-99 0)"><polygon points="138.7,25.4 137.1,23.8 135.5,22.2 133.9,23.8 132.4,25.4 130.8,27 129.2,28.6 127.6,30.2 126,31.8 124.4,33.3 122.8,34.9 121.2,36.5 119.6,38.1 118.1,39.7 116.5,41.3 114.9,39.7 113.3,38.1 111.7,36.5 110.1,34.9 108.5,33.3 106.9,31.8 105.4,30.2 103.8,28.6 102.2,27 103.8,25.4 105.4,23.8 106.9,22.2 108.5,20.6 110.1,19 111.7,17.5 113.3,15.9 114.9,14.3 116.5,12.7 118.1,11.1 119.6,9.5 121.2,7.9 126,3.2 126,0 121.2,4.8 119.6,6.3 118.1,7.9 116.5,9.5 114.9,11.1 113.3,12.7 111.7,14.3 110.1,15.9 108.5,17.5 106.9,19 105.4,20.6 103.8,22.2 102.2,23.8 100.6,25.4 99,27 100.6,28.6 102.2,30.2 103.8,31.8 105.4,33.3 106.9,34.9 108.5,36.5 110.1,38.1 111.7,39.7 113.3,41.3 114.9,42.9 116.5,44.5 118.1,42.9 119.6,41.3 121.2,39.7 122.8,38.1 124.4,36.5 126,34.9 127.6,33.3 129.2,31.8 130.8,30.2 132.4,28.6 133.9,27 135.5,25.4 137.1,27 135.5,28.6 133.9,30.2 132.4,31.8 130.8,33.3 129.2,34.9 127.6,36.5 126,38.1 126,38.1 126,41.3 126,41.3 127.6,39.7 129.2,38.1 130.8,36.5 132.4,34.9 133.9,33.3 135.5,31.8 137.1,30.2 138.7,28.6 140.3,27"/><polygon points="151.4,25.4 149.8,23.8 148.2,22.2 146.6,20.6 145.1,19 143.5,17.5 141.9,15.9 140.3,14.3 138.7,12.7 137.1,11.1 135.5,9.5 133.9,11.1 132.4,12.7 130.8,14.3 129.2,15.9 127.6,17.5 126,19 124.4,20.6 122.8,22.2 121.2,23.8 119.6,25.4 118.1,27 116.5,28.6 114.9,27 116.5,25.4 118.1,23.8 119.6,22.2 121.2,20.6 122.8,19 124.4,17.5 126,15.9 126,12.7 122.8,15.9 121.2,17.5 119.6,19 118.1,20.6 116.5,22.2 114.9,23.8 113.3,25.4 111.7,27 113.3,28.6 114.9,30.2 116.5,31.8 118.1,30.2 119.6,28.6 121.2,27 122.8,25.4 124.4,23.8 126,22.2 127.6,20.6 129.2,19 130.8,17.5 132.4,15.9 133.9,14.3 135.5,12.7 137.1,14.3 138.7,15.9 140.3,17.5 141.9,19 143.5,20.6 145.1,22.2 146.6,23.8 148.2,25.4 149.8,27 148.2,28.6 146.6,30.2 145.1,31.8 143.5,33.3 141.9,34.9 140.3,36.5 138.7,38.1 137.1,39.7 135.5,41.3 133.9,42.9 132.4,44.5 130.8,46 129.2,47.6 127.6,49.2 126,50.8 126,50.8 126,54 126,54 127.6,52.4 129.2,50.8 130.8,49.2 132.4,47.6 133.9,46 135.5,44.5 137.1,42.9 138.7,41.3 140.3,39.7 141.9,38.1 143.5,36.5 145.1,34.9 146.6,33.3 148.2,31.8 149.8,30.2 151.4,28.6 153,27"/><polygon fill="var(--lg-acc,currentColor)" points="145.1,25.4 143.5,23.8 141.9,22.2 140.3,20.6 138.7,19 137.1,17.5 135.5,15.9 133.9,17.5 132.4,19 130.8,20.6 129.2,22.2 127.6,23.8 126,25.4 124.4,27 122.8,28.6 121.2,30.2 119.6,31.8 118.1,33.3 116.5,34.9 114.9,33.3 113.3,31.8 111.7,30.2 110.1,28.6 108.5,27 110.1,25.4 111.7,23.8 113.3,22.2 114.9,20.6 116.5,19 118.1,17.5 119.6,15.9 121.2,14.3 126,9.5 126,6.4 121.2,11.1 119.6,12.7 118.1,14.3 116.5,15.9 114.9,17.5 113.3,19 111.7,20.6 110.1,22.2 108.5,23.8 106.9,25.4 105.4,27 106.9,28.6 108.5,30.2 110.1,31.8 111.7,33.3 113.3,34.9 114.9,36.5 116.5,38.1 118.1,36.5 119.6,34.9 121.2,33.3 122.8,31.8 124.4,30.2 126,28.6 127.6,27 129.2,25.4 130.8,23.8 132.4,22.2 133.9,20.6 135.5,19 137.1,20.6 138.7,22.2 140.3,23.8 141.9,25.4 143.5,27 141.9,28.6 140.3,30.2 138.7,31.8 137.1,33.3 135.5,34.9 133.9,36.5 132.4,38.1 130.8,39.7 129.2,41.3 127.6,42.9 126,44.5 126,44.5 126,47.6 126,47.6 127.6,46 129.2,44.5 130.8,42.9 132.4,41.3 133.9,39.7 135.5,38.1 137.1,36.5 138.7,34.9 140.3,33.3 141.9,31.8 143.5,30.2 145.1,28.6 146.6,27"/></g><g transform="translate(48 -66)"><path d="M30.8,121.1v-9.6h1.2v9.6H30.8z"/><path d="M56.4,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H56.4z"/><path d="M80.2,118.3c0,1.8-1.8,3.1-4.9,3.1c-2.1,0-4.1-0.7-5.6-2l0.8-0.9c1.4,1.2,3,1.8,4.9,1.8c2.3,0,3.7-0.7,3.7-1.9 c0-1.2-1.4-1.5-4-1.7c-2.6-0.2-5-0.8-5-2.7c0-1.8,2.3-2.8,4.9-2.8c2.1,0,3.8,0.7,4.9,1.7l-0.9,0.8c-0.9-0.9-2.3-1.4-4-1.4 c-1.7,0-3.7,0.5-3.7,1.7c0,1.2,1.8,1.4,4.1,1.6C78.1,115.8,80.2,116.4,80.2,118.3z"/><path d="M103.4,111.4v5.1c0,2.8-1.8,4.8-5.1,4.8c-3.3,0-5.1-2-5.1-4.8v-5.1h1.2v5c0,2.4,1.4,3.8,3.9,3.8 c2.5,0,3.9-1.5,3.9-3.8v-5H103.4z"/><path d="M126.3,121.1l-3.2-3.7h-4.6v3.7h-1.2v-9.6h6.5c2.1,0,3.7,1.1,3.7,3c0,1.7-1.2,2.7-3,2.9l3.3,3.7H126.3z M123.7,116.3c1.6,0,2.6-0.6,2.6-1.9c0-1.3-1-1.9-2.6-1.9h-5.2v3.8H123.7z"/><path d="M148.8,118.5h-6.5l-1.4,2.6h-1.3l5.3-9.6h1.3l5.3,9.6h-1.3L148.8,118.5z M148.2,117.4l-2.7-4.9l-2.7,4.9H148.2z"/><path d="M174.5,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H174.5z"/><path d="M197.6,118.4l1.1,0.5c-0.9,1.4-2.6,2.4-4.9,2.4c-3.6,0-5.8-2-5.8-5.1c0-3.1,2.2-5.1,5.8-5.1 c2.3,0,4,0.9,4.9,2.4l-1.1,0.5c-0.8-1.3-2.1-1.8-3.8-1.8c-2.8,0-4.6,1.4-4.6,4c0,2.7,1.8,4,4.6,4 C195.5,120.3,196.9,119.7,197.6,118.4z"/><path d="M221.2,120v1.1h-9.3v-9.6h9.2v1.1h-8v3.1h6.8v1.1h-6.8v3.3H221.2z"/><path d="M203.4,84.6h6.8c0.6,0,1.3-0.1,1.9-0.4c0.7-0.1,1.3-0.6,1.7-1c0.6-0.6,1-1.2,1.3-1.9c0.4-0.7,0.6-1.6,0.6-2.6 c0-0.6-0.1-1.2-0.3-1.9c-0.1-0.7-0.3-1.3-0.7-2c-0.4-0.6-0.9-1.2-1.6-1.6c-0.7-0.4-1.7-0.7-2.9-0.7H201c0,9.8,0,19.5,0,29.3h-6.8 V66.5h16c1.9,0,3.5,0.3,4.9,0.9c1.6,0.6,2.9,1.4,3.9,2.5c1,1.2,1.9,2.5,2.5,3.9c0.6,1.4,0.9,3.2,0.9,4.9c0,2.6-0.6,4.9-1.9,6.9 c-1.4,2-3.2,3.5-5.3,4.3c2.9,3.9,5.8,7.8,8.7,11.8h-7.9c-1.4-1.9-2.9-3.7-4.2-5.6C208.9,92.4,206.2,88.5,203.4,84.6z"/><polygon points="234,101.7 227.2,101.7 227.2,66.5 234,66.5"/><polygon points="117.4,66.5 117.4,101.7 110.6,101.7 110.6,87.7 93.3,87.7 93.3,101.7 86.5,101.7 86.5,66.5 93.3,66.5 93.3,81.7 110.6,81.7 110.6,66.5"/><path d="M33.2,101.7c-5.6,0-11-1.8-15.2-5.2l4.2-4.7c3.7,2.8,7.3,4.1,11.2,4.1c3.7,0,6-1.5,6-3.8V92c0-2.4-1.7-3.5-8-5 c-8.2-2-12.1-4-12.1-10.3v-0.1c0-6,5.1-10.1,12.7-10.1c5,0,9.5,1.4,13.3,4.1l-3.7,5c-3.5-2.2-6.7-3.3-9.7-3.3c-4,0-5.4,1.9-5.4,3.6 V76c0,2.8,2.3,3.6,8.5,5.1c8.4,2.1,11.5,4.8,11.5,10.1v0.1C46.5,97.8,41.4,101.7,33.2,101.7z"/><path d="M138.9,101.7c-10.3,0-18-7.5-18-17.5v-0.1c0-9.9,8-17.6,18.1-17.6c10.3,0,18,7.5,18,17.5v0.1 C157.1,94,149.1,101.7,138.9,101.7z M138.9,72.8c-6.2,0-10.8,4.8-10.8,11.2v0.1c0,6.3,4.8,11.3,10.9,11.3c6.2,0,10.8-4.8,10.8-11.2 v-0.1C149.8,77.8,145.1,72.8,138.9,72.8z"/><path d="M175.5,101.7c-9.6,0-14.9-5.5-14.9-15.3V66.5h7v19.7c0,5.8,2.9,9.1,8,9.1s8-3.2,8-8.9V66.5h7v19.6 C190.7,96.2,185.3,101.7,175.5,101.7z"/><polygon points="59.6,90.3 64.6,90.3 67.6,96.1 56.3,96.1 53.7,101.7 46.3,101.7 64.4,66.5 64.9,66.5 83,101.7 75.8,101.7 64.6,79.7"/></g></g></svg></a><p class="ab">Peace of mind, beyond insurance.</p><p>Family-owned and 100% independent since 1970. An advisory-first brokerage rooted in Washington, DC, with global reach across 18+ major cities.</p></div>
-    <div><h4>Industries</h4><ul><li>Employee Benefits</li><li>Business Insurance</li><li>International</li><li>Middle Market</li><li>Multinational</li><li>Real Estate</li><li>Private Clients</li></ul></div>
-    <div><h4>Why Sahouri</h4><ul><li>Case Studies</li><li>Our Story</li><li>Our Team</li><li>Careers</li><li>Advocacy Journal</li></ul></div>
-    <div><h4>Office</h4><ul><li>8200 Greensboro Drive</li><li>Suite 1550</li><li>McLean, VA 22102, USA</li><li>Mon–Fri, 8:30am–5:30pm ET</li></ul></div>
-  </div>
-  <div class="fb"><span>© 2026 Sahouri Insurance &amp; Financial Services. All rights reserved.</span><span>Privacy Policy · Terms of Use · Licensed insurance producer.</span></div>
-  <div class="note">Concept preview. Team photos are placeholders. The "Who are we protecting?" chooser labels are proposed wording.</div>
-</div></footer>
+<div class="part"><div class="row"><span class="lab">RECOGNIZED &amp; PARTNERED</span><div class="mqv"><div class="mqt"><span>Top 10% Best Practices Agency</span><span class="o">Lloyd’s of London</span><span>AIG</span><span class="o">Rough Notes recognition</span><span>Agent for the Future</span><span>Top 10% Best Practices Agency</span><span class="o">Lloyd’s of London</span><span>AIG</span><span class="o">Rough Notes recognition</span><span>Agent for the Future</span><span>Top 10% Best Practices Agency</span><span class="o">Lloyd’s of London</span><span>AIG</span><span class="o">Rough Notes recognition</span><span>Agent for the Future</span><span>Top 10% Best Practices Agency</span><span class="o">Lloyd’s of London</span><span>AIG</span><span class="o">Rough Notes recognition</span><span>Agent for the Future</span></div></div></div></div>
 
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
+<section class="pad" id="serve"><div class="w">
+  <div class="sh"><div><div class="eb"><i class="dm"></i>Who we serve</div><h2>Built around <em class="s">your world.</em></h2></div><p>Six practices. One team of Advocates who already speak your language.</p></div>
+  <div class="acc"><div class="p on" data-i="01"><div class="bg img"></div><span class="n"><b>01</b><em> · FLAGSHIP PRACTICE</em></span><span class="vt">International</span><span class="pl">+</span><div class="full"><h3>International</h3><p>Specialized insurance and health solutions for diplomatic missions, foreign ministries, global nonprofits, sponsored populations, and foreign-owned assets in the U.S. and abroad.</p><ul><li>Long-term insurability</li><li>Multilingual service team</li><li>VIP personal coverage</li></ul><a class="btn g" href="#">Explore International<i>→</i></a></div><i class="tmr"></i></div><div class="p" data-i="02"><div class="bg"></div><span class="n"><b>02</b><em> · ALL 50 STATES</em></span><span class="vt">Middle Market</span><span class="pl">+</span><div class="full"><h3>Middle Market</h3><p>Strategic consulting and cost optimization for growing businesses through one centralized team across all 50 states.</p><ul><li>Greater complexity</li><li>Higher stakes</li></ul><a class="btn g" href="#">Explore Middle Market<i>→</i></a></div><i class="tmr"></i></div><div class="p" data-i="03"><div class="bg"></div><span class="n"><b>03</b><em> · 18+ MAJOR CITIES</em></span><span class="vt">Multinational</span><span class="pl">+</span><div class="full"><h3>Multinational</h3><p>Greater visibility, consistency, and coordination across borders for U.S.-based organizations with overseas operations.</p><ul><li>U.S.-based multinationals</li></ul><a class="btn g" href="#">Explore Multinational<i>→</i></a></div><i class="tmr"></i></div><div class="p" data-i="04"><div class="bg"></div><span class="n"><b>04</b><em> · TWO PRACTICES</em></span><span class="vt">Real Estate</span><span class="pl">+</span><div class="full"><h3>Real Estate</h3><p>Insurance and risk guidance for owners, property managers, boards and the communities they serve.</p><ul><li>Commercial</li><li>Residential</li></ul><a class="btn g" href="#">Explore Real Estate<i>→</i></a></div><i class="tmr"></i></div><div class="p" data-i="05"><div class="bg"></div><span class="n"><b>05</b><em> · EXECUTIVES AND FAMILIES</em></span><span class="vt">Private Clients</span><span class="pl">+</span><div class="full"><h3>Private Clients</h3><p>Guidance on protecting family, wealth, personal assets, and business interests through a holistic approach to mitigating risk.</p><ul><li>Annual review</li></ul><a class="btn g" href="#">Explore Private Clients<i>→</i></a></div><i class="tmr"></i></div><div class="p g" data-i="06"><div class="bg"></div><span class="n"><b>06</b><em> · MORE INDUSTRIES</em></span><span class="vt">More industries</span><span class="pl">+</span><div class="full"><h3>More industries</h3><p>Employee Benefits and Business Insurance, each with its own Advocacy Team.</p><ul><li>Employee Benefits</li><li>Business Insurance</li></ul><a class="btn g" href="#">All industries<i>→</i></a></div><i class="tmr"></i></div></div>
+</div></section>
+
+<section class="pad apart"><div class="w">
+  <div class="eb"><i class="dm"></i>What sets us apart</div>
+  <div class="big"><b>Advocates,</b> <em>not vendors.</em></div>
+  <div class="ap">
+    <div class="quote"><q>“We have enjoyed impeccable cooperation with Sahouri for over 15 years, no one can replace their remarkable service. I strongly recommend them to all Diplomatic Missions and my friends.”</q><div class="who"><div class="av"><span>A</span></div><div><b>Ambassador</b>Diplomatic Mission · client 15+ years</div></div></div>
+    <div><h4><i class="dm"></i>Independent</h4><p>Maintaining our independence gives us the freedom to consult in our way: closer to our clients, broader in perspective, free from any external influence or constraints. The result: better decisions, stronger advocacy, and bespoke strategies designed for client priorities, not investor benefits.</p></div>
+    <div><h4><i class="dm"></i>Specialized</h4><p>Behind every account are specialized Advocates who know your market, backed by a thorough recruiting, training and development program.</p><h4 style="margin-top:26px"><i class="dm"></i>All year</h4><p>We partner with clients as a strategic resource, helping you think through the decisions that shape your risk all year, not just at renewal.</p></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="w proc">
+  <div class="stick"><div class="eb"><i class="dm"></i>How we work</div><h2>Advisory, from first call <em class="s">to renewal.</em></h2><p>While many brokers sell products, we build relationships that outlast transactions. What keeps them is the advocacy after the paperwork is signed.</p><a class="btn" href="#">Talk to an Advocate<i>→</i></a></div>
+  <div>
+    <div class="step"><i class="sl"></i><div class="k"><span>01</span></div><div><h3>We understand your world first.</h3><p>Before any quote, your Advocate maps how you actually operate: your properties, your people, your contracts, your exposure.</p></div></div>
+    <div class="step"><div class="k"><span>02</span></div><div><h3>We build and place the right program.</h3><p>Coverage designed around your risk, then placed with the carriers that fit it, at terms we negotiate on your behalf.</p></div></div>
+    <div class="step"><div class="k"><span>03</span></div><div><h3>We’re accountable when it counts.</h3><p>At renewal and at claim time, the Advocacy Team that knows your account is the one pushing your case.</p></div></div>
+    <div class="step"><div class="k"><span>04</span></div><div><h3>We keep advocating on your behalf.</h3><p>Scheduled reviews through the year, with your exposure rechecked against what changed in your year, not just what changed in the market.</p></div></div>
+  </div>
+</div></section>
+
+<section class="pad team"><div class="w">
+  <div class="sh"><div><div class="eb" style="color:var(--g2)"><i class="dm"></i>Your advocacy team</div><h2>Advocacy at <em class="s">every level.</em></h2></div><p>Peer-level Advocates who know your business, understand your priorities, and stay accountable year after year.</p></div>
+  <div class="tg">
+    <div class="tm"><div class="ph"><i><span>MS</span></i></div><b>Mary Sahouri</b><span class="r">Founder &amp; Principal</span></div>
+    <div class="tm"><div class="ph"><i><span>MS</span></i></div><b>Michael Sahouri</b><span class="r">Chief Executive Officer</span></div>
+    <div class="tm"><div class="ph"><i><span>FS</span></i></div><b>Fuad J. Sahouri</b><span class="r">Chief Client Officer</span></div>
+    <div class="tm"><div class="ph"><i><span>MA</span></i></div><b>Dr. Malikah Alturki</b><span class="r">Chief Operations Officer</span></div>
+    <div class="tm"><div class="ph"><i><span>SS</span></i></div><b>Sophia Sahouri</b><span class="r">VP of Principal Relations</span></div>
+    <div class="tm"><div class="ph"><i><span>DM</span></i></div><b>Doug McLellan</b><span class="r">Chief Financial Officer</span></div>
+  </div>
+  <div class="tq"><div class="big"><span>“</span></div><div><q>Our clients deserve more than access to coverage. They deserve peer-level Advocates who know their business, understand their priorities, and stay accountable year after year.</q><span class="who"><b>Fuad J. Sahouri</b> · Chief Client Officer</span></div></div>
+</div></section>
+
+<section class="pad"><div class="w ts">
+  <div class="tech"><div class="eb"><i class="dm"></i>Technology that serves people</div><h3>Great people, backed by technology.</h3><p>Our Advocates pair professional judgment with data and technology, so the advice you get is faster, better informed and easier to act on.</p>
+    <div class="tl">
+      <div><span class="ic"></span><div><b>Internal efficiency</b><p>Technology, automation, and AI-assisted workflows give our Advocates more time to focus on clients.</p></div></div>
+      <div><span class="ic"></span><div><b>Predictive insight</b><p>Benchmarking, claims insights, market intelligence, and data analytics help clients anticipate risks.</p></div></div>
+      <div><span class="ic"></span><div><b>Privacy and data protection</b><p>Cybersecurity and data protection practices designed to safeguard sensitive client information.</p></div></div>
+    </div></div>
+  <div class="svc"><div class="ghost"></div><div class="eb"><i class="dm" style="background:#fff"></i>Already a client?</div><h3>Handle the routine yourself, any time.</h3><p>Certificates, documents and billing, without waiting on anyone.</p>
+    <a class="it" href="#"><div><b>Request a certificate of insurance</b><small>Tell us the holder and the deadline, and an Advocate issues it.</small></div><i>→</i></a>
+    <a class="it" href="#"><div><b>Policy documents and ID cards</b><small>Pull what you need without waiting on anyone.</small></div><i>→</i></a>
+    <a class="it" href="#"><div><b>Billing and payments</b><small>Review invoices and set up recurring billing.</small></div><i>→</i></a>
+  </div>
+</div></section>
+
+<div class="end">
+  <section class="cta"><div class="rings"><i></i><i></i><i></i></div><div class="w" style="position:relative">
+    <div class="eb"><i class="dm"></i>Peace of mind, beyond insurance</div>
+    <h2>Tell us what you need, <em class="s">we’ve got you covered.</em></h2>
+    <p>We will tell you exactly how we would handle it. No jargon, no pressure. An Advocate reads every request and follows up personally.</p>
+    <div class="ctas"><a class="btn g" href="#">Talk to an Advocate<i>→</i></a><a class="btn l" href="#">Email us</a></div>
+    <div class="ct">703.883.0500 <i class="dm"></i> advocacy@sahouri.com</div>
+  </div></section>
+  <footer><div class="w">
+    <div class="fg">
+      <div><a class="logo" href="#top"><svg class="slogo" viewBox="0 0 283 55" role="img" aria-label="Sahouri Insurance"><g fill="currentColor"><g transform="translate(-99 0)"><polygon points="138.7,25.4 137.1,23.8 135.5,22.2 133.9,23.8 132.4,25.4 130.8,27 129.2,28.6 127.6,30.2 126,31.8 124.4,33.3 122.8,34.9 121.2,36.5 119.6,38.1 118.1,39.7 116.5,41.3 114.9,39.7 113.3,38.1 111.7,36.5 110.1,34.9 108.5,33.3 106.9,31.8 105.4,30.2 103.8,28.6 102.2,27 103.8,25.4 105.4,23.8 106.9,22.2 108.5,20.6 110.1,19 111.7,17.5 113.3,15.9 114.9,14.3 116.5,12.7 118.1,11.1 119.6,9.5 121.2,7.9 126,3.2 126,0 121.2,4.8 119.6,6.3 118.1,7.9 116.5,9.5 114.9,11.1 113.3,12.7 111.7,14.3 110.1,15.9 108.5,17.5 106.9,19 105.4,20.6 103.8,22.2 102.2,23.8 100.6,25.4 99,27 100.6,28.6 102.2,30.2 103.8,31.8 105.4,33.3 106.9,34.9 108.5,36.5 110.1,38.1 111.7,39.7 113.3,41.3 114.9,42.9 116.5,44.5 118.1,42.9 119.6,41.3 121.2,39.7 122.8,38.1 124.4,36.5 126,34.9 127.6,33.3 129.2,31.8 130.8,30.2 132.4,28.6 133.9,27 135.5,25.4 137.1,27 135.5,28.6 133.9,30.2 132.4,31.8 130.8,33.3 129.2,34.9 127.6,36.5 126,38.1 126,38.1 126,41.3 126,41.3 127.6,39.7 129.2,38.1 130.8,36.5 132.4,34.9 133.9,33.3 135.5,31.8 137.1,30.2 138.7,28.6 140.3,27"/><polygon points="151.4,25.4 149.8,23.8 148.2,22.2 146.6,20.6 145.1,19 143.5,17.5 141.9,15.9 140.3,14.3 138.7,12.7 137.1,11.1 135.5,9.5 133.9,11.1 132.4,12.7 130.8,14.3 129.2,15.9 127.6,17.5 126,19 124.4,20.6 122.8,22.2 121.2,23.8 119.6,25.4 118.1,27 116.5,28.6 114.9,27 116.5,25.4 118.1,23.8 119.6,22.2 121.2,20.6 122.8,19 124.4,17.5 126,15.9 126,12.7 122.8,15.9 121.2,17.5 119.6,19 118.1,20.6 116.5,22.2 114.9,23.8 113.3,25.4 111.7,27 113.3,28.6 114.9,30.2 116.5,31.8 118.1,30.2 119.6,28.6 121.2,27 122.8,25.4 124.4,23.8 126,22.2 127.6,20.6 129.2,19 130.8,17.5 132.4,15.9 133.9,14.3 135.5,12.7 137.1,14.3 138.7,15.9 140.3,17.5 141.9,19 143.5,20.6 145.1,22.2 146.6,23.8 148.2,25.4 149.8,27 148.2,28.6 146.6,30.2 145.1,31.8 143.5,33.3 141.9,34.9 140.3,36.5 138.7,38.1 137.1,39.7 135.5,41.3 133.9,42.9 132.4,44.5 130.8,46 129.2,47.6 127.6,49.2 126,50.8 126,50.8 126,54 126,54 127.6,52.4 129.2,50.8 130.8,49.2 132.4,47.6 133.9,46 135.5,44.5 137.1,42.9 138.7,41.3 140.3,39.7 141.9,38.1 143.5,36.5 145.1,34.9 146.6,33.3 148.2,31.8 149.8,30.2 151.4,28.6 153,27"/><polygon fill="var(--lg-acc,currentColor)" points="145.1,25.4 143.5,23.8 141.9,22.2 140.3,20.6 138.7,19 137.1,17.5 135.5,15.9 133.9,17.5 132.4,19 130.8,20.6 129.2,22.2 127.6,23.8 126,25.4 124.4,27 122.8,28.6 121.2,30.2 119.6,31.8 118.1,33.3 116.5,34.9 114.9,33.3 113.3,31.8 111.7,30.2 110.1,28.6 108.5,27 110.1,25.4 111.7,23.8 113.3,22.2 114.9,20.6 116.5,19 118.1,17.5 119.6,15.9 121.2,14.3 126,9.5 126,6.4 121.2,11.1 119.6,12.7 118.1,14.3 116.5,15.9 114.9,17.5 113.3,19 111.7,20.6 110.1,22.2 108.5,23.8 106.9,25.4 105.4,27 106.9,28.6 108.5,30.2 110.1,31.8 111.7,33.3 113.3,34.9 114.9,36.5 116.5,38.1 118.1,36.5 119.6,34.9 121.2,33.3 122.8,31.8 124.4,30.2 126,28.6 127.6,27 129.2,25.4 130.8,23.8 132.4,22.2 133.9,20.6 135.5,19 137.1,20.6 138.7,22.2 140.3,23.8 141.9,25.4 143.5,27 141.9,28.6 140.3,30.2 138.7,31.8 137.1,33.3 135.5,34.9 133.9,36.5 132.4,38.1 130.8,39.7 129.2,41.3 127.6,42.9 126,44.5 126,44.5 126,47.6 126,47.6 127.6,46 129.2,44.5 130.8,42.9 132.4,41.3 133.9,39.7 135.5,38.1 137.1,36.5 138.7,34.9 140.3,33.3 141.9,31.8 143.5,30.2 145.1,28.6 146.6,27"/></g><g transform="translate(48 -66)"><path d="M30.8,121.1v-9.6h1.2v9.6H30.8z"/><path d="M56.4,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H56.4z"/><path d="M80.2,118.3c0,1.8-1.8,3.1-4.9,3.1c-2.1,0-4.1-0.7-5.6-2l0.8-0.9c1.4,1.2,3,1.8,4.9,1.8c2.3,0,3.7-0.7,3.7-1.9 c0-1.2-1.4-1.5-4-1.7c-2.6-0.2-5-0.8-5-2.7c0-1.8,2.3-2.8,4.9-2.8c2.1,0,3.8,0.7,4.9,1.7l-0.9,0.8c-0.9-0.9-2.3-1.4-4-1.4 c-1.7,0-3.7,0.5-3.7,1.7c0,1.2,1.8,1.4,4.1,1.6C78.1,115.8,80.2,116.4,80.2,118.3z"/><path d="M103.4,111.4v5.1c0,2.8-1.8,4.8-5.1,4.8c-3.3,0-5.1-2-5.1-4.8v-5.1h1.2v5c0,2.4,1.4,3.8,3.9,3.8 c2.5,0,3.9-1.5,3.9-3.8v-5H103.4z"/><path d="M126.3,121.1l-3.2-3.7h-4.6v3.7h-1.2v-9.6h6.5c2.1,0,3.7,1.1,3.7,3c0,1.7-1.2,2.7-3,2.9l3.3,3.7H126.3z M123.7,116.3c1.6,0,2.6-0.6,2.6-1.9c0-1.3-1-1.9-2.6-1.9h-5.2v3.8H123.7z"/><path d="M148.8,118.5h-6.5l-1.4,2.6h-1.3l5.3-9.6h1.3l5.3,9.6h-1.3L148.8,118.5z M148.2,117.4l-2.7-4.9l-2.7,4.9H148.2z"/><path d="M174.5,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H174.5z"/><path d="M197.6,118.4l1.1,0.5c-0.9,1.4-2.6,2.4-4.9,2.4c-3.6,0-5.8-2-5.8-5.1c0-3.1,2.2-5.1,5.8-5.1 c2.3,0,4,0.9,4.9,2.4l-1.1,0.5c-0.8-1.3-2.1-1.8-3.8-1.8c-2.8,0-4.6,1.4-4.6,4c0,2.7,1.8,4,4.6,4 C195.5,120.3,196.9,119.7,197.6,118.4z"/><path d="M221.2,120v1.1h-9.3v-9.6h9.2v1.1h-8v3.1h6.8v1.1h-6.8v3.3H221.2z"/><path d="M203.4,84.6h6.8c0.6,0,1.3-0.1,1.9-0.4c0.7-0.1,1.3-0.6,1.7-1c0.6-0.6,1-1.2,1.3-1.9c0.4-0.7,0.6-1.6,0.6-2.6 c0-0.6-0.1-1.2-0.3-1.9c-0.1-0.7-0.3-1.3-0.7-2c-0.4-0.6-0.9-1.2-1.6-1.6c-0.7-0.4-1.7-0.7-2.9-0.7H201c0,9.8,0,19.5,0,29.3h-6.8 V66.5h16c1.9,0,3.5,0.3,4.9,0.9c1.6,0.6,2.9,1.4,3.9,2.5c1,1.2,1.9,2.5,2.5,3.9c0.6,1.4,0.9,3.2,0.9,4.9c0,2.6-0.6,4.9-1.9,6.9 c-1.4,2-3.2,3.5-5.3,4.3c2.9,3.9,5.8,7.8,8.7,11.8h-7.9c-1.4-1.9-2.9-3.7-4.2-5.6C208.9,92.4,206.2,88.5,203.4,84.6z"/><polygon points="234,101.7 227.2,101.7 227.2,66.5 234,66.5"/><polygon points="117.4,66.5 117.4,101.7 110.6,101.7 110.6,87.7 93.3,87.7 93.3,101.7 86.5,101.7 86.5,66.5 93.3,66.5 93.3,81.7 110.6,81.7 110.6,66.5"/><path d="M33.2,101.7c-5.6,0-11-1.8-15.2-5.2l4.2-4.7c3.7,2.8,7.3,4.1,11.2,4.1c3.7,0,6-1.5,6-3.8V92c0-2.4-1.7-3.5-8-5 c-8.2-2-12.1-4-12.1-10.3v-0.1c0-6,5.1-10.1,12.7-10.1c5,0,9.5,1.4,13.3,4.1l-3.7,5c-3.5-2.2-6.7-3.3-9.7-3.3c-4,0-5.4,1.9-5.4,3.6 V76c0,2.8,2.3,3.6,8.5,5.1c8.4,2.1,11.5,4.8,11.5,10.1v0.1C46.5,97.8,41.4,101.7,33.2,101.7z"/><path d="M138.9,101.7c-10.3,0-18-7.5-18-17.5v-0.1c0-9.9,8-17.6,18.1-17.6c10.3,0,18,7.5,18,17.5v0.1 C157.1,94,149.1,101.7,138.9,101.7z M138.9,72.8c-6.2,0-10.8,4.8-10.8,11.2v0.1c0,6.3,4.8,11.3,10.9,11.3c6.2,0,10.8-4.8,10.8-11.2 v-0.1C149.8,77.8,145.1,72.8,138.9,72.8z"/><path d="M175.5,101.7c-9.6,0-14.9-5.5-14.9-15.3V66.5h7v19.7c0,5.8,2.9,9.1,8,9.1s8-3.2,8-8.9V66.5h7v19.6 C190.7,96.2,185.3,101.7,175.5,101.7z"/><polygon points="59.6,90.3 64.6,90.3 67.6,96.1 56.3,96.1 53.7,101.7 46.3,101.7 64.4,66.5 64.9,66.5 83,101.7 75.8,101.7 64.6,79.7"/></g></g></svg></a><p class="ab">Peace of mind, beyond insurance.</p><p>Family-owned and 100% independent since 1970. An advisory-first brokerage rooted in Washington, DC, with global reach across 18+ major cities.</p></div>
+      <div><h4>Industries</h4><ul><li>Employee Benefits</li><li>Business Insurance</li><li>International</li><li>Middle Market</li><li>Multinational</li><li>Real Estate</li><li>Private Clients</li></ul></div>
+      <div><h4>Why Sahouri</h4><ul><li>Case Studies</li><li>Our Story</li><li>Our Team</li><li>Careers</li><li>Advocacy Journal</li></ul></div>
+      <div><h4>Office</h4><ul><li>8200 Greensboro Drive</li><li>Suite 1550</li><li>McLean, VA 22102, USA</li><li>Mon–Fri, 8:30am–5:30pm ET</li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Sahouri Insurance &amp; Financial Services. All rights reserved.</span><span>Privacy Policy · Terms of Use · Licensed insurance producer.</span></div>
+  </div></footer>
+  <div class="note">Concept preview. Team photos are placeholders; the earth imagery is NASA Blue Marble.</div>
+</div>
+<div class="prog"></div><div class="cur"></div>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script>
 <script>
-window.PICK=[{"k": "International \u00b7 since 1972", "h": "Insurance for diplomatic missions <span class=\"s\">and the governments behind them.</span>", "p": "Embassies, consulates, and UN missions have trusted Sahouri for property, auto, and health coverage that meets State Department requirements.", "r": "Multilingual service team", "l": "Explore International"}, {"k": "Middle Market \u00b7 All 50 states", "h": "Mid-sized businesses are outgrowing <span class=\"s\">transactional insurance.</span>", "p": "As organizations grow, risk, people, compliance, and financial decisions become more complex and more consequential.", "r": "Greater complexity \u00b7 Higher stakes", "l": "Explore Middle Market"}, {"k": "Multinational \u00b7 18+ major cities", "h": "Global growth doesn't require <span class=\"s\">greater risk complexity.</span>", "p": "Bring insurance, benefits, workforce needs, and regulatory requirements into one global strategy with greater visibility, control, and confidence.", "r": "U.S.-based multinationals", "l": "Explore Multinational"}, {"k": "Real Estate \u00b7 Two practices", "h": "Real estate insurance for <span class=\"s\">every side of the property.</span>", "p": "Commercial portfolios and residential communities carry different risks, decided by different people. We have a dedicated practice for each.", "r": "Commercial \u00b7 Residential", "l": "Explore Real Estate"}, {"k": "Private Clients", "h": "You look after the company. <span class=\"s\">We look after you.</span>", "p": "Our Private Client team takes it off your plate, with an annual review and an Advocacy Team that keeps your coverage current as your life changes.", "r": "Annual review", "l": "Explore Private Clients"}, {"k": "Employee Benefits", "h": "Take greater control of <span class=\"s\">your benefits spend.</span>", "p": "We help you understand what is driving cost, benchmark your program, manage risk and compliance, and build a strategy around your workforce and financial goals.", "r": "Benchmark your program", "l": "Explore Employee Benefits"}];
 (function(){
 gsap.registerPlugin(ScrollTrigger);
 const q=(a,r)=>[...(r||document).querySelectorAll(a)];
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* hero */
-const hero=gsap.timeline({defaults:{ease:'power3.out'}});
-hero.from('header',{y:-30,opacity:0,duration:.7})
- .from('.hero h1',{y:50,opacity:0,duration:1},'-=.3')
- .from('.hero .lead, .hero .ctas, .hero .trust',{y:24,opacity:0,stagger:.12,duration:.7},'-=.6')
- .from('.pick',{x:60,opacity:0,duration:1},'-=.9')
- .from('.chips span',{y:14,opacity:0,stagger:.05,duration:.4},'-=.6')
- .from('.res',{y:30,opacity:0,duration:.7},'-=.3')
- .from('.alt>div',{y:20,opacity:0,stagger:.1,duration:.5},'-=.4');
-/* chooser: switches card, auto-cycles until clicked */
-const chips=q('.chips span'),res=document.querySelector('.res');
-if(res&&window.PICK){
- const bar=document.createElement('i');bar.className='bar';res.appendChild(bar);
- let cur=0,auto=true,timer;
- function show(i){cur=i;chips.forEach((c,j)=>c.classList.toggle('on',j===i));const d=PICK[i];
-  const parts=[res.querySelector('.k'),res.querySelector('h3'),res.querySelector('p'),res.querySelector('.row')];
-  gsap.to(parts,{y:-10,opacity:0,duration:.22,stagger:.03,onComplete(){
-   parts[0].textContent=d.k;parts[1].innerHTML=d.h;parts[2].textContent=d.p;
-   parts[3].querySelector('span').textContent=d.r;parts[3].querySelector('a').firstChild.textContent=d.l;
-   gsap.fromTo(parts,{y:14,opacity:0},{y:0,opacity:1,duration:.45,stagger:.05,ease:'power2.out'});}});
-  if(auto)run();}
- function run(){gsap.killTweensOf(bar);gsap.fromTo(bar,{width:'0%'},{width:'100%',duration:5,ease:'none',onComplete(){if(auto)show((cur+1)%chips.length)}});}
- chips.forEach((c,i)=>c.addEventListener('click',()=>{auto=false;gsap.killTweensOf(bar);gsap.to(bar,{width:0,duration:.3});show(i)}));
- hero.eventCallback('onComplete',run);
-}
-/* generic reveals */
-q('section .eb, section h2, section .intro, .story p').forEach(el=>{
- gsap.from(el,{y:36,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}});});
-[['.three>div'],['.cg>div,.cg>*'],['.ix>*'],['.pg>*'],['.tg>*'],['.story .tl>*']].forEach(([sel])=>{
- const els=q(sel);if(!els.length)return;
- gsap.from(els,{y:40,opacity:0,duration:.8,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:els[0],start:'top 88%',once:true}});});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+/* hero headline lines */
+const h1=document.querySelector('.hero h1');
+if(h1){const parts=[];h1.childNodes.forEach(n=>parts.push(n));h1.innerHTML='';
+ parts.forEach(n=>{if(n.nodeType===3&&!n.textContent.trim())return;const l=document.createElement('span');l.className='ln';const inner=document.createElement('span');
+  if(n.nodeType===3){inner.textContent=n.textContent}else{inner.appendChild(n)}l.appendChild(inner);h1.appendChild(l)});}
 /* counters */
-function count(el,dl){const to=+el.dataset.to,from=el.dataset.from!==undefined?+el.dataset.from:0,pre=el.dataset.pre||'';const o={v:from};
- return gsap.to(o,{v:to,duration:to>1000?2.2:1.8,delay:dl||0,ease:'power2.out',onUpdate(){el.textContent=pre+Math.round(o.v)}});}
-/* credentials infographic */
-q('.nc').forEach((c,i)=>{
- const tl=gsap.timeline({scrollTrigger:{trigger:c,start:'top 85%',once:true},delay:(i%3)*.12});
- tl.from(c,{y:50,opacity:0,duration:.8,ease:'power3.out'});
- const cnt=c.querySelector('.cnt');if(cnt)tl.add(count(cnt),.25);
- const pr=c.querySelector('.ring .pr');if(pr)tl.fromTo(pr,{strokeDashoffset:pr.dataset.c},{strokeDashoffset:pr.dataset.off,duration:1.8,ease:'power2.inOut'},.25);
- const ds=q('.dots .d',c);if(ds.length){tl.from(ds,{scale:0,transformOrigin:'50% 50%',duration:.3,stagger:{each:.008,from:'end'},ease:'back.out(2)'},.2);
-   tl.from(q('.dots .d.on',c),{fill:'rgba(255,255,255,.14)',duration:.5,stagger:.06},'>-.1');}
- const run=c.querySelector('.tln .run');if(run){tl.fromTo(run,{strokeDashoffset:1},{strokeDashoffset:0,duration:2.2,ease:'power2.inOut'},.25)
-   .from(q('.tln .tk',c),{opacity:0,scaleY:0,transformOrigin:'50% 50%',stagger:.35,duration:.3},.5).from(c.querySelector('.tln .b'),{scale:0,transformOrigin:'50% 50%',duration:.4,ease:'back.out(3)'},'>-.1');}
-});
+const st=q('.stats b');const data=[];st.forEach(b=>{const t=b.firstChild;if(t&&t.nodeType===3){const m=t.textContent.match(/^(\D*)(\d+)(.*)$/);if(m){const v=+m[2];data.push([t,v,m[1],v===1970?1900:0,m[3]])}}});
+const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+tl.from('.util',{y:-30,opacity:0,duration:.6})
+ .from('header .w>*',{y:-20,opacity:0,stagger:.08,duration:.6},'-=.3')
+ .from('.hero .eb',{y:20,opacity:0,duration:.6},'-=.2')
+ .from('.hero h1 .ln>span',{yPercent:110,duration:1,stagger:.12},'-=.4')
+ .from('.hero .lead,.hero .ctas',{y:24,opacity:0,stagger:.12,duration:.7},'-=.6')
+ .from('.hz',{y:120,opacity:0,duration:1.2,ease:'power3.out'},'-=.6')
+ .from('.hz .earth',{y:260,scale:.9,duration:1.8,ease:'power3.out'},'<')
+ .from('.hz .glow',{opacity:0,duration:1.4},'<+.4')
+ .from('.hz .stats>div',{y:30,opacity:0,stagger:.1,duration:.7},'<')
+ .add(()=>data.forEach(([t,v,pre,from,suf])=>{const o={v:from};t.textContent=pre+from+suf;gsap.to(o,{v,duration:2,ease:'power2.out',onUpdate(){t.textContent=pre+Math.round(o.v)+suf}})}),'<')
+ .from('.hz .pin',{y:-50,opacity:0,duration:.8,ease:'bounce.out'},'-=.6');
+/* loops */
 if(!rm){
- /* infinite loops */
- q('.pl').forEach(p=>{q('.pc',p).forEach((c,i)=>gsap.fromTo(c,{attr:{r:30},opacity:.9},{attr:{r:72},opacity:0,duration:3,repeat:-1,delay:i,ease:'sine.out'}));
-   gsap.to(p.querySelector('.core'),{attr:{r:33},duration:1.5,yoyo:true,repeat:-1,ease:'sine.inOut'});});
- q('.dots').forEach(d=>gsap.to(q('.d.on',d),{opacity:.35,duration:.9,yoyo:true,repeat:-1,stagger:.12,ease:'sine.inOut'}));
- q('.tln .bp').forEach(b=>gsap.fromTo(b,{attr:{r:8},opacity:1},{attr:{r:22},opacity:0,duration:1.8,repeat:-1,ease:'sine.out'}));
- q('.ring .pr').forEach(r=>gsap.to(r,{filter:'drop-shadow(0 0 8px rgba(142,240,160,.55))',duration:1.6,yoyo:true,repeat:-1,ease:'sine.inOut'}));
+ const mt=document.querySelector('.mqt');if(mt)gsap.to(mt,{xPercent:-25,duration:28,repeat:-1,ease:'none'});
+ gsap.to('.hz .earth',{rotation:4,duration:14,yoyo:true,repeat:-1,ease:'sine.inOut',transformOrigin:'50% 50%'});
+ gsap.to('.hz .glow',{opacity:.6,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ const pi=document.querySelector('.hz .pin i');if(pi)gsap.fromTo(pi,{boxShadow:'0 0 0 0 rgba(62,180,68,.55), 0 0 0 0 rgba(62,180,68,.3)'},{boxShadow:'0 0 0 18px rgba(62,180,68,0), 0 0 0 34px rgba(62,180,68,0)',duration:1.8,repeat:-1,ease:'sine.out'});
+ q('.util .dm, .hero .eb .dm').forEach(d=>gsap.to(d,{scale:1.6,opacity:.5,duration:.9,yoyo:true,repeat:-1,ease:'sine.inOut'}));
+ q('.cta .rings i').forEach((r,i)=>gsap.fromTo(r,{scale:.55,opacity:1},{scale:1.25,opacity:0,duration:5,delay:i*1.66,repeat:-1,ease:'sine.out'}));
 }
-/* cost of risk infographic */
-const ice=document.querySelector('.ice2');
-if(ice){const tl=gsap.timeline({scrollTrigger:{trigger:ice,start:'top 80%',once:true}});
- tl.from(ice,{y:50,opacity:0,duration:.8,ease:'power3.out'})
-  .from('.ice2 .st',{scaleY:0,duration:.8,ease:'power2.out'},'-=.3')
-  .from('.ice2 .c2.t>*',{x:20,opacity:0,stagger:.1,duration:.5},'<')
-  .from('.ice2 .wv',{opacity:0,duration:.6},'-=.2')
-  .from('.ice2 .sb',{scaleY:0,duration:1.6,ease:'power2.inOut'},'-=.2')
-  .from('.ice2 .c2.b>b,.ice2 .c2.b>p',{x:20,opacity:0,stagger:.1,duration:.5},'<')
-  .from('.ice2 li',{x:30,opacity:0,stagger:.12,duration:.5,ease:'power2.out'},'<+.3')
-  .from('.ice2 small',{opacity:0,duration:.5})
-  .from('.ice2 .br i',{scaleY:0,duration:1.2,ease:'power2.inOut'},'<-.6')
-  .from('.ice2 .br span',{opacity:0,scale:.6,duration:.4,ease:'back.out(2)'},'-=.3');
-}
-/* story timeline line */
+/* scroll progress + header */
+gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
+ScrollTrigger.create({start:60,end:'max',onToggle:s=>document.querySelector('header').classList.toggle('sc',s.isActive)});
+/* globe parallax */
+gsap.to('.hz .earth',{y:-90,ease:'none',scrollTrigger:{trigger:'.hz',start:'top 60%',end:'bottom top',scrub:true}});
+/* accordion: click/hover to open, auto-cycle */
+const ps=q('.acc .p');let cur=0,auto=true,tmr;
+function open(i){ps.forEach((p,j)=>p.classList.toggle('on',j===i));cur=i;const p=ps[i];
+ gsap.fromTo(q('.full>*',p),{y:24,opacity:0},{y:0,opacity:1,stagger:.07,duration:.6,delay:.25,ease:'power3.out'});
+ const t=p.querySelector('.tmr');gsap.killTweensOf(q('.tmr'));gsap.set(q('.tmr'),{scaleX:0});
+ if(auto&&!rm)tmr=gsap.fromTo(t,{scaleX:0},{scaleX:1,duration:6,ease:'none',onComplete(){open((cur+1)%ps.length)}});}
+ps.forEach((p,i)=>{p.addEventListener('click',()=>{auto=false;open(i)});if(fine)p.addEventListener('mouseenter',()=>{if(i!==cur){auto=false;open(i)}})});
+ScrollTrigger.create({trigger:'.acc',start:'top 75%',once:true,onEnter(){open(0)}});
+gsap.from(ps,{y:60,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.acc',start:'top 85%',once:true}});
+/* section reveals */
+q('.sh, .pad .eb, .pad h2, .proc .stick p').forEach(e=>gsap.from(e,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%',once:true}}));
+const big=document.querySelector('.apart .big');
+if(big){gsap.from(big.children,{yPercent:60,opacity:0,stagger:.2,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:big,start:'top 85%',once:true}});
+ gsap.fromTo(big,{x:-40},{x:40,ease:'none',scrollTrigger:{trigger:'.apart',start:'top bottom',end:'bottom top',scrub:true}});}
+gsap.from('.apart .ap>*',{y:60,opacity:0,stagger:.15,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.apart .ap',start:'top 82%',once:true}});
+/* steps */
+q('.step').forEach((s,i)=>{gsap.from(s,{x:60,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 85%',once:true}});
+ const k=s.querySelector('.k');gsap.from(k,{scale:0,rotate:-90,duration:.8,ease:'back.out(2)',scrollTrigger:{trigger:s,start:'top 80%',once:true}});
+ ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle(t){gsap.to(k,{backgroundColor:t.isActive?'#3eb444':'',color:t.isActive?'#fff':'',duration:.3})}});});
+const sl=document.querySelector('.sl'),steps=q('.step');
+if(sl&&steps.length){const set=()=>{const a=steps[0].getBoundingClientRect(),b=steps[steps.length-1].getBoundingClientRect();sl.style.setProperty('--h',(b.top-a.top)+'px')};set();addEventListener('resize',set);
+ gsap.to(sl,{scaleY:1,ease:'none',scrollTrigger:{trigger:steps[0],start:'top 55%',endTrigger:steps[steps.length-1],end:'top 55%',scrub:true}});}
+/* team: cards fan out */
+const tms=q('.tm');if(tms.length){gsap.from(tms,{y:120,rotate:(i)=>(i-2.5)*8,scale:.8,opacity:0,duration:1.1,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.tg',start:'top 85%',once:true}});
+ if(fine)tms.forEach(t=>{t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();gsap.to(t,{rotateY:((e.clientX-r.left)/r.width-.5)*14,rotateX:-((e.clientY-r.top)/r.height-.5)*14,transformPerspective:800,duration:.4})});t.addEventListener('mouseleave',()=>gsap.to(t,{rotateX:0,rotateY:0,duration:.8,ease:'elastic.out(1,.5)'}))});}
+gsap.from('.tq',{y:50,opacity:0,duration:.9,scrollTrigger:{trigger:'.tq',start:'top 85%',once:true}});
+/* tech + service */
+gsap.from('.tech .tl>div',{x:-40,opacity:0,stagger:.15,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.tech .tl',start:'top 85%',once:true}});
+gsap.from('.svc',{y:80,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.svc',start:'top 85%',once:true}});
+gsap.from('.svc .it',{x:40,opacity:0,stagger:.12,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.svc',start:'top 70%',once:true}});
+/* cta */
+gsap.from('.cta h2, .cta p, .cta .ctas, .cta .ct',{y:50,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.cta',start:'top 75%',once:true}});
+/* pointer */
+if(fine){const c=document.querySelector('.cur');addEventListener('mousemove',e=>gsap.to(c,{x:e.clientX,y:e.clientY,duration:.6,ease:'power3.out'}));
+ q('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}))});}
+else document.querySelector('.cur').remove();
 addEventListener('load',()=>ScrollTrigger.refresh());
 })();
-</script>
-</body></html>
+</script></body>
+</html>
