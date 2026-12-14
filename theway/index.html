@@ -124,6 +124,7 @@ nav{position:fixed;top:18px;left:var(--pad);right:var(--pad);z-index:50;display:
 .sechd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:6vh}
 .sechd h2{font-family:var(--fd);font-weight:700;font-size:clamp(34px,5vw,80px);line-height:.98;letter-spacing:-.04em;text-transform:uppercase}
 .sechd p{max-width:380px;color:var(--mut)}
+@media(max-width:700px){.sechd{flex-direction:column;align-items:flex-start;gap:16px}}
 .hs{display:flex;gap:22px;padding:0 var(--pad);width:max-content;position:relative;z-index:2}
 .dcard{width:min(440px,82vw);height:min(560px,70vh);border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--ink2);flex:none}
 .dcard .num{font-family:var(--fd);font-weight:900;font-size:120px;line-height:.8;letter-spacing:-.06em;opacity:.95}
@@ -429,9 +430,9 @@ footer ul a:hover{color:var(--mint)}
   </div>
 </footer>
 
-<script src="js/gsap.min.js?v=tw6"></script>
-<script src="js/ScrollTrigger.min.js?v=tw6"></script>
-<script src="js/SplitText.min.js?v=tw6"></script>
+<script src="js/gsap.min.js?v=tw7"></script>
+<script src="js/ScrollTrigger.min.js?v=tw7"></script>
+<script src="js/SplitText.min.js?v=tw7"></script>
 <script>
 if(location.search.includes('debug')){const d=document.createElement('pre');d.id='dbg';d.style.cssText='position:fixed;left:0;bottom:0;z-index:999;background:#300;color:#fff;font-size:12px;max-width:100%;white-space:pre-wrap';document.body.appendChild(d);addEventListener('error',e=>d.textContent+=e.message+' @'+e.lineno+'\n');const ce=console.error;console.error=(...a)=>{d.textContent+=a.join(' ')+'\n';ce(...a)}}
 gsap.registerPlugin(ScrollTrigger,SplitText);
@@ -592,7 +593,7 @@ gsap.from(ct.words,{yPercent:100,opacity:0,stagger:.06,duration:1,ease:'expo.out
 gsap.to('#feet i',{opacity:1,stagger:.18,duration:.3,ease:'power2.out',scrollTrigger:{trigger:'#feet',start:'top 85%'},onComplete:()=>gsap.to('#feet i',{opacity:.25,stagger:{each:.18,repeat:-1,yoyo:true},duration:.5})});
 
 /* footer wordmark */
-(function(){const wm=document.getElementById('wm');if(!wm)return;const fit=()=>{wm.style.fontSize='100px';const w=wm.parentElement.clientWidth,sw=wm.scrollWidth;if(sw)wm.style.fontSize=(100*w/sw*0.98)+'px';};fit();document.fonts&&document.fonts.ready.then(()=>{fit();ScrollTrigger.refresh();});addEventListener('resize',fit);})();
+(function(){const wm=document.getElementById('wm');if(!wm)return;const fit=()=>{wm.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(wm);const tw=r.getBoundingClientRect().width,w=wm.clientWidth;if(tw&&w)wm.style.fontSize=(100*w/tw*0.97)+'px';};fit();document.fonts&&document.fonts.ready.then(()=>{fit();ScrollTrigger.refresh();});addEventListener('resize',fit);})();
 gsap.from('#wm',{yPercent:40,opacity:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top 90%',end:'bottom bottom',scrub:true}});
 
 /* nav hide on scroll down */
