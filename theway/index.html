@@ -179,7 +179,7 @@ nav{position:fixed;top:18px;left:var(--pad);right:var(--pad);z-index:50;display:
 .results{padding:14vh var(--pad)}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:6vh}
 .rc{border-radius:26px;padding:30px;border:1px solid var(--line);background:rgba(11,25,23,.75);backdrop-filter:blur(6px);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transform-style:preserve-3d}
-.rc .m{font-family:var(--fd);font-weight:900;font-size:clamp(64px,7vw,112px);line-height:.85;letter-spacing:-.06em}
+.rc .m{font-family:var(--fd);font-weight:900;font-size:clamp(54px,5.2vw,84px);white-space:nowrap;line-height:.85;letter-spacing:-.06em}
 .rc .ml{font-family:var(--fm);font-size:12px;letter-spacing:.16em;color:var(--mint);margin-top:12px;display:block}
 .rc blockquote{font-size:clamp(18px,1.6vw,23px);font-weight:600;line-height:1.35;margin:30px 0}
 .rc .who{display:flex;align-items:center;gap:12px;font-size:14px}
@@ -204,7 +204,7 @@ nav{position:fixed;top:18px;left:var(--pad);right:var(--pad);z-index:50;display:
 
 /* cta */
 .cta{padding:18vh var(--pad) 12vh;text-align:center;overflow:hidden}
-.cta .big{font-size:clamp(40px,8.5vw,140px)}
+.cta .big{font-size:clamp(38px,6.4vw,104px);max-width:1200px;margin:0 auto}
 .steps-foot{display:flex;justify-content:center;gap:clamp(10px,2vw,26px);margin:6vh 0 5vh}
 .steps-foot i{width:clamp(14px,1.6vw,22px);height:clamp(22px,2.6vw,36px);border-radius:50% 50% 45% 45%;background:var(--teal);opacity:0;display:block}
 .steps-foot i:nth-child(even){transform:translateY(16px)}
@@ -429,9 +429,9 @@ footer ul a:hover{color:var(--mint)}
   </div>
 </footer>
 
-<script src="js/gsap.min.js?v=tw5"></script>
-<script src="js/ScrollTrigger.min.js?v=tw5"></script>
-<script src="js/SplitText.min.js?v=tw5"></script>
+<script src="js/gsap.min.js?v=tw6"></script>
+<script src="js/ScrollTrigger.min.js?v=tw6"></script>
+<script src="js/SplitText.min.js?v=tw6"></script>
 <script>
 if(location.search.includes('debug')){const d=document.createElement('pre');d.id='dbg';d.style.cssText='position:fixed;left:0;bottom:0;z-index:999;background:#300;color:#fff;font-size:12px;max-width:100%;white-space:pre-wrap';document.body.appendChild(d);addEventListener('error',e=>d.textContent+=e.message+' @'+e.lineno+'\n');const ce=console.error;console.error=(...a)=>{d.textContent+=a.join(' ')+'\n';ce(...a)}}
 gsap.registerPlugin(ScrollTrigger,SplitText);
