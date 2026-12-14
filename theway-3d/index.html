@@ -59,7 +59,7 @@ nav{position:fixed;top:18px;left:var(--pad);right:var(--pad);z-index:20;display:
 /* chapters */
 .ch{min-height:130vh;display:flex;align-items:center;padding:0 var(--pad)}
 .ch.r{justify-content:flex-end;padding-right:calc(var(--pad) + 120px)}
-.panel.w2{max-width:720px}.panel.w2 .steps{grid-template-columns:1fr 1fr;column-gap:26px}
+.panel.w2{max-width:660px}.panel.w2 .steps{grid-template-columns:1fr 1fr;column-gap:26px}
 @media(max-height:820px) and (min-width:901px){.panel{padding:26px 30px}.panel h2{font-size:clamp(26px,2.6vw,40px);margin:10px 0 12px}.st{padding:9px 0}.st p{font-size:13.5px}.panel p{font-size:15.5px}.stats{margin-top:16px}.stats strong{font-size:32px}.clients{margin-top:16px;padding-top:12px}.rc{padding:18px}.rc .m{font-size:46px}.in{padding:9px 0}}
 .panel{max-width:520px;padding:34px 36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(11,25,23,.72),rgba(6,16,14,.5));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .panel.wide{max-width:1120px;width:100%}
@@ -105,7 +105,7 @@ ul.dots li:before{content:"";width:6px;height:6px;border-radius:50%;background:v
 .in h4{font-family:var(--fd);font-weight:500;font-size:17px}
 .in p{font-size:13.5px;color:var(--mut)}
 #contact{min-height:150vh;justify-content:center;text-align:center}
-#contact .big{font-family:var(--fd);font-weight:900;font-size:clamp(36px,6vw,96px);line-height:.98;letter-spacing:-.04em;max-width:1150px;margin:18px auto 0}
+#contact .big{text-shadow:0 6px 50px rgba(6,16,14,.85);font-family:var(--fd);font-weight:900;font-size:clamp(36px,6vw,96px);line-height:.98;letter-spacing:-.04em;max-width:1150px;margin:18px auto 0}
 #contact .cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
 #contact .meta{display:flex;gap:30px;justify-content:center;margin-top:30px;flex-wrap:wrap;font-weight:600}
 
@@ -119,7 +119,7 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
 
 @media(max-width:900px){
   .links,.hud{display:none}
-  .ch,.ch.r{justify-content:center;align-items:flex-end;padding-bottom:10vh}
+  .ch,.ch.r{justify-content:center;align-items:flex-end;padding-bottom:10vh;padding-right:var(--pad)}
   .panel{padding:26px 22px;max-width:none;width:100%}
   ul.dots,.inds{grid-template-columns:1fr}
   .rcs{grid-template-columns:1fr}
@@ -432,7 +432,7 @@ mk('pillars',g=>{[[1.5,C.teal],[2.4,C.vio],[3.2,C.mag]].forEach(([h,c],i)=>{cons
 mk('orbit',g=>{const hub=new THREE.Mesh(new THREE.SphereGeometry(.7,48,48),glossy(C.teal,{metalness:.4}));g.add(hub);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,.015,6,160),glow(C.mint));ring.rotation.x=Math.PI/2.3;g.add(ring);
   const pl=new THREE.Group();pl.rotation.x=Math.PI/2.3-Math.PI/2;[C.mint,C.teal,C.vio,C.mag,C.white,C.vio].forEach((c,i)=>{const a=i/6*Math.PI*2;const s=new THREE.Mesh(new THREE.SphereGeometry(.2,24,24),glossy(c,{emissive:c,emissiveIntensity:.6}));s.position.set(Math.cos(a)*2.2,0,Math.sin(a)*2.2);pl.add(s)});g.add(pl);g.userData.orb=pl;g.userData.spin=.08;});
-mk('finale',g=>{const l=logo.clone();l.scale.setScalar(.55);l.position.set(0,.6,0);g.add(l);
+mk('finale',g=>{const l=logo.clone();l.scale.setScalar(.4);l.position.set(0,1.2,-3);g.add(l);
   const step=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.12,80),glossy(0x0e2a27,{metalness:.5}));step.position.y=-1.5;g.add(step);
   const halo=new THREE.Mesh(new THREE.TorusGeometry(2.25,.05,10,160),glow(C.mint));halo.rotation.x=Math.PI/2;halo.position.y=-1.43;g.add(halo);g.userData.spin=.2;});
 
@@ -443,8 +443,8 @@ function layout(){
   maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   secs.forEach(s=>{const name=s.dataset.obj;if(!name)return;const o=objs[name];
     const mid=s.offsetTop+s.offsetHeight/2-innerHeight/2;const t=Math.min(.985,Math.max(0,mid/maxScroll)+AHEAD);
-    const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?2.9:-2.9));
-    o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?1.3:(name=='pillars'?1.9:.25));o.userData.t=t;
+    const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?1:-1)*(s.querySelector('.w2')?3.8:2.9));
+    o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?1.3:(name=='pillars'?3.3:.25));o.userData.t=t;
     if(name=='finale')o.position.addScaledVector(UP,1.4);
     if(mobile)o.scale.setScalar(.72);});
 }
