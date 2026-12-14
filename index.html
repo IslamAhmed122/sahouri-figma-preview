@@ -504,6 +504,7 @@ function layout(k,i,t,pr){
     case 3:{if(i==0)return[sx2(),sy2(),0,MOB?2.2:3.1];const a=i*2.399+t*.15;const r=(MOB?2:3.3)+(i%3)*.4;return[sx2()+Math.cos(a)*r,sy2()+Math.sin(a)*r*.7,-2-(i%4),.38];}
     case 4:{const n=i/(NB-1);return[(-1+n*2)*hw*.95,(i%2?1:-1)*hh*(MOB?.9:.86)+Math.sin(t+i)*.15,-3,(.55+(i%3)*.15)*vs];}
     case 5:return orbitPos(i,t*.8,MOB?hw*.15:hw*.48,MOB?hh*.42:0,MOB?1.7:2.9,MOB?1.1:2.9,(MOB?.35:.55)*vs);
+    case 7:{const n=i/(NB-1);return[(-1+n*2)*hw*.9,hh+2.5+(i%3)*.6,-2,.4*vs];}
     default:{const sd=i%2?1:-1;const fx=MOB?.88+((i*37)%10)/80:.68+((i*37)%10)/36;const fy=((i*53)%10)/9*2-1;return[sd*hw*fx+Math.sin(t*.7+i)*.15,fy*hh*(MOB?.55:.78)+(MOB?-.6:0)+Math.cos(t*.6+i)*.2,-1.5-(i%3),(MOB?.5:.75+(i%4)*.12)*vs];}
   }
 }
