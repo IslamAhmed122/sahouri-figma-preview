@@ -1,6 +1,8 @@
-<!DOCTYPE html><html><body style="background:#111;color:#fff;font:20px monospace"><pre id=o></pre><script>
-const o=document.getElementById('o');const r=[];
-for(const k of ['webgl2','webgl','experimental-webgl']){try{const c=document.createElement('canvas');const g=c.getContext(k,{failIfMajorPerformanceCaveat:false});r.push(k+': '+(g?('OK '+(g.getParameter(g.VERSION))):'null'))}catch(e){r.push(k+': ERR '+e.message)}}
-try{const oc=new OffscreenCanvas(10,10);r.push('offscreen webgl2: '+!!oc.getContext('webgl2'))}catch(e){r.push('offscreen err')}
-r.push('gpu: '+!!navigator.gpu);o.textContent=r.join('\n');
+<!DOCTYPE html><html><body style="background:#111;color:#fff;font:20px monospace"><pre id=o>probing...</pre><script>
+(async()=>{const o=document.getElementById('o');const r=[];
+try{const a=await navigator.gpu.requestAdapter();r.push('adapter: '+!!a);if(a){r.push('fallback: '+a.isFallbackAdapter);try{const i=a.info||{};r.push('info: '+i.vendor+' / '+i.architecture+' / '+i.description)}catch(e){}
+const d=await a.requestDevice();r.push('device: '+!!d);}
+}catch(e){r.push('ERR '+e.message)}
+try{const a2=await navigator.gpu.requestAdapter({forceFallbackAdapter:true});r.push('forced fallback adapter: '+!!a2)}catch(e){r.push('fb err '+e.message)}
+o.textContent=r.join('\n');})();
 </script></body></html>
