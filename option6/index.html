@@ -1,0 +1,411 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahouri Insurance · Concept 6 Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2850;--deep:#061a38;--g:#3eb444;--g1:#1f7f37;--g2:#8ef0a0;--soft:#f4f6f9;--line:#e3e8ef;--mut:#5b6678}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.6 Montserrat,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}h1,h2,h3,h4,p{margin:0}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}
+.s{font-family:"Source Serif 4",serif;font-style:italic;font-weight:400;color:var(--g)}
+.eb{display:inline-flex;align-items:center;gap:10px;font:700 12px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--g1)}
+.eb:before{content:"";width:22px;height:2px;border-radius:2px;background:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:14px;font:700 15px Montserrat;padding:9px 9px 9px 24px;border-radius:99px;background:var(--ink);color:#fff;position:relative;overflow:hidden;will-change:transform}
+.btn i{width:40px;height:40px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal;transition:transform .4s}
+.btn:hover i{transform:rotate(-45deg)}
+.btn.g{background:var(--g)}.btn.g i{background:#fff;color:var(--g1)}
+h2{font:800 clamp(38px,4.6vw,66px)/1.02 Montserrat;letter-spacing:-.045em}
+section{position:relative}
+/* progress + cursor */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.dot{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--g);z-index:70;pointer-events:none;mix-blend-mode:multiply;transition:width .3s,height .3s,margin .3s,background .3s}
+.dot.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(62,180,68,.18)}
+/* header */
+header{position:fixed;left:0;right:0;top:0;z-index:50;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+header .bar{height:84px;display:flex;align-items:center;gap:34px}
+header.scr{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+header.hide{transform:translateY(-100%)}
+.logo{color:var(--ink);--lg-acc:var(--g);display:block}.logo svg.slogo{height:34px;width:auto;display:block}
+nav{display:flex;gap:6px;margin-left:auto;padding:6px;border-radius:99px;background:var(--soft)}
+nav a{font:600 14px Montserrat;padding:10px 16px;border-radius:99px;transition:background .3s,color .3s}
+nav a:hover{background:#fff;color:var(--g1)}
+header .btn{padding:7px 7px 7px 20px;font-size:14px}header .btn i{width:34px;height:34px}
+.mb{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;margin-left:auto;place-items:center}
+/* hero */
+.hx{padding:150px 0 40px;overflow:hidden}
+.blob{position:absolute;width:640px;height:640px;right:-140px;top:40px;border-radius:44% 56% 62% 38%/48% 40% 60% 52%;background:radial-gradient(circle at 30% 30%,rgba(142,240,160,.55),rgba(62,180,68,.12) 55%,rgba(62,180,68,0) 70%);filter:blur(8px);z-index:0}
+.blob.b2{width:420px;height:420px;left:-160px;right:auto;top:360px;background:radial-gradient(circle at 60% 40%,rgba(11,40,80,.12),rgba(11,40,80,0) 70%)}
+.hx .w{position:relative;z-index:1}
+.hx .meta{display:flex;justify-content:space-between;align-items:center;gap:20px;font:600 13px Montserrat;color:var(--mut)}
+.hx .meta b{color:var(--ink)}
+.live{display:inline-flex;align-items:center;gap:10px}.live i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(62,180,68,.5);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 12px rgba(62,180,68,0)}100%{box-shadow:0 0 0 0 rgba(62,180,68,0)}}
+.hx h1{font:900 clamp(64px,10.6vw,168px)/.9 Montserrat;letter-spacing:-.06em;margin:34px 0 0}
+.hx h1 .m{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hx h1 .m>span{display:inline-block}
+.hx h1 .s{font-weight:400;letter-spacing:-.03em}
+.hx h1 .r{text-align:right}
+.hx .low{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:60px;align-items:end;margin-top:44px}
+.hx .lead{font:400 19px/1.65 "Source Serif 4",serif;color:var(--mut);max-width:540px}
+.hx .ctas{display:flex;gap:22px;align-items:center;margin-top:30px}
+.lk{font:700 15px Montserrat;border-bottom:2px solid var(--g);padding-bottom:3px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.pill{font:600 14px Montserrat;padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.pill:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-3px)}
+.pill:nth-child(3n+2):hover{background:var(--g);border-color:var(--g)}
+/* window with counters */
+.wx{padding:60px 0 40px}
+.win{position:relative;background:var(--ink);color:#fff;clip-path:inset(0 40px round 40px);will-change:clip-path;overflow:hidden}
+.win .in{max-width:1320px;margin:0 auto;padding:110px 80px 100px;position:relative;z-index:1}
+.win .glow{position:absolute;width:900px;height:900px;left:50%;top:-420px;margin-left:-450px;border-radius:50%;background:radial-gradient(circle,rgba(62,180,68,.35),rgba(62,180,68,0) 65%)}
+.win .eb{color:var(--g2)}.win .eb:before{background:var(--g2)}
+.win h2{color:#fff;max-width:900px;margin-top:18px}.win h2 .s{color:var(--g2)}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:70px;border-top:1px solid rgba(255,255,255,.14)}
+.cc{padding:36px 28px 6px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:28px}
+.cc:last-child{border-right:0;margin-right:0}
+.cv{font:800 clamp(46px,5vw,76px)/1 Montserrat;letter-spacing:-.05em;display:flex;align-items:baseline}
+.cv small{font-size:.5em;color:var(--g2);margin-left:4px;letter-spacing:-.02em}
+.cv .pre{color:var(--g2);font-size:.62em;margin-right:2px}
+.cc p{margin-top:14px;font-size:14px;color:rgba(255,255,255,.66)}
+.viz{height:74px;margin-top:22px;display:flex;align-items:center}
+.ring{width:74px;height:74px}.ring circle{fill:none;stroke-width:7}.ring .bg{stroke:rgba(255,255,255,.12)}.ring .fg{stroke:var(--g);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.bars{display:flex;gap:6px;align-items:flex-end;height:64px}.bars i{width:12px;border-radius:6px;background:var(--g);transform-origin:50% 100%}
+.dots{display:grid;grid-template-columns:repeat(9,12px);gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.14)}.dots i.on{background:var(--g2)}
+.tl{width:100%;position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.12)}.tl i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--g);width:0}
+.tl span{position:absolute;top:16px;font:600 12px Montserrat;color:rgba(255,255,255,.55)}.tl span:last-child{right:0}
+/* essay */
+.es{padding:160px 0 120px}
+.es .w.top{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:60px}
+.es .txt{font:500 clamp(26px,2.9vw,42px)/1.32 Montserrat;letter-spacing:-.025em}
+.ew{opacity:.14;transition:none}
+.hl{position:relative;white-space:normal;background:linear-gradient(var(--g2),var(--g2)) 0 96%/0% 30% no-repeat;transition:background-size .9s cubic-bezier(.2,.8,.2,1)}
+.hl.on{background-size:100% 30%}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:90px}
+.fc{padding:34px 30px;border-radius:28px;background:var(--soft);position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fc:hover{transform:translateY(-8px)}
+.fc:nth-child(2){background:var(--g);color:#fff}.fc:nth-child(3){background:var(--ink);color:#fff}
+.fc b{font:800 13px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--g1)}
+.fc:nth-child(n+2) b{color:var(--g2)}.fc:nth-child(2) b{color:#eaffef}
+.fc p{margin-top:16px;font-size:15.5px;line-height:1.65}
+.fc:nth-child(n+2) p{color:rgba(255,255,255,.84)}
+.fc .ic{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;margin-bottom:26px;opacity:.9}
+.fc .ic svg{width:22px;height:22px}
+/* stacking practices */
+.ps{padding:40px 0 60px}
+.ps .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px}
+.ps .hd p{max-width:420px;color:var(--mut);font:400 18px/1.6 "Source Serif 4",serif}
+.pc{position:sticky;top:110px;height:min(78vh,640px);margin-bottom:40px}
+.pc .pin{height:100%;border-radius:40px;padding:60px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;transform-origin:50% 0;box-shadow:0 -20px 60px rgba(11,40,80,.08);overflow:hidden}
+.pc.kn .pin{background:var(--ink);color:#fff}.pc.kg .pin{background:var(--g);color:#fff}
+.pc.kw .pin{background:#fff;border:1px solid var(--line)}.pc.km .pin{background:#e9fbe9}
+.pc.ks .pin{background:var(--soft)}.pc.kd .pin{background:var(--deep);color:#fff}
+.pl{display:flex;flex-direction:column;justify-content:flex-end}
+.pn{font:800 15px Montserrat;letter-spacing:.1em;opacity:.55}
+.pt{font:700 12px Montserrat;letter-spacing:.2em;text-transform:uppercase;margin-top:auto;color:var(--g1)}
+.pc.kn .pt,.pc.kd .pt{color:var(--g2)}.pc.kg .pt{color:#eaffef}
+.pc h3{font:800 clamp(40px,5.4vw,84px)/1 Montserrat;letter-spacing:-.05em;margin-top:14px}
+.pc p{margin-top:20px;font:400 18px/1.6 "Source Serif 4",serif;max-width:560px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{font:600 13px Montserrat;padding:8px 14px;border-radius:99px;border:1px solid currentColor;opacity:.75}
+.pa{display:inline-flex;align-items:center;gap:12px;font:700 15px Montserrat;margin-top:28px}
+.pa i{width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;transition:transform .4s}
+.pc.kg .pa i{background:#fff;color:var(--g1)}.pa:hover i{transform:translateX(6px)}
+.pr{position:relative;display:grid;place-items:center}
+.rg{position:relative;width:min(100%,380px);aspect-ratio:1}
+.rg i{position:absolute;inset:0;border-radius:50%;border:1.5px solid currentColor;opacity:.18}
+.rg i:nth-child(2){inset:14%;border-style:dashed;opacity:.35}.rg i:nth-child(3){inset:30%;background:currentColor;opacity:.06;border:0}
+.rg b{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(70px,9vw,140px)/1 Montserrat;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.5}
+.rg:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--g);left:50%;top:-8px;margin-left:-8px;box-shadow:0 0 0 8px rgba(62,180,68,.2)}
+.pc.kg .rg:after{background:#fff}
+/* steps with drawn path */
+.hw{overflow:hidden;padding:130px 0;background:var(--soft);border-radius:60px 60px 0 0}
+.hw .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:60px;align-items:end}
+.hw .hd p{color:var(--mut);font:400 18px/1.6 "Source Serif 4",serif}
+.sw{position:relative;margin-top:80px}
+.sw svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sw svg.path path{fill:none;stroke-linecap:round}
+.sw .base{stroke:var(--line);stroke-width:3}.sw .draw{stroke:var(--g);stroke-width:4}
+.sp{position:relative;display:flex;gap:26px;align-items:flex-start;width:min(520px,46%);padding:10px 0 70px}
+.sp:nth-child(even){margin-left:auto}.sp:nth-child(odd){flex-direction:row-reverse;text-align:right}
+.sp .k{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font:800 18px Montserrat;color:var(--mut);transition:background .4s,color .4s,border-color .4s,transform .4s;position:relative;z-index:1}
+.sp.on .k{background:var(--g);border-color:var(--g);color:#fff;transform:scale(1.08)}
+.sp h3{font:800 26px/1.15 Montserrat;letter-spacing:-.03em;margin-top:6px}
+.sp p{margin-top:10px;color:var(--mut);font-size:15.5px}
+/* quote */
+.qt{padding:140px 0;background:var(--soft)}
+.qt .w{max-width:1100px}
+.qm{width:76px;height:76px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:400 64px/1 "Source Serif 4",serif;padding-top:22px}
+.qt blockquote{margin:34px 0 0;font:400 clamp(30px,3.5vw,50px)/1.28 "Source Serif 4",serif;letter-spacing:-.015em}
+.qt blockquote .qw{display:inline-block;opacity:0;transform:translateY(24px)}
+.qt .by{display:flex;align-items:center;gap:14px;margin-top:36px;font:700 15px Montserrat}
+.qt .by small{display:block;font:500 13px Montserrat;color:var(--mut)}
+.qt .by i{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal}
+/* team rows */
+.tm{padding:140px 0 110px}
+.tm .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:60px;align-items:end;margin-bottom:60px}
+.tm .hd p{color:var(--mut);font:400 18px/1.6 "Source Serif 4",serif}
+.tr{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 50px;align-items:center;gap:20px;padding:26px 24px;border-top:1px solid var(--line);overflow:hidden;border-radius:0}
+.tr:last-child{border-bottom:1px solid var(--line)}
+.tr:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:0}
+.tr:hover:before{transform:scaleY(1)}
+.tr>*{position:relative;z-index:1;transition:color .4s}
+.tr:hover>*{color:#fff}
+.ti{width:54px;height:54px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 15px Montserrat;color:var(--g1)}
+.tr:hover .ti{background:var(--g);color:#fff}
+.tn{font:800 clamp(22px,2.4vw,34px) Montserrat;letter-spacing:-.035em}
+.tt{color:var(--mut);font-weight:500}
+.ta{font-size:22px;justify-self:end;transition:transform .4s}.tr:hover .ta{transform:rotate(-45deg)}
+.tq{margin-top:70px;display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:60px}
+.tq p{font:400 clamp(22px,2.2vw,30px)/1.45 "Source Serif 4",serif;font-style:italic}
+.tq small{display:block;margin-top:18px;font:700 14px Montserrat;font-style:normal;color:var(--g1)}
+/* services */
+.svc{padding:0 0 130px}
+.svc .hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}
+.svc .hd p{max-width:420px;color:var(--mut)}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sc{position:relative;padding:34px 30px 30px;border-radius:30px;border:1px solid var(--line);background:#fff;min-height:250px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sc:hover{transform:translateY(-8px);border-color:var(--g)}
+.sc .n{font:800 13px Montserrat;color:var(--g1);letter-spacing:.12em}
+.sc h3{font:800 24px/1.2 Montserrat;letter-spacing:-.03em;margin-top:auto;padding-right:56px}
+.sc p{margin-top:10px;color:var(--mut);font-size:15px}
+.sc .ar{position:absolute;right:26px;top:26px;width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:background .4s,color .4s,transform .4s}
+.sc:hover .ar{background:var(--g);color:#fff;transform:rotate(-45deg)}
+/* cta */
+.ct{padding:0 0 110px}
+.ct .box{position:relative;background:var(--g);color:#fff;border-radius:48px;padding:110px 80px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:60px;align-items:center}
+.ct .box:before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 65%)}
+.ct .eb{color:#eaffef}.ct .eb:before{background:#fff}
+.ct h2{margin-top:18px;color:#fff}.ct h2 .s{color:var(--ink)}
+.ct p{margin-top:20px;max-width:560px;font:400 18px/1.6 "Source Serif 4",serif;color:#f2fff4}
+.ct .row{display:flex;gap:26px;margin-top:30px;font:700 15px Montserrat;flex-wrap:wrap}
+.cb{position:relative;width:220px;height:220px;display:grid;place-items:center;will-change:transform}
+.cb svg{position:absolute;inset:0;width:100%;height:100%}
+.cb svg text{font:700 13px Montserrat;letter-spacing:.32em;fill:#fff;text-transform:uppercase}
+.cb a{width:120px;height:120px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-size:34px;transition:transform .4s,background .4s}
+.cb a:hover{transform:scale(1.08);background:var(--deep)}
+/* footer */
+footer{background:var(--deep);color:rgba(255,255,255,.72);padding:100px 0 40px;border-radius:60px 60px 0 0}
+footer .logo{color:#fff;--lg-acc:var(--g2)}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.fg h4{color:#fff;font:700 13px Montserrat;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+.fg li{transition:color .3s}.fg li:hover{color:var(--g2)}
+.fg .ab{color:#fff;font:400 22px/1.3 "Source Serif 4",serif;font-style:italic;margin:26px 0 14px}
+.fg p{font-size:14.5px}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:70px;padding-top:28px;font-size:13px}
+.note{margin-top:18px;font-size:12px;opacity:.55}
+@media(max-width:1100px){nav{display:none}.mb{display:grid}header .btn{display:none}}
+@media(max-width:760px){
+ .w{padding:0 20px}header .bar{height:68px}.logo svg.slogo{height:28px}
+ .hx{padding:110px 0 20px}.hx .meta{font-size:11.5px}.hx .meta>span:last-child{display:none}
+ .hx h1{font-size:clamp(50px,15vw,70px);margin-top:24px}.hx h1 .r{text-align:left}
+ .hx .low{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:30px}.hx .lead{font-size:17px}.pills{justify-content:flex-start}.pill{font-size:12.5px;padding:9px 14px}
+ .blob{width:380px;height:380px;right:-160px;top:60px}
+ .wx{padding:30px 0 20px}.win{clip-path:inset(0 14px round 28px)}.win .in{padding:70px 26px 60px}
+ .cg{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}.cc{padding:26px 12px 22px 0;margin-right:12px}.cc:nth-child(2){border-right:0;margin-right:0}.cc:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+ .cv{font-size:40px}.cc p{font-size:12.5px}.viz{height:56px;margin-top:14px}.ring{width:56px;height:56px}.dots{grid-template-columns:repeat(9,9px);gap:5px}.dots i{width:9px;height:9px}.bars{height:48px}.bars i{width:9px}
+ .es{padding:100px 0 80px}.es .w.top{grid-template-columns:minmax(0,1fr);gap:24px}.es .txt{font-size:24px}.f3{grid-template-columns:minmax(0,1fr);margin-top:50px}
+ .ps .hd{flex-direction:column;align-items:flex-start;margin-bottom:36px}
+ .pc{top:80px;height:auto;min-height:72svh;margin-bottom:24px}.pc .pin{padding:34px 26px;grid-template-columns:minmax(0,1fr);border-radius:30px;gap:10px}
+ .pr{order:-1;justify-items:start}.rg{width:120px}.rg b{font-size:44px}
+ .pc h3{font-size:38px}.pc p{font-size:16px}.pt{margin-top:14px}
+ .hw{padding:90px 0;border-radius:36px 36px 0 0}.hw .hd,.tm .hd,.tq{grid-template-columns:minmax(0,1fr);gap:20px}
+ .sw{margin-top:50px}.sp{width:auto;padding:0 0 50px 0;margin-left:0!important;gap:18px;flex-direction:row!important;text-align:left!important}.sp .k{width:52px;height:52px;font-size:15px}.sp h3{font-size:21px}
+ .qt{padding:90px 0}.qm{width:60px;height:60px;font-size:50px}
+ .tm{padding:90px 0 70px}.tr{grid-template-columns:54px minmax(0,1fr) 30px;padding:18px 6px;gap:14px}.tt{grid-column:2;grid-row:2;font-size:13px;margin-top:-10px}.ta{grid-row:1/3;grid-column:3}.ti{width:46px;height:46px;font-size:13px}.tn{font-size:20px}
+ .svc .hd{flex-direction:column;align-items:flex-start}.sg{grid-template-columns:minmax(0,1fr)}.sc{min-height:190px}
+ .ct{padding:0 0 70px}.ct .box{grid-template-columns:minmax(0,1fr);padding:70px 26px;border-radius:32px;gap:30px}.cb{width:170px;height:170px}.cb a{width:94px;height:94px}
+ footer{padding:70px 0 30px;border-radius:36px 36px 0 0}.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+}
+</style></head><body>
+<div class="prog"></div><div class="dot"></div>
+<header><div class="w bar">
+ <a class="logo" href="#top"><svg class="slogo" viewBox="0 0 283 55" role="img" aria-label="Sahouri Insurance"><g fill="currentColor"><g transform="translate(-99 0)"><polygon points="138.7,25.4 137.1,23.8 135.5,22.2 133.9,23.8 132.4,25.4 130.8,27 129.2,28.6 127.6,30.2 126,31.8 124.4,33.3 122.8,34.9 121.2,36.5 119.6,38.1 118.1,39.7 116.5,41.3 114.9,39.7 113.3,38.1 111.7,36.5 110.1,34.9 108.5,33.3 106.9,31.8 105.4,30.2 103.8,28.6 102.2,27 103.8,25.4 105.4,23.8 106.9,22.2 108.5,20.6 110.1,19 111.7,17.5 113.3,15.9 114.9,14.3 116.5,12.7 118.1,11.1 119.6,9.5 121.2,7.9 126,3.2 126,0 121.2,4.8 119.6,6.3 118.1,7.9 116.5,9.5 114.9,11.1 113.3,12.7 111.7,14.3 110.1,15.9 108.5,17.5 106.9,19 105.4,20.6 103.8,22.2 102.2,23.8 100.6,25.4 99,27 100.6,28.6 102.2,30.2 103.8,31.8 105.4,33.3 106.9,34.9 108.5,36.5 110.1,38.1 111.7,39.7 113.3,41.3 114.9,42.9 116.5,44.5 118.1,42.9 119.6,41.3 121.2,39.7 122.8,38.1 124.4,36.5 126,34.9 127.6,33.3 129.2,31.8 130.8,30.2 132.4,28.6 133.9,27 135.5,25.4 137.1,27 135.5,28.6 133.9,30.2 132.4,31.8 130.8,33.3 129.2,34.9 127.6,36.5 126,38.1 126,38.1 126,41.3 126,41.3 127.6,39.7 129.2,38.1 130.8,36.5 132.4,34.9 133.9,33.3 135.5,31.8 137.1,30.2 138.7,28.6 140.3,27"/><polygon points="151.4,25.4 149.8,23.8 148.2,22.2 146.6,20.6 145.1,19 143.5,17.5 141.9,15.9 140.3,14.3 138.7,12.7 137.1,11.1 135.5,9.5 133.9,11.1 132.4,12.7 130.8,14.3 129.2,15.9 127.6,17.5 126,19 124.4,20.6 122.8,22.2 121.2,23.8 119.6,25.4 118.1,27 116.5,28.6 114.9,27 116.5,25.4 118.1,23.8 119.6,22.2 121.2,20.6 122.8,19 124.4,17.5 126,15.9 126,12.7 122.8,15.9 121.2,17.5 119.6,19 118.1,20.6 116.5,22.2 114.9,23.8 113.3,25.4 111.7,27 113.3,28.6 114.9,30.2 116.5,31.8 118.1,30.2 119.6,28.6 121.2,27 122.8,25.4 124.4,23.8 126,22.2 127.6,20.6 129.2,19 130.8,17.5 132.4,15.9 133.9,14.3 135.5,12.7 137.1,14.3 138.7,15.9 140.3,17.5 141.9,19 143.5,20.6 145.1,22.2 146.6,23.8 148.2,25.4 149.8,27 148.2,28.6 146.6,30.2 145.1,31.8 143.5,33.3 141.9,34.9 140.3,36.5 138.7,38.1 137.1,39.7 135.5,41.3 133.9,42.9 132.4,44.5 130.8,46 129.2,47.6 127.6,49.2 126,50.8 126,50.8 126,54 126,54 127.6,52.4 129.2,50.8 130.8,49.2 132.4,47.6 133.9,46 135.5,44.5 137.1,42.9 138.7,41.3 140.3,39.7 141.9,38.1 143.5,36.5 145.1,34.9 146.6,33.3 148.2,31.8 149.8,30.2 151.4,28.6 153,27"/><polygon fill="var(--lg-acc,currentColor)" points="145.1,25.4 143.5,23.8 141.9,22.2 140.3,20.6 138.7,19 137.1,17.5 135.5,15.9 133.9,17.5 132.4,19 130.8,20.6 129.2,22.2 127.6,23.8 126,25.4 124.4,27 122.8,28.6 121.2,30.2 119.6,31.8 118.1,33.3 116.5,34.9 114.9,33.3 113.3,31.8 111.7,30.2 110.1,28.6 108.5,27 110.1,25.4 111.7,23.8 113.3,22.2 114.9,20.6 116.5,19 118.1,17.5 119.6,15.9 121.2,14.3 126,9.5 126,6.4 121.2,11.1 119.6,12.7 118.1,14.3 116.5,15.9 114.9,17.5 113.3,19 111.7,20.6 110.1,22.2 108.5,23.8 106.9,25.4 105.4,27 106.9,28.6 108.5,30.2 110.1,31.8 111.7,33.3 113.3,34.9 114.9,36.5 116.5,38.1 118.1,36.5 119.6,34.9 121.2,33.3 122.8,31.8 124.4,30.2 126,28.6 127.6,27 129.2,25.4 130.8,23.8 132.4,22.2 133.9,20.6 135.5,19 137.1,20.6 138.7,22.2 140.3,23.8 141.9,25.4 143.5,27 141.9,28.6 140.3,30.2 138.7,31.8 137.1,33.3 135.5,34.9 133.9,36.5 132.4,38.1 130.8,39.7 129.2,41.3 127.6,42.9 126,44.5 126,44.5 126,47.6 126,47.6 127.6,46 129.2,44.5 130.8,42.9 132.4,41.3 133.9,39.7 135.5,38.1 137.1,36.5 138.7,34.9 140.3,33.3 141.9,31.8 143.5,30.2 145.1,28.6 146.6,27"/></g><g transform="translate(48 -66)"><path d="M30.8,121.1v-9.6h1.2v9.6H30.8z"/><path d="M56.4,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H56.4z"/><path d="M80.2,118.3c0,1.8-1.8,3.1-4.9,3.1c-2.1,0-4.1-0.7-5.6-2l0.8-0.9c1.4,1.2,3,1.8,4.9,1.8c2.3,0,3.7-0.7,3.7-1.9 c0-1.2-1.4-1.5-4-1.7c-2.6-0.2-5-0.8-5-2.7c0-1.8,2.3-2.8,4.9-2.8c2.1,0,3.8,0.7,4.9,1.7l-0.9,0.8c-0.9-0.9-2.3-1.4-4-1.4 c-1.7,0-3.7,0.5-3.7,1.7c0,1.2,1.8,1.4,4.1,1.6C78.1,115.8,80.2,116.4,80.2,118.3z"/><path d="M103.4,111.4v5.1c0,2.8-1.8,4.8-5.1,4.8c-3.3,0-5.1-2-5.1-4.8v-5.1h1.2v5c0,2.4,1.4,3.8,3.9,3.8 c2.5,0,3.9-1.5,3.9-3.8v-5H103.4z"/><path d="M126.3,121.1l-3.2-3.7h-4.6v3.7h-1.2v-9.6h6.5c2.1,0,3.7,1.1,3.7,3c0,1.7-1.2,2.7-3,2.9l3.3,3.7H126.3z M123.7,116.3c1.6,0,2.6-0.6,2.6-1.9c0-1.3-1-1.9-2.6-1.9h-5.2v3.8H123.7z"/><path d="M148.8,118.5h-6.5l-1.4,2.6h-1.3l5.3-9.6h1.3l5.3,9.6h-1.3L148.8,118.5z M148.2,117.4l-2.7-4.9l-2.7,4.9H148.2z"/><path d="M174.5,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H174.5z"/><path d="M197.6,118.4l1.1,0.5c-0.9,1.4-2.6,2.4-4.9,2.4c-3.6,0-5.8-2-5.8-5.1c0-3.1,2.2-5.1,5.8-5.1 c2.3,0,4,0.9,4.9,2.4l-1.1,0.5c-0.8-1.3-2.1-1.8-3.8-1.8c-2.8,0-4.6,1.4-4.6,4c0,2.7,1.8,4,4.6,4 C195.5,120.3,196.9,119.7,197.6,118.4z"/><path d="M221.2,120v1.1h-9.3v-9.6h9.2v1.1h-8v3.1h6.8v1.1h-6.8v3.3H221.2z"/><path d="M203.4,84.6h6.8c0.6,0,1.3-0.1,1.9-0.4c0.7-0.1,1.3-0.6,1.7-1c0.6-0.6,1-1.2,1.3-1.9c0.4-0.7,0.6-1.6,0.6-2.6 c0-0.6-0.1-1.2-0.3-1.9c-0.1-0.7-0.3-1.3-0.7-2c-0.4-0.6-0.9-1.2-1.6-1.6c-0.7-0.4-1.7-0.7-2.9-0.7H201c0,9.8,0,19.5,0,29.3h-6.8 V66.5h16c1.9,0,3.5,0.3,4.9,0.9c1.6,0.6,2.9,1.4,3.9,2.5c1,1.2,1.9,2.5,2.5,3.9c0.6,1.4,0.9,3.2,0.9,4.9c0,2.6-0.6,4.9-1.9,6.9 c-1.4,2-3.2,3.5-5.3,4.3c2.9,3.9,5.8,7.8,8.7,11.8h-7.9c-1.4-1.9-2.9-3.7-4.2-5.6C208.9,92.4,206.2,88.5,203.4,84.6z"/><polygon points="234,101.7 227.2,101.7 227.2,66.5 234,66.5"/><polygon points="117.4,66.5 117.4,101.7 110.6,101.7 110.6,87.7 93.3,87.7 93.3,101.7 86.5,101.7 86.5,66.5 93.3,66.5 93.3,81.7 110.6,81.7 110.6,66.5"/><path d="M33.2,101.7c-5.6,0-11-1.8-15.2-5.2l4.2-4.7c3.7,2.8,7.3,4.1,11.2,4.1c3.7,0,6-1.5,6-3.8V92c0-2.4-1.7-3.5-8-5 c-8.2-2-12.1-4-12.1-10.3v-0.1c0-6,5.1-10.1,12.7-10.1c5,0,9.5,1.4,13.3,4.1l-3.7,5c-3.5-2.2-6.7-3.3-9.7-3.3c-4,0-5.4,1.9-5.4,3.6 V76c0,2.8,2.3,3.6,8.5,5.1c8.4,2.1,11.5,4.8,11.5,10.1v0.1C46.5,97.8,41.4,101.7,33.2,101.7z"/><path d="M138.9,101.7c-10.3,0-18-7.5-18-17.5v-0.1c0-9.9,8-17.6,18.1-17.6c10.3,0,18,7.5,18,17.5v0.1 C157.1,94,149.1,101.7,138.9,101.7z M138.9,72.8c-6.2,0-10.8,4.8-10.8,11.2v0.1c0,6.3,4.8,11.3,10.9,11.3c6.2,0,10.8-4.8,10.8-11.2 v-0.1C149.8,77.8,145.1,72.8,138.9,72.8z"/><path d="M175.5,101.7c-9.6,0-14.9-5.5-14.9-15.3V66.5h7v19.7c0,5.8,2.9,9.1,8,9.1s8-3.2,8-8.9V66.5h7v19.6 C190.7,96.2,185.3,101.7,175.5,101.7z"/><polygon points="59.6,90.3 64.6,90.3 67.6,96.1 56.3,96.1 53.7,101.7 46.3,101.7 64.4,66.5 64.9,66.5 83,101.7 75.8,101.7 64.6,79.7"/></g></g></svg></a>
+ <nav><a href="#serve">Benefits &amp; Business</a><a href="#serve">Industries</a><a href="#serve">Private Clients</a><a href="#why">Why Sahouri</a><a href="#team">About</a></nav>
+ <a class="btn g mag" href="#cta">Talk to an Advocate<i>→</i></a>
+ <button class="mb" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+
+<section class="hx" id="top"><div class="blob"></div><div class="blob b2"></div><div class="w">
+ <div class="meta"><span class="live"><i></i><b>Independent · Family-owned · Consulting-led</b></span><span>Washington, DC · Insurance consulting since 1970</span></div>
+ <h1><span class="m"><span>Advocates</span></span><span class="m"><span class="s">who understand</span></span><span class="m r"><span>your world.</span></span></h1>
+ <div class="low">
+  <div><p class="lead">Insurance is decided in the details, and knowing them has been our work since 1970. Family-owned in Washington, DC, independent by choice, with global reach across 18+ major cities.</p>
+   <div class="ctas"><a class="btn mag" href="#cta">Talk to an Advocate<i>→</i></a><a class="lk" href="#serve">See who we serve</a></div></div>
+  <div class="pills"><a class="pill" href="#serve">International</a><a class="pill" href="#serve">Middle Market</a><a class="pill" href="#serve">Multinational</a><a class="pill" href="#serve">Real Estate</a><a class="pill" href="#serve">Private Clients</a><a class="pill" href="#serve">Employee Benefits</a><a class="pill" href="#serve">Business Insurance</a></div>
+ </div>
+</div></section>
+
+<section class="wx"><div class="win"><div class="glow"></div><div class="in">
+ <span class="eb">Peace of mind, beyond insurance</span>
+ <h2>Family-owned and 100% independent <span class="s">since 1970.</span></h2>
+ <div class="cg">
+  <div class="cc"><div class="cv"><span class="pre">$</span><span class="cn" data-v="80">0</span><small>B+</small></div><p>Total insured value</p><div class="viz"><div class="bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:62%"></i><i style="height:74%"></i><i style="height:86%"></i><i style="height:100%"></i></div></div></div>
+  <div class="cc"><div class="cv"><span class="cn" data-v="95">0</span><small>%</small></div><p>Client retention</p><div class="viz"><svg class="ring" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34" data-p="95"/></svg></div></div>
+  <div class="cc"><div class="cv"><span class="cn" data-v="18">0</span><small>+</small></div><p>Major cities worldwide</p><div class="viz"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="cc"><div class="cv"><span class="cn" data-v="1970" data-from="1900">1900</span></div><p>Year founded, still family-owned</p><div class="viz"><div class="tl"><i></i><span>1970</span><span>Today</span></div></div></div>
+ </div>
+</div></div></section>
+
+<section class="es" id="why"><div class="w top">
+ <div><span class="eb">What sets us apart</span><h2 style="margin-top:18px">Advocates, <span class="s">not vendors.</span></h2></div>
+ <div><p class="txt"><span class="ew">Maintaining</span> <span class="ew">our</span> <span class="hl"><span class="ew">independence</span></span> <span class="ew">gives</span> <span class="ew">us</span> <span class="ew">the</span> <span class="ew">freedom</span> <span class="ew">to</span> <span class="ew">consult</span> <span class="ew">in</span> <span class="ew">our</span> <span class="ew">way:</span> <span class="hl"><span class="ew">closer</span> <span class="ew">to</span> <span class="ew">our</span> <span class="ew">clients,</span></span> <span class="ew">broader</span> <span class="ew">in</span> <span class="ew">perspective,</span> <span class="ew">free</span> <span class="ew">from</span> <span class="ew">any</span> <span class="ew">external</span> <span class="ew">influence</span> <span class="ew">or</span> <span class="ew">constraints.</span> <span class="ew">The</span> <span class="ew">result:</span> <span class="hl"><span class="ew">better</span> <span class="ew">decisions,</span></span> <span class="ew">stronger</span> <span class="ew">advocacy,</span> <span class="ew">and</span> <span class="ew">bespoke</span> <span class="ew">strategies</span> <span class="ew">designed</span> <span class="ew">for</span> <span class="ew">client</span> <span class="ew">priorities,</span> <span class="ew">not</span> <span class="ew">investor</span> <span class="ew">benefits.</span> </p></div>
+</div>
+<div class="w"><div class="f3">
+ <div class="fc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><b>Independent</b><p>Free from any external influence or constraints, so strategies are designed for client priorities, not investor benefits.</p></div>
+ <div class="fc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><b>Specialized</b><p>Behind every account are specialized Advocates who know your market, backed by a thorough recruiting, training and development program.</p></div>
+ <div class="fc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>All year</b><p>We partner with clients as a strategic resource, helping you think through the decisions that shape your risk all year, not just at renewal.</p></div>
+</div></div></section>
+
+<section class="ps" id="serve"><div class="w">
+ <div class="hd"><div><span class="eb">Who we serve</span><h2 style="margin-top:18px">Built around <span class="s">your world.</span></h2></div><p>Six practices. One team of Advocates who already speak your language.</p></div>
+ <div class="stack"><article class="pc kn"><div class="pin">
+ <div class="pl"><span class="pn">01</span><span class="pt">Flagship practice</span><h3>International</h3><p>Specialized insurance and health solutions for diplomatic missions, foreign ministries, global nonprofits, sponsored populations, and foreign-owned assets in the U.S. and abroad.</p>
+  <div class="chips"><span>Long-term insurability</span><span>Multilingual service team</span><span>VIP personal coverage</span></div><a class="pa" href="#">Explore International<i>→</i></a></div>
+ <div class="pr"><div class="rg"><i></i><i></i><i></i><b>01</b></div></div>
+</div></article><article class="pc kg"><div class="pin">
+ <div class="pl"><span class="pn">02</span><span class="pt">All 50 states</span><h3>Middle Market</h3><p>Strategic consulting and cost optimization for growing businesses through one centralized team across all 50 states.</p>
+  <div class="chips"><span>Greater complexity</span><span>Higher stakes</span></div><a class="pa" href="#">Explore Middle Market<i>→</i></a></div>
+ <div class="pr"><div class="rg"><i></i><i></i><i></i><b>02</b></div></div>
+</div></article><article class="pc kw"><div class="pin">
+ <div class="pl"><span class="pn">03</span><span class="pt">18+ major cities</span><h3>Multinational</h3><p>Greater visibility, consistency, and coordination across borders for U.S.-based organizations with overseas operations.</p>
+  <div class="chips"><span>U.S.-based multinationals</span></div><a class="pa" href="#">Explore Multinational<i>→</i></a></div>
+ <div class="pr"><div class="rg"><i></i><i></i><i></i><b>03</b></div></div>
+</div></article><article class="pc km"><div class="pin">
+ <div class="pl"><span class="pn">04</span><span class="pt">Two practices</span><h3>Real Estate</h3><p>Insurance and risk guidance for owners, property managers, boards and the communities they serve.</p>
+  <div class="chips"><span>Commercial</span><span>Residential</span></div><a class="pa" href="#">Explore Real Estate<i>→</i></a></div>
+ <div class="pr"><div class="rg"><i></i><i></i><i></i><b>04</b></div></div>
+</div></article><article class="pc ks"><div class="pin">
+ <div class="pl"><span class="pn">05</span><span class="pt">Executives and families</span><h3>Private Clients</h3><p>Guidance on protecting family, wealth, personal assets, and business interests through a holistic approach to mitigating risk.</p>
+  <div class="chips"><span>Annual review</span></div><a class="pa" href="#">Explore Private Clients<i>→</i></a></div>
+ <div class="pr"><div class="rg"><i></i><i></i><i></i><b>05</b></div></div>
+</div></article><article class="pc kd"><div class="pin">
+ <div class="pl"><span class="pn">06</span><span class="pt">Benefits strategy</span><h3>Employee Benefits</h3><p>We help you understand what is driving cost, benchmark your program, manage risk and compliance, and build a strategy around your workforce.</p>
+  <div class="chips"><span>Business Insurance has its own Advocacy Team too</span></div><a class="pa" href="#">Explore Employee Benefits<i>→</i></a></div>
+ <div class="pr"><div class="rg"><i></i><i></i><i></i><b>06</b></div></div>
+</div></article></div>
+</div></section>
+
+<section class="hw"><div class="w">
+ <div class="hd"><div><span class="eb">How we work</span><h2 style="margin-top:18px">Advisory, from first call <span class="s">to renewal.</span></h2></div><p>While many brokers sell products, we build relationships that outlast transactions. What keeps them is the advocacy after the paperwork is signed.</p></div>
+ <div class="sw"><svg class="path"><path class="base"/><path class="draw"/></svg><div class="sp"><span class="k">01</span><div><h3>We understand your world first.</h3><p>Before any quote, your Advocate maps how you actually operate: your properties, your people, your contracts, your exposure.</p></div></div><div class="sp"><span class="k">02</span><div><h3>We build and place the right program.</h3><p>Coverage designed around your risk, then placed with the carriers that fit it, at terms we negotiate on your behalf.</p></div></div><div class="sp"><span class="k">03</span><div><h3>We’re accountable when it counts.</h3><p>At renewal and at claim time, the Advocacy Team that knows your account is the one pushing your case.</p></div></div><div class="sp"><span class="k">04</span><div><h3>We keep advocating on your behalf.</h3><p>Scheduled reviews through the year, with your exposure rechecked against what changed in your year, not just what changed in the market.</p></div></div></div>
+</div></section>
+
+<section class="qt"><div class="w">
+ <div class="qm">“</div>
+ <blockquote>We have enjoyed impeccable cooperation with Sahouri for over 15 years, no one can replace their remarkable service. I strongly recommend them to all Diplomatic Missions and my friends.</blockquote>
+ <div class="by"><i>A</i><div>Ambassador<small>Diplomatic Mission · client 15+ years</small></div></div>
+</div></section>
+
+<section class="tm" id="team"><div class="w">
+ <div class="hd"><div><span class="eb">Your advocacy team</span><h2 style="margin-top:18px">Advocacy at <span class="s">every level.</span></h2></div><p>Peer-level Advocates who know your business, understand your priorities, and stay accountable year after year.</p></div>
+ <div class="rows"><a class="tr" href="#"><span class="ti">MS</span><span class="tn">Mary Sahouri</span><span class="tt">Founder & Principal</span><span class="ta">→</span></a><a class="tr" href="#"><span class="ti">MS</span><span class="tn">Michael Sahouri</span><span class="tt">Chief Executive Officer</span><span class="ta">→</span></a><a class="tr" href="#"><span class="ti">FS</span><span class="tn">Fuad J. Sahouri</span><span class="tt">Chief Client Officer</span><span class="ta">→</span></a><a class="tr" href="#"><span class="ti">MA</span><span class="tn">Dr. Malikah Alturki</span><span class="tt">Chief Operations Officer</span><span class="ta">→</span></a><a class="tr" href="#"><span class="ti">SS</span><span class="tn">Sophia Sahouri</span><span class="tt">VP of Principal Relations</span><span class="ta">→</span></a><a class="tr" href="#"><span class="ti">DM</span><span class="tn">Doug McLellan</span><span class="tt">Chief Financial Officer</span><span class="ta">→</span></a></div>
+ <div class="tq"><span class="eb">In their words</span><p>“Our clients deserve more than access to coverage. They deserve peer-level Advocates who know their business, understand their priorities, and stay accountable year after year.”<small>Fuad J. Sahouri · Chief Client Officer</small></p></div>
+</div></section>
+
+<section class="svc"><div class="w">
+ <div class="hd"><div><span class="eb">Already a client?</span><h2 style="margin-top:18px">Handle the routine yourself, <span class="s">any time.</span></h2></div><p>Certificates, documents and billing, without waiting on anyone.</p></div>
+ <div class="sg">
+  <a class="sc" href="#"><span class="n">01</span><span class="ar">→</span><h3>Request a certificate of insurance</h3><p>Tell us the holder and the deadline, and an Advocate issues it.</p></a>
+  <a class="sc" href="#"><span class="n">02</span><span class="ar">→</span><h3>Policy documents and ID cards</h3><p>Pull what you need without waiting on anyone.</p></a>
+  <a class="sc" href="#"><span class="n">03</span><span class="ar">→</span><h3>Billing and payments</h3><p>Review invoices and set up recurring billing.</p></a>
+ </div>
+</div></section>
+
+<section class="ct" id="cta"><div class="w"><div class="box">
+ <div><span class="eb">Peace of mind, beyond insurance</span><h2>Tell us what you need, <span class="s">we’ve got you covered.</span></h2>
+  <p>We will tell you exactly how we would handle it. No jargon, no pressure. An Advocate reads every request and follows up personally.</p>
+  <div class="row"><span>703.883.0500</span><span>advocacy@sahouri.com</span></div></div>
+ <div class="cb mag"><svg viewBox="0 0 220 220"><defs><path id="cp" d="M110,110 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs><text><textPath href="#cp">Talk to an Advocate · Talk to an Advocate · </textPath></text></svg><a href="#" aria-label="Talk to an Advocate">→</a></div>
+</div></div></section>
+
+<footer><div class="w">
+ <div class="fg">
+  <div><a class="logo" href="#top"><svg class="slogo" viewBox="0 0 283 55" role="img" aria-label="Sahouri Insurance"><g fill="currentColor"><g transform="translate(-99 0)"><polygon points="138.7,25.4 137.1,23.8 135.5,22.2 133.9,23.8 132.4,25.4 130.8,27 129.2,28.6 127.6,30.2 126,31.8 124.4,33.3 122.8,34.9 121.2,36.5 119.6,38.1 118.1,39.7 116.5,41.3 114.9,39.7 113.3,38.1 111.7,36.5 110.1,34.9 108.5,33.3 106.9,31.8 105.4,30.2 103.8,28.6 102.2,27 103.8,25.4 105.4,23.8 106.9,22.2 108.5,20.6 110.1,19 111.7,17.5 113.3,15.9 114.9,14.3 116.5,12.7 118.1,11.1 119.6,9.5 121.2,7.9 126,3.2 126,0 121.2,4.8 119.6,6.3 118.1,7.9 116.5,9.5 114.9,11.1 113.3,12.7 111.7,14.3 110.1,15.9 108.5,17.5 106.9,19 105.4,20.6 103.8,22.2 102.2,23.8 100.6,25.4 99,27 100.6,28.6 102.2,30.2 103.8,31.8 105.4,33.3 106.9,34.9 108.5,36.5 110.1,38.1 111.7,39.7 113.3,41.3 114.9,42.9 116.5,44.5 118.1,42.9 119.6,41.3 121.2,39.7 122.8,38.1 124.4,36.5 126,34.9 127.6,33.3 129.2,31.8 130.8,30.2 132.4,28.6 133.9,27 135.5,25.4 137.1,27 135.5,28.6 133.9,30.2 132.4,31.8 130.8,33.3 129.2,34.9 127.6,36.5 126,38.1 126,38.1 126,41.3 126,41.3 127.6,39.7 129.2,38.1 130.8,36.5 132.4,34.9 133.9,33.3 135.5,31.8 137.1,30.2 138.7,28.6 140.3,27"/><polygon points="151.4,25.4 149.8,23.8 148.2,22.2 146.6,20.6 145.1,19 143.5,17.5 141.9,15.9 140.3,14.3 138.7,12.7 137.1,11.1 135.5,9.5 133.9,11.1 132.4,12.7 130.8,14.3 129.2,15.9 127.6,17.5 126,19 124.4,20.6 122.8,22.2 121.2,23.8 119.6,25.4 118.1,27 116.5,28.6 114.9,27 116.5,25.4 118.1,23.8 119.6,22.2 121.2,20.6 122.8,19 124.4,17.5 126,15.9 126,12.7 122.8,15.9 121.2,17.5 119.6,19 118.1,20.6 116.5,22.2 114.9,23.8 113.3,25.4 111.7,27 113.3,28.6 114.9,30.2 116.5,31.8 118.1,30.2 119.6,28.6 121.2,27 122.8,25.4 124.4,23.8 126,22.2 127.6,20.6 129.2,19 130.8,17.5 132.4,15.9 133.9,14.3 135.5,12.7 137.1,14.3 138.7,15.9 140.3,17.5 141.9,19 143.5,20.6 145.1,22.2 146.6,23.8 148.2,25.4 149.8,27 148.2,28.6 146.6,30.2 145.1,31.8 143.5,33.3 141.9,34.9 140.3,36.5 138.7,38.1 137.1,39.7 135.5,41.3 133.9,42.9 132.4,44.5 130.8,46 129.2,47.6 127.6,49.2 126,50.8 126,50.8 126,54 126,54 127.6,52.4 129.2,50.8 130.8,49.2 132.4,47.6 133.9,46 135.5,44.5 137.1,42.9 138.7,41.3 140.3,39.7 141.9,38.1 143.5,36.5 145.1,34.9 146.6,33.3 148.2,31.8 149.8,30.2 151.4,28.6 153,27"/><polygon fill="var(--lg-acc,currentColor)" points="145.1,25.4 143.5,23.8 141.9,22.2 140.3,20.6 138.7,19 137.1,17.5 135.5,15.9 133.9,17.5 132.4,19 130.8,20.6 129.2,22.2 127.6,23.8 126,25.4 124.4,27 122.8,28.6 121.2,30.2 119.6,31.8 118.1,33.3 116.5,34.9 114.9,33.3 113.3,31.8 111.7,30.2 110.1,28.6 108.5,27 110.1,25.4 111.7,23.8 113.3,22.2 114.9,20.6 116.5,19 118.1,17.5 119.6,15.9 121.2,14.3 126,9.5 126,6.4 121.2,11.1 119.6,12.7 118.1,14.3 116.5,15.9 114.9,17.5 113.3,19 111.7,20.6 110.1,22.2 108.5,23.8 106.9,25.4 105.4,27 106.9,28.6 108.5,30.2 110.1,31.8 111.7,33.3 113.3,34.9 114.9,36.5 116.5,38.1 118.1,36.5 119.6,34.9 121.2,33.3 122.8,31.8 124.4,30.2 126,28.6 127.6,27 129.2,25.4 130.8,23.8 132.4,22.2 133.9,20.6 135.5,19 137.1,20.6 138.7,22.2 140.3,23.8 141.9,25.4 143.5,27 141.9,28.6 140.3,30.2 138.7,31.8 137.1,33.3 135.5,34.9 133.9,36.5 132.4,38.1 130.8,39.7 129.2,41.3 127.6,42.9 126,44.5 126,44.5 126,47.6 126,47.6 127.6,46 129.2,44.5 130.8,42.9 132.4,41.3 133.9,39.7 135.5,38.1 137.1,36.5 138.7,34.9 140.3,33.3 141.9,31.8 143.5,30.2 145.1,28.6 146.6,27"/></g><g transform="translate(48 -66)"><path d="M30.8,121.1v-9.6h1.2v9.6H30.8z"/><path d="M56.4,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H56.4z"/><path d="M80.2,118.3c0,1.8-1.8,3.1-4.9,3.1c-2.1,0-4.1-0.7-5.6-2l0.8-0.9c1.4,1.2,3,1.8,4.9,1.8c2.3,0,3.7-0.7,3.7-1.9 c0-1.2-1.4-1.5-4-1.7c-2.6-0.2-5-0.8-5-2.7c0-1.8,2.3-2.8,4.9-2.8c2.1,0,3.8,0.7,4.9,1.7l-0.9,0.8c-0.9-0.9-2.3-1.4-4-1.4 c-1.7,0-3.7,0.5-3.7,1.7c0,1.2,1.8,1.4,4.1,1.6C78.1,115.8,80.2,116.4,80.2,118.3z"/><path d="M103.4,111.4v5.1c0,2.8-1.8,4.8-5.1,4.8c-3.3,0-5.1-2-5.1-4.8v-5.1h1.2v5c0,2.4,1.4,3.8,3.9,3.8 c2.5,0,3.9-1.5,3.9-3.8v-5H103.4z"/><path d="M126.3,121.1l-3.2-3.7h-4.6v3.7h-1.2v-9.6h6.5c2.1,0,3.7,1.1,3.7,3c0,1.7-1.2,2.7-3,2.9l3.3,3.7H126.3z M123.7,116.3c1.6,0,2.6-0.6,2.6-1.9c0-1.3-1-1.9-2.6-1.9h-5.2v3.8H123.7z"/><path d="M148.8,118.5h-6.5l-1.4,2.6h-1.3l5.3-9.6h1.3l5.3,9.6h-1.3L148.8,118.5z M148.2,117.4l-2.7-4.9l-2.7,4.9H148.2z"/><path d="M174.5,111.4v9.6h-1l-8.1-8.1v8.1h-1.1v-9.6h1.3l7.8,7.9v-7.9H174.5z"/><path d="M197.6,118.4l1.1,0.5c-0.9,1.4-2.6,2.4-4.9,2.4c-3.6,0-5.8-2-5.8-5.1c0-3.1,2.2-5.1,5.8-5.1 c2.3,0,4,0.9,4.9,2.4l-1.1,0.5c-0.8-1.3-2.1-1.8-3.8-1.8c-2.8,0-4.6,1.4-4.6,4c0,2.7,1.8,4,4.6,4 C195.5,120.3,196.9,119.7,197.6,118.4z"/><path d="M221.2,120v1.1h-9.3v-9.6h9.2v1.1h-8v3.1h6.8v1.1h-6.8v3.3H221.2z"/><path d="M203.4,84.6h6.8c0.6,0,1.3-0.1,1.9-0.4c0.7-0.1,1.3-0.6,1.7-1c0.6-0.6,1-1.2,1.3-1.9c0.4-0.7,0.6-1.6,0.6-2.6 c0-0.6-0.1-1.2-0.3-1.9c-0.1-0.7-0.3-1.3-0.7-2c-0.4-0.6-0.9-1.2-1.6-1.6c-0.7-0.4-1.7-0.7-2.9-0.7H201c0,9.8,0,19.5,0,29.3h-6.8 V66.5h16c1.9,0,3.5,0.3,4.9,0.9c1.6,0.6,2.9,1.4,3.9,2.5c1,1.2,1.9,2.5,2.5,3.9c0.6,1.4,0.9,3.2,0.9,4.9c0,2.6-0.6,4.9-1.9,6.9 c-1.4,2-3.2,3.5-5.3,4.3c2.9,3.9,5.8,7.8,8.7,11.8h-7.9c-1.4-1.9-2.9-3.7-4.2-5.6C208.9,92.4,206.2,88.5,203.4,84.6z"/><polygon points="234,101.7 227.2,101.7 227.2,66.5 234,66.5"/><polygon points="117.4,66.5 117.4,101.7 110.6,101.7 110.6,87.7 93.3,87.7 93.3,101.7 86.5,101.7 86.5,66.5 93.3,66.5 93.3,81.7 110.6,81.7 110.6,66.5"/><path d="M33.2,101.7c-5.6,0-11-1.8-15.2-5.2l4.2-4.7c3.7,2.8,7.3,4.1,11.2,4.1c3.7,0,6-1.5,6-3.8V92c0-2.4-1.7-3.5-8-5 c-8.2-2-12.1-4-12.1-10.3v-0.1c0-6,5.1-10.1,12.7-10.1c5,0,9.5,1.4,13.3,4.1l-3.7,5c-3.5-2.2-6.7-3.3-9.7-3.3c-4,0-5.4,1.9-5.4,3.6 V76c0,2.8,2.3,3.6,8.5,5.1c8.4,2.1,11.5,4.8,11.5,10.1v0.1C46.5,97.8,41.4,101.7,33.2,101.7z"/><path d="M138.9,101.7c-10.3,0-18-7.5-18-17.5v-0.1c0-9.9,8-17.6,18.1-17.6c10.3,0,18,7.5,18,17.5v0.1 C157.1,94,149.1,101.7,138.9,101.7z M138.9,72.8c-6.2,0-10.8,4.8-10.8,11.2v0.1c0,6.3,4.8,11.3,10.9,11.3c6.2,0,10.8-4.8,10.8-11.2 v-0.1C149.8,77.8,145.1,72.8,138.9,72.8z"/><path d="M175.5,101.7c-9.6,0-14.9-5.5-14.9-15.3V66.5h7v19.7c0,5.8,2.9,9.1,8,9.1s8-3.2,8-8.9V66.5h7v19.6 C190.7,96.2,185.3,101.7,175.5,101.7z"/><polygon points="59.6,90.3 64.6,90.3 67.6,96.1 56.3,96.1 53.7,101.7 46.3,101.7 64.4,66.5 64.9,66.5 83,101.7 75.8,101.7 64.6,79.7"/></g></g></svg></a><p class="ab">Peace of mind, beyond insurance.</p><p>Family-owned and 100% independent since 1970. An advisory-first brokerage rooted in Washington, DC, with global reach across 18+ major cities.</p></div>
+  <div><h4>Industries</h4><ul><li>Employee Benefits</li><li>Business Insurance</li><li>International</li><li>Middle Market</li><li>Multinational</li><li>Real Estate</li><li>Private Clients</li></ul></div>
+  <div><h4>Why Sahouri</h4><ul><li>Case Studies</li><li>Our Story</li><li>Our Team</li><li>Careers</li><li>Advocacy Journal</li></ul></div>
+  <div><h4>Office</h4><ul><li>8200 Greensboro Drive</li><li>Suite 1550</li><li>McLean, VA 22102, USA</li><li>Mon–Fri, 8:30am–5:30pm ET</li></ul></div>
+ </div>
+ <div class="fb"><span>© 2026 Sahouri Insurance &amp; Financial Services. All rights reserved.</span><span>Privacy Policy · Terms of Use · Licensed insurance producer.</span></div>
+ <div class="note">Concept preview. All wording comes from the site's own pages; the small bar chart beside $80B+ is decorative, not data.</div>
+</div></footer>
+
+<script src="js/gsap.min.js?v=20261214o6"></script><script src="js/ScrollTrigger.min.js?v=20261214o6"></script>
+<script>
+(function(){
+gsap.registerPlugin(ScrollTrigger);
+const q=(a,r)=>[...(r||document).querySelectorAll(a)];
+const desk=matchMedia('(min-width:761px)').matches, fine=matchMedia('(pointer:fine)').matches;
+/* intro */
+const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+tl.from('header .bar>*',{y:-30,opacity:0,stagger:.06,duration:.8})
+ .from('.hx .meta>*',{y:16,opacity:0,stagger:.1,duration:.6},'-=.5')
+ .from('.hx h1 .m>span',{yPercent:110,duration:1.2,stagger:.12},'-=.4')
+ .from('.hx .lead,.hx .ctas',{y:30,opacity:0,stagger:.1,duration:.8},'-=.7')
+ .from('.pill',{y:24,opacity:0,scale:.9,stagger:.05,duration:.6,ease:'back.out(2)'},'-=.6');
+gsap.to('.blob',{borderRadius:'58% 42% 38% 62%/52% 62% 38% 48%',rotate:30,duration:9,repeat:-1,yoyo:true,ease:'sine.inOut'});
+gsap.to('.blob.b2',{x:60,y:-40,duration:7,repeat:-1,yoyo:true,ease:'sine.inOut'});
+gsap.to('.hx h1 .r>span',{xPercent:desk?-6:0,ease:'none',scrollTrigger:{trigger:'.hx',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hx h1 .m:first-child>span',{xPercent:desk?5:0,ease:'none',scrollTrigger:{trigger:'.hx',start:'top top',end:'bottom top',scrub:true}});
+/* header: hide on scroll down, show on scroll up */
+const hd=document.querySelector('header');let last=0;
+ScrollTrigger.create({start:0,end:'max',onUpdate(s){const y=s.scroll();hd.classList.toggle('scr',y>40);hd.classList.toggle('hide',y>last&&y>300);last=y}});
+gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
+/* window opens to full width */
+const inset=desk?40:14,rad=desk?40:28;
+gsap.fromTo('.win',{clipPath:`inset(0px ${inset}px 0px ${inset}px round ${rad}px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)',ease:'none',scrollTrigger:{trigger:'.wx',start:'top 85%',end:'top 15%',scrub:true}});
+gsap.from('.win h2,.win .eb',{y:50,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.win',start:'top 70%',once:true}});
+/* counters + their little visuals */
+const fmt=v=>String(Math.round(v));
+ScrollTrigger.create({trigger:'.cg',start:'top 82%',once:true,onEnter(){
+ q('.cn').forEach((el,i)=>{const o={v:+(el.dataset.from||0)};gsap.to(o,{v:+el.dataset.v,duration:el.dataset.from?2.2:2,delay:i*.12,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v)})});
+ gsap.from('.cc',{y:40,opacity:0,stagger:.12,duration:.9,ease:'power3.out'});
+ gsap.from('.bars i',{scaleY:0,stagger:.07,duration:.8,ease:'back.out(1.8)',delay:.2});
+ const c=document.querySelector('.ring .fg'),L=2*Math.PI*34;gsap.fromTo(c,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:L*(1-.95),duration:2,ease:'power2.out',delay:.3});
+ q('.dots i').forEach((d,i)=>{if(i<18)gsap.delayedCall(.3+i*.09,()=>d.classList.add('on'))});
+ gsap.to('.tl i',{width:'100%',duration:2.2,ease:'power2.out',delay:.4});
+}});
+gsap.set('.ring .fg',{strokeDasharray:2*Math.PI*34,strokeDashoffset:2*Math.PI*34});
+/* essay: words light up with scroll */
+const ews=q('.ew');
+gsap.to(ews,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.es .txt',start:'top 78%',end:'bottom 45%',scrub:.5}});
+q('.hl').forEach(h=>ScrollTrigger.create({trigger:h,start:'top 58%',onEnter:()=>h.classList.add('on'),onLeaveBack:()=>h.classList.remove('on')}));
+gsap.from('.fc',{y:70,opacity:0,stagger:.14,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.f3',start:'top 85%',once:true}});
+/* headings */
+q('section h2').forEach(e=>{if(e.closest('.win,.hx'))return;gsap.from(e,{y:50,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%',once:true}})});
+/* stacking practice cards */
+const pcs=q('.pc');
+pcs.forEach((c,i)=>{const nx=pcs[i+1];if(!nx)return;
+ gsap.fromTo(c.querySelector('.pin'),{scale:1,filter:'brightness(1)'},{scale:.9,filter:'brightness(.82)',ease:'none',scrollTrigger:{trigger:nx,start:'top bottom',end:'top '+(desk?110:80)+'px',scrub:true}});});
+pcs.forEach(c=>{gsap.to(c.querySelector('.rg i:nth-child(2)'),{rotate:360,duration:40,repeat:-1,ease:'none'});
+ gsap.to(c.querySelector('.rg'),{rotate:-90,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.from(c.querySelectorAll('.pt,h3,p,.chips,.pa'),{y:40,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 70%',once:true}});});
+/* steps: draw a curved line through the numbers */
+const sw=document.querySelector('.sw'),base=sw.querySelector('.base'),draw=sw.querySelector('.draw'),ks=q('.sp .k',sw);
+function buildPath(){const r=sw.getBoundingClientRect();const pts=ks.map(k=>{const b=k.getBoundingClientRect();return[b.left+b.width/2-r.left,b.top+b.height/2-r.top]});
+ let d='M'+pts[0][0]+','+pts[0][1];for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];const my=(b+e)/2;d+=desk?` C${a},${my} ${c},${my} ${c},${e}`:` L${c},${e}`}
+ base.setAttribute('d',d);draw.setAttribute('d',d);const L=draw.getTotalLength();draw.style.strokeDasharray=L;return L}
+let PL=buildPath();draw.style.strokeDashoffset=PL;
+const stl=gsap.to(draw,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:sw,start:'top 70%',end:'bottom 70%',scrub:.6,invalidateOnRefresh:true}});
+ScrollTrigger.addEventListener('refreshInit',()=>{PL=buildPath();gsap.set(draw,{strokeDashoffset:PL})});
+q('.sp').forEach(s=>{ScrollTrigger.create({trigger:s,start:'top 70%',onEnter:()=>s.classList.add('on'),onLeaveBack:()=>s.classList.remove('on')});
+ gsap.from(s.querySelector('div'),{x:desk?(s.matches(':nth-child(even)')?60:-60):0,y:desk?0:30,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 80%',once:true}})});
+/* quote words */
+const bq=document.querySelector('.qt blockquote');bq.innerHTML=bq.textContent.split(' ').map(w=>'<span class="qw">'+w+'</span>').join(' ');
+gsap.to('.qw',{opacity:1,y:0,stagger:.04,duration:.7,ease:'power3.out',scrollTrigger:{trigger:bq,start:'top 78%',once:true}});
+gsap.from('.qm',{scale:0,rotate:-90,duration:1,ease:'back.out(2)',scrollTrigger:{trigger:'.qt',start:'top 75%',once:true}});
+/* team rows + services */
+gsap.from('.tr',{y:50,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.rows',start:'top 82%',once:true}});
+gsap.from('.sc',{y:60,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.sg',start:'top 85%',once:true}});
+/* cta */
+gsap.to('.cb svg',{rotate:360,duration:16,repeat:-1,ease:'none'});
+gsap.from('.ct .box',{scale:.92,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.ct',start:'top 85%',once:true}});
+/* pointer */
+if(fine){const d=document.querySelector('.dot');addEventListener('mousemove',e=>gsap.to(d,{x:e.clientX,y:e.clientY,duration:.35,ease:'power3.out'}));
+ q('a,button').forEach(a=>{a.addEventListener('mouseenter',()=>d.classList.add('big'));a.addEventListener('mouseleave',()=>d.classList.remove('big'))});
+ q('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}))});
+ q('.fc,.sc').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();gsap.to(c,{rotateY:((e.clientX-r.left)/r.width-.5)*8,rotateX:-((e.clientY-r.top)/r.height-.5)*8,transformPerspective:800,duration:.4})});c.addEventListener('mouseleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.7}))});
+}else document.querySelector('.dot').remove();
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script></body></html>
