@@ -313,6 +313,24 @@ footer .ab{font-size:14px;color:rgba(255,255,255,.6);max-width:330px}
 html.wait .hero .hgrid>div:first-child{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .logo svg.slogo{width:auto;height:var(--lg-h,40px);display:block;flex:none}
+
+/* all section backgrounds white; boxes keep their own colors */
+body{background:#fff}
+section,.adv,.tech,.advis,.cs-s,.cta,.team,.pad{background:#fff}
+.hero.light{background:radial-gradient(900px 600px at 72% 40%,rgba(62,180,68,.08),transparent 60%),#fff}
+.dark{color:var(--navy)}
+.dark .eyebrow{color:var(--g)}
+.dark em.s{color:var(--g)}
+.adv .copy p,.tech .head p{color:var(--mut)}
+.dark .lnk,.tech .head p a{color:var(--gd)}
+.adv .stat{border-top-color:#e3e8ef}
+.adv .stat b{background:linear-gradient(180deg,var(--navy),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.adv .stat span{color:var(--mut)}
+.adv .stat:before{background:var(--g)}
+.adv .pt{background:linear-gradient(160deg,#173a70,var(--navy));color:rgba(255,255,255,.88)}
+.adv .quote{background:linear-gradient(160deg,#173a70,var(--navy));color:#fff;box-shadow:0 30px 60px -30px rgba(11,40,80,.45)}
+.tech .tc{background:linear-gradient(180deg,#131f3a,#0c1730);color:#fff;box-shadow:0 30px 60px -34px rgba(8,18,39,.55)}
+.tech .floor{background-image:linear-gradient(rgba(11,40,80,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,40,80,.07) 1px,transparent 1px)}
 </style>
 </head>
 <body>
