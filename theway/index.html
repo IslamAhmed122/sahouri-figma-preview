@@ -34,7 +34,7 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
 @keyframes gr{to{transform:translate(4%,-3%)}}
 
 /* the way: page-long ribbon */
-#way{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:visible}
+#way{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:visible}
 #way .glow{filter:blur(18px);opacity:.55}
 #wayDot{position:absolute;z-index:3;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(23,179,160,.25),0 0 40px 10px rgba(166,235,220,.6);pointer-events:none;left:0;top:0}
 
@@ -428,9 +428,9 @@ footer ul a:hover{color:var(--mint)}
   </div>
 </footer>
 
-<script src="js/gsap.min.js?v=tw3"></script>
-<script src="js/ScrollTrigger.min.js?v=tw3"></script>
-<script src="js/SplitText.min.js?v=tw3"></script>
+<script src="js/gsap.min.js?v=tw4"></script>
+<script src="js/ScrollTrigger.min.js?v=tw4"></script>
+<script src="js/SplitText.min.js?v=tw4"></script>
 <script>
 if(location.search.includes('debug')){const d=document.createElement('pre');d.id='dbg';d.style.cssText='position:fixed;left:0;bottom:0;z-index:999;background:#300;color:#fff;font-size:12px;max-width:100%;white-space:pre-wrap';document.body.appendChild(d);addEventListener('error',e=>d.textContent+=e.message+' @'+e.lineno+'\n');const ce=console.error;console.error=(...a)=>{d.textContent+=a.join(' ')+'\n';ce(...a)}}
 gsap.registerPlugin(ScrollTrigger,SplitText);
@@ -493,7 +493,7 @@ function buildWay(){
   let d=`M${pts[0][0]} ${pts[0][1]}`;
   for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],my=(y1-y0)*.55;d+=` C${x0} ${y0+my} ${x1} ${y1-my} ${x1} ${y1}`}
   [wp,wb,wgw].forEach(p=>p.setAttribute('d',d));
-  const sw=sm?22:44;wp.setAttribute('stroke-width',sw);wb.setAttribute('stroke-width',sw);wgw.setAttribute('stroke-width',sw*1.4);
+  const sw=sm?16:30;wp.setAttribute('stroke-width',sw);wb.setAttribute('stroke-width',sw);wgw.setAttribute('stroke-width',sw*1.4);
   wayLen=wp.getTotalLength();
   [wp,wgw].forEach(p=>{p.style.strokeDasharray=wayLen;p.style.strokeDashoffset=wayLen});
 }
