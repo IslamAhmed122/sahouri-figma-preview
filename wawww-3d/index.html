@@ -501,14 +501,14 @@ function layout(k,i,t,pr){
     case 0:return heroPos(i,t);
     case 1:{const g=gridPos(i),s=scatterPos(i,t);const m=morph(pr);if(i>=N)return[s[0],s[1],s[2],s[3]*.8];return[g[0]+(s[0]-g[0])*m,g[1]+(s[1]-g[1])*m,g[2]+(s[2]-g[2])*m,g[3]+(s[3]-g[3])*m];}
     case 2:return orbitPos(i,t,sx,sy,MOB?1.9:3.7,MOB?1.6:2.6,(MOB?.32:.42)*(i>=N?1.2:1));
-    case 3:{if(i==0)return[sx2(),sy2(),0,MOB?2.2:3.1];const a=i*2.399+t*.15;const r=(MOB?2:3.3)+(i%3)*.4;return[sx2()+Math.cos(a)*r,sy2()+Math.sin(a)*r*.7,-2-(i%4),.38];}
+    case 3:{if(i==0)return[sx2(),sy2(),0,MOB?1.75:3.1];const a=i*2.399+t*.15;const r=(MOB?2:3.3)+(i%3)*.4;return[sx2()+Math.cos(a)*r,sy2()+Math.sin(a)*r*.7,-2-(i%4),.38];}
     case 4:{const n=i/(NB-1);return[(-1+n*2)*hw*.95,(i%2?1:-1)*hh*(MOB?.9:.86)+Math.sin(t+i)*.15,-3,(.55+(i%3)*.15)*vs];}
-    case 5:return orbitPos(i,t*.8,MOB?hw*.15:hw*.48,MOB?hh*.42:0,MOB?1.7:2.9,MOB?1.1:2.9,(MOB?.35:.55)*vs);
+    case 5:return orbitPos(i,t*.8,MOB?hw*.15:hw*.48,MOB?hh*.42:0,MOB?1.7:2.9,MOB?1.1:2.9,(MOB?.28:.55)*vs);
     case 7:{const n=i/(NB-1);return[(-1+n*2)*hw*.9,hh+2.5+(i%3)*.6,-2,.4*vs];}
     default:{const sd=i%2?1:-1;const fx=MOB?.88+((i*37)%10)/80:.68+((i*37)%10)/36;const fy=((i*53)%10)/9*2-1;return[sd*hw*fx+Math.sin(t*.7+i)*.15,fy*hh*(MOB?.55:.78)+(MOB?-.6:0)+Math.cos(t*.6+i)*.2,-1.5-(i%3),(MOB?.5:.75+(i%4)*.12)*vs];}
   }
 }
-const sx2=()=>MOB?0:-hw*.45,sy2=()=>MOB?hh*.45:-.2;
+const sx2=()=>MOB?0:-hw*.45,sy2=()=>MOB?hh*.5:-.2;
 const morph=pr=>THREE.MathUtils.smoothstep(pr,.18,.72);
 function blobLook(k,pr){if(k==1){const m=morph(pr);return{m,wob:.09*m,round:m};}return{m:1,wob:k==3?.06:.09,round:1};}
 function lettersT(k){const hs=heroScale();if(k==0)return MOB?{x:0,y:hh*.28,s:hs,r:0}:{x:hw*.11*0+heroLX(),y:hh*.12,s:hs,r:0};if(k==6)return MOB?{x:0,y:hh*.42,s:hs*.85,r:0}:{x:heroLX()*.7,y:hh*.4,s:hs*.7,r:0};return{x:0,y:hh+3,s:hs*.6,r:.3};}
