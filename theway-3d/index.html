@@ -53,12 +53,14 @@ nav{position:fixed;top:18px;left:var(--pad);right:var(--pad);z-index:20;display:
 .hud ol{list-style:none;display:flex;flex-direction:column;gap:12px;text-align:right}
 .hud li{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);opacity:.45;transition:opacity .3s,color .3s}
 .hud li.on{opacity:1;color:var(--mint)}
-.coords{position:fixed;left:var(--pad);bottom:22px;z-index:15;font-family:var(--fm);font-size:11px;letter-spacing:.16em;color:var(--mut)}
+.coords{position:fixed;right:var(--pad);bottom:22px;z-index:15;font-family:var(--fm);font-size:11px;letter-spacing:.16em;color:var(--mut)}
 .coords b{color:var(--mint);font-weight:500}
 
 /* chapters */
 .ch{min-height:130vh;display:flex;align-items:center;padding:0 var(--pad)}
-.ch.r{justify-content:flex-end}
+.ch.r{justify-content:flex-end;padding-right:calc(var(--pad) + 120px)}
+.panel.w2{max-width:720px}.panel.w2 .steps{grid-template-columns:1fr 1fr;column-gap:26px}
+@media(max-height:820px) and (min-width:901px){.panel{padding:26px 30px}.panel h2{font-size:clamp(26px,2.6vw,40px);margin:10px 0 12px}.st{padding:9px 0}.st p{font-size:13.5px}.panel p{font-size:15.5px}.stats{margin-top:16px}.stats strong{font-size:32px}.clients{margin-top:16px;padding-top:12px}.rc{padding:18px}.rc .m{font-size:46px}.in{padding:9px 0}}
 .panel{max-width:520px;padding:34px 36px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(11,25,23,.72),rgba(6,16,14,.5));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .panel.wide{max-width:1120px;width:100%}
 .panel h2{font-family:var(--fd);font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 16px}
@@ -75,7 +77,7 @@ ul.dots li:before{content:"";width:6px;height:6px;border-radius:50%;background:v
 .clients b{color:#dfeeea;font-weight:600}
 
 /* hero */
-#top{height:100vh;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 var(--pad) 12vh;text-align:center}
+#top{height:100vh;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 var(--pad) 7vh;text-align:center}
 #top .eyebrow{display:flex;align-items:center;gap:14px}
 #top .eyebrow:before,#top .eyebrow:after{content:"";width:34px;height:1px;background:var(--teal)}
 #top .q{font-family:var(--fd);font-weight:300;font-size:clamp(20px,2.3vw,34px);margin:18px 0 6px}
@@ -219,7 +221,7 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
   </section>
 
   <section class="ch" id="method" data-ch="3" data-obj="stairs">
-    <div class="panel">
+    <div class="panel w2">
       <div class="mono">( 03 ) — The Way Method™</div>
       <h2>Four steps from strategy to <span class="gt">domination</span></h2>
       <div class="steps">
@@ -232,7 +234,7 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
   </section>
 
   <section class="ch r" id="neuro" data-ch="4" data-obj="brain">
-    <div class="panel">
+    <div class="panel w2">
       <div class="mono">( 04 ) — Neuromarketing</div>
       <h2>We understand how people <span class="gt">think, feel, and decide.</span></h2>
       <div class="steps">
@@ -385,7 +387,7 @@ const logo=new THREE.Group();
     const g=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:4});g.translate(0,0,-.45+(i%2?-.06:0));
     const m=new THREE.Mesh(g,glossy(cols[i],{metalness:i%2?.35:.2,roughness:i%2?.3:.28,envMapIntensity:.7}));m.userData.i=i;logo.add(m);});
   const edge=new THREE.Mesh(new THREE.TorusGeometry(6.4,.02,8,160),glow(C.teal));edge.rotation.x=Math.PI/2;edge.position.y=-2.7;logo.add(edge);
-  logo.position.set(0,3.3,-7);scene.add(logo);
+  logo.position.set(0,4.6,-11);scene.add(logo);
 }
 
 /* ---------- chapter objects ---------- */
@@ -467,10 +469,10 @@ function tick(){
   rim2.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,4).addScaledVector(UP,-1);
   roadMat.uniforms.uTime.value=T;
   // hero logo
-  const h=Math.min(t/.035,1);logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=3.3+Math.sin(T*.8)*.08+h*2.2;
+  const h=Math.min(t/.035,1);logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=4.6+Math.sin(T*.8)*.08+h*2.2;
   for(const k in objs){const o=objs[k];o.rotation.y+=dt*o.userData.spin;if(o.userData.orb)o.userData.orb.rotation.y-=dt*.5;
     if(o.userData.face){o.lookAt(camera.position);o.rotateY(Math.sin(T*.7)*.35)}
-    const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1)*(.55+.45*Math.max(0,1-d/.06));o.scale.setScalar(s);o.visible=d<.12;}
+    const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1.3)*(.55+.45*Math.max(0,1-d/.06));o.scale.setScalar(s);o.visible=d<.12;}
   rings.forEach((r,i)=>r.rotation.z+=dt*(i%2?.2:-.15));
   hudf.style.transform=`scaleY(${t})`;km.textContent=(t*LEN/100).toFixed(2);
   composer.render();requestAnimationFrame(tick);
