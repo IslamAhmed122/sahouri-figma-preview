@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sahouri homepage motion preview</title>
+<title>Sahouri Insurance | Graphic slider option</title>
 <meta name="claude:search" content="A live motion preview of a redesigned insurance consulting homepage. Scroll through a deep navy and green page with a glowing 3D globe, glass stat cards, counting numbers, drawn lines, tilted logo bands and a giant wordmark. Hover cards and buttons on desktop, or tap the menu, swipe carousels and press buttons on a phone. Built with GSAP and ScrollTrigger.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -313,6 +313,114 @@ footer .ab{font-size:14px;color:rgba(255,255,255,.6);max-width:330px}
 html.wait .hero .hgrid>div:first-child{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .logo svg.slogo{width:auto;height:var(--lg-h,40px);display:block;flex:none}
+
+/* all section backgrounds white; boxes keep their own colors */
+body{background:#fff}
+section,.adv,.tech,.advis,.cs-s,.cta,.team,.pad{background:#fff}
+.hero.light{background:radial-gradient(900px 600px at 72% 40%,rgba(62,180,68,.08),transparent 60%),#fff}
+.dark{color:var(--navy)}
+.dark .eyebrow{color:var(--g)}
+.dark em.s{color:var(--g)}
+.adv .copy p,.tech .head p{color:var(--mut)}
+.dark .lnk,.tech .head p a{color:var(--gd)}
+.adv .stat{border-top-color:#e3e8ef}
+.adv .stat b{background:linear-gradient(180deg,var(--navy),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.adv .stat span{color:var(--mut)}
+.adv .stat:before{background:var(--g)}
+.adv .pt{background:linear-gradient(160deg,#173a70,var(--navy));color:rgba(255,255,255,.88)}
+.adv .quote{background:linear-gradient(160deg,#173a70,var(--navy));color:#fff;box-shadow:0 30px 60px -30px rgba(11,40,80,.45)}
+.tech .tc{background:linear-gradient(180deg,#131f3a,#0c1730);color:#fff;box-shadow:0 30px 60px -34px rgba(8,18,39,.55)}
+.tech .floor{background-image:linear-gradient(rgba(11,40,80,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,40,80,.07) 1px,transparent 1px)}
+
+/* white footer */
+footer{background:#fff;color:var(--navy);border-top:1px solid #e3e8ef}
+footer h4{color:var(--gd)}
+footer ul{color:var(--mut)}
+footer .tl{color:var(--gd)}
+footer .ab{color:var(--mut)}
+footer .fb{border-top-color:#e3e8ef;color:var(--mut)}
+footer .word{color:rgba(11,40,80,.06)!important}
+footer .note{color:var(--mut)}
+
+/* graphic slider */
+.themes{display:none!important}
+.gs{padding:112px 0 36px;background:#fff}
+.stage{position:relative;height:clamp(580px,78vh,700px);border-radius:34px;overflow:hidden;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.sl{position:absolute;inset:0;visibility:hidden;overflow:hidden;border-radius:34px}
+.sl.on{visibility:visible;z-index:2}
+.sl.in{visibility:visible;z-index:3}
+.sg{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;padding:56px 64px}
+.sl .eb{display:inline-flex;font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:1px solid currentColor;opacity:.85}
+.sl h2{font:800 clamp(34px,3.9vw,56px)/1.06 Montserrat;letter-spacing:-.02em;margin:22px 0 18px;max-width:620px}
+.sl.long h2{font-size:clamp(30px,2.9vw,42px)}
+.sl h2 em{font-style:normal;font-weight:300;display:block}
+.sl p{font-size:17px;line-height:1.6;max-width:540px;margin:0 0 30px;opacity:.8}
+.sl .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.sl .gr{position:relative;height:100%;max-height:520px;display:grid;place-items:center}
+.sl .art{width:100%;height:100%;max-height:460px;overflow:visible}
+.sl .gc{position:absolute;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:250px;height:auto;width:auto}
+.sl .gc b{display:block;font:800 38px/1 Montserrat;letter-spacing:-.02em}
+.sl .gc small{display:block;font:500 13px/1.45 Montserrat;opacity:.85;margin-top:6px}
+.sl .gc .k{font:600 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;opacity:.9}
+.sl .gc .src{font-size:11px;opacity:.6;margin-top:10px}
+.bg1,.bg2{position:absolute;border-radius:50%;z-index:0;pointer-events:none}
+.bg1{width:620px;height:620px;right:-160px;top:-180px}
+.bg2{width:360px;height:360px;left:-120px;bottom:-200px}
+.t-navy{background:linear-gradient(135deg,#123a73,#0b2850 60%,#08203f);color:#fff}
+.t-navy .bg1{background:radial-gradient(circle,rgba(62,180,68,.28),transparent 65%)}.t-navy .bg2{background:radial-gradient(circle,rgba(142,240,160,.14),transparent 65%)}
+.t-navy h2 em,.t-deep h2 em{color:#8ef0a0}
+.t-green{background:linear-gradient(135deg,#3eb444,#1f7f37);color:#fff}
+.t-green .bg1{background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}.t-green .bg2{background:radial-gradient(circle,rgba(11,40,80,.3),transparent 65%)}
+.t-green h2 em{color:#0b2850;font-weight:400}
+.t-green .btn.p{background:#0b2850}.t-green .btn.o,.t-navy .btn.o,.t-deep .btn.o{border-color:rgba(255,255,255,.4);color:#fff}
+.t-mint{background:linear-gradient(140deg,#effbf1,#dff3e3);color:#0b2850}
+.t-mint .bg1{background:radial-gradient(circle,rgba(62,180,68,.22),transparent 65%)}.t-mint .bg2{background:radial-gradient(circle,rgba(11,40,80,.08),transparent 65%)}
+.t-mint h2 em,.t-soft h2 em{color:#1f7f37}
+.t-mint .gc,.t-soft .gc{background:#fff;border-color:#e3e8ef;box-shadow:0 24px 50px -26px rgba(11,40,80,.4);color:#0b2850}
+.t-mint .eb,.t-soft .eb{color:#1f7f37}
+.t-mint .btn.o,.t-soft .btn.o{border-color:rgba(11,40,80,.25);color:#0b2850}
+.t-deep{background:radial-gradient(900px 600px at 80% 30%,#0f2d5a,#061a38 60%);color:#fff}
+.t-deep .bg1{background:radial-gradient(circle,rgba(62,180,68,.2),transparent 65%)}
+.t-soft{background:#f4f6f9;color:#0b2850}
+.t-soft .bg1{background:radial-gradient(circle,rgba(62,180,68,.14),transparent 65%)}
+.c1{left:2%;top:12%}.c2{right:0;bottom:10%}.c3{right:2%;top:6%}.c4{left:0;top:6%}.c5{left:0;bottom:6%}.c6{right:-2%;bottom:4%}
+.c3 b{font-size:64px}
+.pin{transform-box:fill-box;transform-origin:center;animation:pin 2.6s ease-in-out infinite;animation-delay:calc(var(--d)*.35s)}
+@keyframes pin{50%{transform:scale(1.25)}}
+.spin{transform-box:fill-box;transform-origin:center}
+.gbar{display:flex;align-items:center;gap:24px;margin-top:18px}
+.tabs{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tb{appearance:none;border:0;background:none;text-align:left;padding:10px 0 0;cursor:pointer;color:var(--mut);font:600 13px Montserrat;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:12px}
+.tb .n{color:#9aa6b8}.tb.on,.tb:hover{color:var(--navy)}.tb.on .n{color:var(--g)}
+.tb i{grid-column:1/-1;grid-row:1;height:3px;border-radius:3px;background:#e3e8ef;overflow:hidden;display:block}
+.tb u{display:block;height:100%;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left}
+.tb.done u{transform:scaleX(1)}
+.ctl{display:flex;align-items:center;gap:10px}
+.cn{font:600 13px Montserrat;color:var(--mut);margin-right:8px}.cn b{color:var(--navy)}
+.ar{width:48px;height:48px;border-radius:50%;border:1px solid #e3e8ef;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:.3s}
+.ar svg{width:16px;height:16px}.ar:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:900px){
+ .sg{grid-template-columns:1fr;align-content:start;padding:40px 30px;gap:10px}
+ .sl .gr{height:300px}
+ .stage{height:900px}
+ .sg{height:auto;min-height:100%}
+}
+@media(max-width:560px){
+ .gs{padding:96px 0 24px}
+ .stage{height:860px;border-radius:26px}.sl{border-radius:26px}
+ .sg{padding:30px 22px}
+ .sl h2{font-size:31px;margin:16px 0 14px}
+ .sl p{font-size:15px;margin-bottom:22px}
+ .sl .btn{height:48px;font-size:14px}
+ .sg{height:auto}
+ .sl .gr{height:auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+ .sl .art{width:100%;height:230px}
+ .sl .gc{position:static;flex:1 1 140px;max-width:none;padding:12px 16px;border-radius:16px}.sl .gc b{font-size:26px}.c3 b{font-size:34px}.sl .gc small{font-size:12px}
+ .gbar{flex-direction:column;align-items:stretch;gap:14px}
+ .tabs{grid-template-columns:repeat(5,1fr);gap:6px}.tb .l{display:none}
+ .ctl{justify-content:space-between}
+}
 </style>
 </head>
 <body>
@@ -337,7 +445,8 @@ html.wait .hero .hgrid>div:first-child{visibility:hidden}
 
 <div class="themes" role="group" aria-label="Hero background"><button type="button" data-t="light" aria-pressed="true">White hero</button><button type="button" data-t="dark" aria-pressed="false">Dark hero</button></div>
 <main id="top">
-<section class="hero light">
+<section class="gs" aria-roledescription="carousel" aria-label="Highlights"><div class="wrap"><div class="stage" id="stage"><article class="sl t-navy on" data-i="0" aria-roledescription="slide" aria-label="1 of 5"><div class="sg"><div class="tx"><span class="eb">Independent &middot; Family-owned &middot; Consulting-led</span><h2>Insurance consulting from Advocates who <em>understand your world.</em></h2><p>Insurance is decided in the details, and knowing them has been our work since 1970. Family-owned in Washington, DC, independent by choice, with global reach across 18+ major cities.</p><div class="ctas"><a class="btn p" href="#cta">Talk to an Advocate <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="btn o" href="#serve">See who we serve</a></div></div><div class="gr"><svg viewBox="0 0 520 460" class="art"><circle class="gx" cx="260" cy="230" r="180" fill="url(#gs1)"/><ellipse class="dr" cx="260" cy="230" rx="60" ry="180" fill="none" stroke="#8ef0a0" stroke-opacity=".28"/><ellipse class="dr" cx="260" cy="230" rx="120" ry="180" fill="none" stroke="#8ef0a0" stroke-opacity=".28"/><ellipse class="dr" cx="260" cy="230" rx="180" ry="180" fill="none" stroke="#8ef0a0" stroke-opacity=".28"/><ellipse class="dr" cx="260" cy="230" rx="180" ry="60" fill="none" stroke="#8ef0a0" stroke-opacity=".28"/><ellipse class="dr" cx="260" cy="230" rx="180" ry="120" fill="none" stroke="#8ef0a0" stroke-opacity=".28"/><circle class="dr" cx="260" cy="230" r="180" fill="none" stroke="#8ef0a0" stroke-opacity=".5"/><ellipse class="dr spin" cx="260" cy="250" rx="250" ry="70" fill="none" stroke="#8ef0a0" stroke-opacity=".45" stroke-dasharray="2 9" transform="rotate(-12 260 250)"/><g class="gx pin" style="--d:0"><circle cx="150" cy="170" r="12" fill="#3eb444" opacity=".25"/><circle cx="150" cy="170" r="5" fill="#8ef0a0"/></g><g class="gx pin" style="--d:1"><circle cx="330" cy="130" r="12" fill="#3eb444" opacity=".25"/><circle cx="330" cy="130" r="5" fill="#8ef0a0"/></g><g class="gx pin" style="--d:2"><circle cx="380" cy="250" r="12" fill="#3eb444" opacity=".25"/><circle cx="380" cy="250" r="5" fill="#8ef0a0"/></g><g class="gx pin" style="--d:3"><circle cx="210" cy="300" r="12" fill="#3eb444" opacity=".25"/><circle cx="210" cy="300" r="5" fill="#8ef0a0"/></g><g class="gx pin" style="--d:4"><circle cx="290" cy="330" r="12" fill="#3eb444" opacity=".25"/><circle cx="290" cy="330" r="5" fill="#8ef0a0"/></g><g class="gx pin" style="--d:5"><circle cx="120" cy="250" r="12" fill="#3eb444" opacity=".25"/><circle cx="120" cy="250" r="5" fill="#8ef0a0"/></g><g class="gx pin" style="--d:6"><circle cx="400" cy="180" r="12" fill="#3eb444" opacity=".25"/><circle cx="400" cy="180" r="5" fill="#8ef0a0"/></g><defs><radialGradient id="gs1" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#2a5fa8"/><stop offset="1" stop-color="#0b2850"/></radialGradient></defs></svg><div class="gc gx c1"><b><span class="cnt" data-n="18">18</span>+</b><small>Major cities worldwide</small></div><div class="gc gx c2"><b>1970</b><small>Family-owned since</small></div></div></div><span class="bg1"></span><span class="bg2"></span></article><article class="sl t-green" data-i="1" aria-roledescription="slide" aria-label="2 of 5"><div class="sg"><div class="tx"><span class="eb">Employee Benefits</span><h2>Take greater control of <em>your benefits spend.</em></h2><p>Employee benefits are one of your largest investments in your people. We help you understand what is driving cost, benchmark your program, manage risk and compliance, and build a strategy around your workforce and financial goals.</p><div class="ctas"><a class="btn p" href="#cta">Request a Benefits Consultation <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="btn o" href="#serve">Explore our approach</a></div></div><div class="gr"><svg viewBox="0 0 520 460" class="art"><path class="dr" d="M30 400H500" stroke="rgba(255,255,255,.35)" stroke-width="2"/><rect class="bar" x="40" y="301" width="52" height="98" rx="14" fill="rgba(255,255,255,.22)"/><rect class="bar" x="114" y="266" width="52" height="133" rx="14" fill="rgba(255,255,255,.22)"/><rect class="bar" x="188" y="278" width="52" height="121" rx="14" fill="rgba(255,255,255,.22)"/><rect class="bar" x="262" y="231" width="52" height="168" rx="14" fill="rgba(255,255,255,.22)"/><rect class="bar" x="336" y="208" width="52" height="191" rx="14" fill="rgba(255,255,255,.22)"/><rect class="bar" x="410" y="110" width="52" height="290" rx="14" fill="#8ef0a0"/><path class="dr" d="M66 290C160 270 230 250 300 210S420 120 476 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/></svg><div class="gc gx c3"><small class="k">Market pressure</small><b><span class="cnt" data-n="9">9</span>%</b><small>PwC&#8217;s projected group medical cost trend for 2027.</small></div></div></div><span class="bg1"></span><span class="bg2"></span></article><article class="sl t-mint" data-i="2" aria-roledescription="slide" aria-label="3 of 5"><div class="sg"><div class="tx"><span class="eb">Business Insurance</span><h2>Take back control of your coverage, <em>risk, and costs.</em></h2><p>Your business changes faster than an insurance policy does. We help you understand evolving exposures, access the right markets, manage insurance costs, and build a risk strategy that keeps pace with your organization.</p><div class="ctas"><a class="btn p" href="#cta">Request a Business Risk Consultation <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="btn o" href="#serve">Explore our approach</a></div></div><div class="gr"><svg viewBox="0 0 520 460" class="art"><path d="M80 330a180 180 0 0 1 360 0" fill="none" stroke="rgba(11,40,80,.1)" stroke-width="44" stroke-linecap="round"/><path class="dr g" d="M80 330a180 180 0 0 1 360 0" fill="none" stroke="#3eb444" stroke-width="44" stroke-linecap="round"/><path d="M140 330a120 120 0 0 1 240 0" fill="none" stroke="rgba(11,40,80,.12)" stroke-width="2" stroke-dasharray="3 8"/><circle class="gx" cx="260" cy="330" r="74" fill="#0b2850"/><text x="260" y="350" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="58">#2</text></svg><div class="gc gx c4"><small class="k">U.S. business risk</small><small>Business interruption ranks as the second-highest business risk in the U.S. for 2026.</small><small class="src">Allianz Risk Barometer 2026</small></div></div></div><span class="bg1"></span><span class="bg2"></span></article><article class="sl t-deep" data-i="3" aria-roledescription="slide" aria-label="4 of 5"><div class="sg"><div class="tx"><span class="eb">Industries / International</span><h2>Insurance for diplomatic missions <em>and the governments behind them.</em></h2><p>Our international practice is our diplomatic missions practice. Since 1972 it has served embassies and missions from Washington, DC, and today it also provides worldwide insurance for governments and our International Patient Program for the citizens they sponsor abroad.</p><div class="ctas"><a class="btn p" href="#cta">Request a Consultation <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="btn o" href="#serve">Explore our approach</a></div></div><div class="gr"><svg viewBox="0 0 520 460" class="art"><circle class="dr" cx="260" cy="240" r="70" fill="none" stroke="rgba(255,255,255,.12)"/><circle class="dr" cx="260" cy="240" r="140" fill="none" stroke="rgba(255,255,255,.12)"/><circle class="dr" cx="260" cy="240" r="210" fill="none" stroke="rgba(255,255,255,.12)"/><path class="dr" d="M260 240Q175 70 90 150" fill="none" stroke="#8ef0a0" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path class="dr" d="M260 240Q345 40 430 120" fill="none" stroke="#8ef0a0" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path class="dr" d="M260 240Q190 160 120 360" fill="none" stroke="#8ef0a0" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path class="dr" d="M260 240Q355 160 450 330" fill="none" stroke="#8ef0a0" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path class="dr" d="M260 240Q295 -10 330 70" fill="none" stroke="#8ef0a0" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><g class="gx pin" style="--d:0"><circle cx="90" cy="150" r="16" fill="#3eb444" opacity=".2"/><circle cx="90" cy="150" r="6" fill="#8ef0a0"/></g><g class="gx pin" style="--d:1"><circle cx="430" cy="120" r="16" fill="#3eb444" opacity=".2"/><circle cx="430" cy="120" r="6" fill="#8ef0a0"/></g><g class="gx pin" style="--d:2"><circle cx="120" cy="360" r="16" fill="#3eb444" opacity=".2"/><circle cx="120" cy="360" r="6" fill="#8ef0a0"/></g><g class="gx pin" style="--d:3"><circle cx="450" cy="330" r="16" fill="#3eb444" opacity=".2"/><circle cx="450" cy="330" r="6" fill="#8ef0a0"/></g><g class="gx pin" style="--d:4"><circle cx="330" cy="70" r="16" fill="#3eb444" opacity=".2"/><circle cx="330" cy="70" r="6" fill="#8ef0a0"/></g><circle class="gx" cx="260" cy="240" r="30" fill="#3eb444"/><circle cx="260" cy="240" r="10" fill="#fff"/></svg><div class="gc gx c5"><b>1972</b><small>Diplomatic missions, since 1972.</small></div></div></div><span class="bg1"></span><span class="bg2"></span></article><article class="sl t-soft" data-i="4" aria-roledescription="slide" aria-label="5 of 5"><div class="sg"><div class="tx"><span class="eb">Private Clients</span><h2>You look after the company. <em>We look after you.</em></h2><p>Executives rarely have time to manage their own home and auto insurance, so it renews on autopilot and falls behind their lives. Our Private Client team takes it off your plate, with an annual review and an Advocacy Team that keeps your coverage current as your life changes.</p><div class="ctas"><a class="btn p" href="#cta">Request a Private Client Review <svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a class="btn o" href="#serve">Explore our approach</a></div></div><div class="gr"><svg viewBox="0 0 520 460" class="art"><circle cx="260" cy="230" r="170" fill="none" stroke="#e3e8ef" stroke-width="34"/><circle class="dr ring" cx="260" cy="230" r="170" fill="none" stroke="#3eb444" stroke-width="34" stroke-linecap="round" transform="rotate(-90 260 230)"/><circle class="gx" cx="260" cy="230" r="118" fill="#0b2850"/><text x="260" y="246" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="62"><tspan class="cnt" data-n="81">81</tspan>%</text><text x="260" y="282" text-anchor="middle" fill="#8ef0a0" font-family="Montserrat" font-weight="600" font-size="13" letter-spacing="2">LIABILITY GAP</text></svg><div class="gc gx c6"><small>of high-net-worth individuals may have a significant gap in their personal liability protection.</small><small class="src">Source: Chubb, Mindsets of the Wealthy.</small></div></div></div><span class="bg1"></span><span class="bg2"></span></article></div><div class="gbar"><div class="tabs"><button type="button" class="tb on" data-i="0"><span class="n">01</span><span class="l">Advocacy</span><i><u></u></i></button><button type="button" class="tb" data-i="1"><span class="n">02</span><span class="l">Employee Benefits</span><i><u></u></i></button><button type="button" class="tb" data-i="2"><span class="n">03</span><span class="l">Business Insurance</span><i><u></u></i></button><button type="button" class="tb" data-i="3"><span class="n">04</span><span class="l">International</span><i><u></u></i></button><button type="button" class="tb" data-i="4"><span class="n">05</span><span class="l">Private Clients</span><i><u></u></i></button></div><div class="ctl"><span class="cn"><b id="cur">01</b> / 05</span><button type="button" class="ar" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="ar" id="next" aria-label="Next slide"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></div></section>
+<section class="hero light" style="display:none" aria-hidden="true">
   <div class="wrap hgrid">
     <div>
       <span class="chip h-in">Independent · Family-owned · Consulting-led</span>
@@ -752,6 +861,47 @@ document.documentElement.classList.add('wait');
 
 }
 }
+</script>
+<script>
+(()=>{const st=document.getElementById('stage');if(!st)return;
+const S=[...st.querySelectorAll('.sl')],T=[...document.querySelectorAll('.tb')],cur=document.getElementById('cur');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,DUR=6.5;let i=0,busy=false,prog,paused=false;
+const splits=S.map(s=>{try{return new SplitText(s.querySelector('h2'),{type:'lines',linesClass:'ln'})}catch(e){return null}});
+function enter(s){const k=S.indexOf(s);const tl=gsap.timeline();
+ const L=splits[k]?splits[k].lines:[s.querySelector('h2')];
+ tl.from(s.querySelector('.eb'),{y:20,autoAlpha:0,duration:.6,ease:'power3.out'},.15)
+   .from(L,{yPercent:60,autoAlpha:0,stagger:.08,duration:.8,ease:'power3.out'},.2)
+   .from([s.querySelector('p'),...s.querySelectorAll('.ctas .btn')],{y:24,autoAlpha:0,stagger:.08,duration:.7,ease:'power3.out'},.45)
+   .from(s.querySelectorAll('.gx'),{scale:.7,autoAlpha:0,stagger:.08,duration:.9,ease:'back.out(1.5)',transformOrigin:'50% 50%'},.3)
+   .from(s.querySelectorAll('.bar'),{scaleY:0,transformOrigin:'50% 100%',stagger:.07,duration:.8,ease:'power3.out'},.35)
+   .from(s.querySelectorAll('.bg1,.bg2'),{scale:.6,autoAlpha:0,duration:1.4,ease:'power2.out'},0);
+ s.querySelectorAll('.dr').forEach(p=>{const ring=p.classList.contains('ring'),g=p.classList.contains('g');
+   tl.fromTo(p,{drawSVG:'0%'},{drawSVG:ring?'81%':g?'72%':'100%',duration:ring||g?1.6:1.3,ease:'power2.inOut'},.3)});
+ s.querySelectorAll('.cnt').forEach(c=>{const n=+c.dataset.n,o={v:0};tl.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:()=>c.textContent=Math.round(o.v)},.5)});
+ return tl}
+function run(){if(prog)prog.kill();T.forEach((t,k)=>{const u=t.querySelector('u');gsap.set(u,{scaleX:k<i?1:0})});
+ prog=gsap.to(T[i].querySelector('u'),{scaleX:1,duration:DUR,ease:'none',onComplete:()=>go(i+1,1)});if(paused)prog.pause()}
+function go(n,dir){if(busy)return;n=(n+S.length)%S.length;if(n===i)return;busy=true;const a=S[i],b=S[n];dir=dir||(n>i?1:-1);
+ T[i].classList.remove('on');T[n].classList.add('on');cur.textContent=String(n+1).padStart(2,'0');
+ if(RM){a.classList.remove('on');b.classList.add('on');i=n;busy=false;run();return}
+ b.classList.add('in');const x=dir>0?'92%':'8%';
+ gsap.timeline({onComplete:()=>{a.classList.remove('on');b.classList.remove('in');b.classList.add('on');gsap.set([a.querySelector('.sg'),b],{clearProps:'all'});busy=false}})
+  .fromTo(b,{clipPath:`circle(0% at ${x} 50%)`},{clipPath:`circle(150% at ${x} 50%)`,duration:1.1,ease:'power3.inOut'},0)
+  .to(a.querySelector('.sg'),{xPercent:-8*dir,autoAlpha:0,duration:.8,ease:'power2.in'},0)
+  .add(enter(b),.35);
+ i=n;run()}
+T.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+document.getElementById('next').onclick=()=>go(i+1,1);document.getElementById('prev').onclick=()=>go(i-1,-1);
+st.addEventListener('mouseenter',()=>{paused=true;prog&&prog.pause()});st.addEventListener('mouseleave',()=>{paused=false;prog&&prog.resume()});
+let x0=null;st.addEventListener('pointerdown',e=>{x0=e.clientX});
+st.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)go(i+(d<0?1:-1),d<0?1:-1)});
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1,1);if(e.key==='ArrowLeft')go(i-1,-1)});st.tabIndex=0;
+document.addEventListener('visibilitychange',()=>{if(!prog)return;document.hidden?prog.pause():(!paused&&prog.resume())});
+if(!RM){gsap.to('.spin',{rotation:360,duration:40,repeat:-1,ease:'none'});
+ gsap.from(st,{y:40,autoAlpha:0,scale:.97,duration:1.1,ease:'power3.out',delay:.2});enter(S[0]).delay(.5)}
+const fit=()=>{if(innerWidth<900){let m=0;S.forEach(s=>m=Math.max(m,s.querySelector('.sg').offsetHeight));st.style.height=m+'px'}else st.style.height=''};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+run();window.GS={go,get i(){return i}};
+})();
 </script>
 </body>
 </html>
