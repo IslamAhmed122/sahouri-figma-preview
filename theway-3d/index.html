@@ -314,7 +314,7 @@ const canvas=document.getElementById('gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.5));
 renderer.setSize(innerWidth,innerHeight);
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
 const scene=new THREE.Scene();scene.background=new THREE.Color(C.ink);scene.fog=new THREE.FogExp2(C.ink,0.028);
 const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
 const camera=new THREE.PerspectiveCamera(mobile?62:50,innerWidth/innerHeight,0.1,260);
@@ -325,7 +325,7 @@ const rim2=new THREE.PointLight(C.teal,40,40,1.6);scene.add(rim2);
 
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
-const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),mobile?.7:.85,.55,.18);composer.addPass(bloom);
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),mobile?.45:.55,.4,.62);composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 /* ---------- the way (path) ---------- */
@@ -350,14 +350,14 @@ const frame=t=>{const p=curve.getPointAt(t),tg=curve.getTangentAt(t),side=new TH
     vertexShader:`varying vec2 vUv;varying vec3 vC;varying float vD;void main(){vUv=uv;vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
     fragmentShader:`uniform float uTime;varying vec2 vUv;varying vec3 vC;varying float vD;void main(){float x=abs(vUv.x-.5)*2.;float edge=smoothstep(.82,.98,x)*(1.-smoothstep(.98,1.,x));
       float dash=step(.55,fract(vUv.y*.35-uTime*.9))*(1.-smoothstep(.03,.08,x));float grid=smoothstep(.96,1.,fract(vUv.y*.5))*.35;
-      float fade=smoothstep(.5,3.5,vD)*(1.-smoothstep(45.,95.,vD));float a=(.07+edge*1.1+dash*.9+grid)*fade;gl_FragColor=vec4(vC*(.8+edge+dash*1.4),a);}`});
+      float fade=smoothstep(1.5,7.,vD)*(1.-smoothstep(45.,95.,vD));float a=(.05+edge*.85+dash*.55+grid*.7)*fade;gl_FragColor=vec4(vC*(.8+edge+dash*1.4),a);}`});
   scene.add(new THREE.Mesh(g,roadMat));
 }
 
 // milestone rings
 const rings=[];
 for(let i=0;i<14;i++){const t=.05+i*.067;if(t>.97)break;const{p,tg}=frame(t);
-  const m=new THREE.Mesh(new THREE.TorusGeometry(3.4,.025,8,120),new THREE.MeshBasicMaterial({color:[C.mint,C.teal,C.vio,C.mag][i%4],transparent:true,opacity:.85}));
+  const m=new THREE.Mesh(new THREE.TorusGeometry(3.4,.025,8,120),new THREE.MeshBasicMaterial({color:[C.mint,C.teal,C.vio,C.mag][i%4],transparent:true,opacity:.6}));
   m.position.copy(p);m.lookAt(p.clone().add(tg));scene.add(m);rings.push(m);
   const tick=new THREE.Mesh(new THREE.TorusGeometry(3.75,.012,6,120,Math.PI*.35),m.material);tick.position.copy(p);tick.lookAt(p.clone().add(tg));scene.add(tick);rings.push(tick);}
 
@@ -385,7 +385,7 @@ const logo=new THREE.Group();
     const g=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:4});g.translate(0,0,-.45+(i%2?-.06:0));
     const m=new THREE.Mesh(g,glossy(cols[i],{metalness:i%2?.35:.1,roughness:i%2?.3:.18}));m.userData.i=i;logo.add(m);});
   const edge=new THREE.Mesh(new THREE.TorusGeometry(6.4,.02,8,160),glow(C.teal));edge.rotation.x=Math.PI/2;edge.position.y=-2.7;logo.add(edge);
-  logo.position.set(0,1.35,0);scene.add(logo);
+  logo.position.set(0,2.5,0);scene.add(logo);
 }
 
 /* ---------- chapter objects ---------- */
@@ -467,7 +467,7 @@ function tick(){
   rim2.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,4).addScaledVector(UP,-1);
   roadMat.uniforms.uTime.value=T;
   // hero logo
-  const h=Math.min(t/.035,1);logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=1.35+Math.sin(T*.8)*.08+h*2.2;
+  const h=Math.min(t/.035,1);logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=2.5+Math.sin(T*.8)*.08+h*2.2;
   for(const k in objs){const o=objs[k];o.rotation.y+=dt*o.userData.spin;if(o.userData.orb)o.userData.orb.rotation.y-=dt*.5;
     if(o.userData.face){o.lookAt(camera.position);o.rotateY(Math.sin(T*.7)*.35)}
     const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1)*(.55+.45*Math.max(0,1-d/.06));o.scale.setScalar(s);o.visible=d<.12;}
