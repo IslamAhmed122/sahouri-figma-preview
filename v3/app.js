@@ -164,8 +164,8 @@ const bank=new THREE.Group();heroG.add(bank);bank.visible=false;
 const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((MOB?11:16)-1)-.5)*(MOB?9:20);c.position.set(sx+(i%2?.6:-.4),(MOB?-3.4:-2.9)-(i%3)*.35,-2.5+(i%4)*1.4);c.scale.setScalar(1.1+(i%3)*.45);bank.add(c);BANK.push({c,y:c.position.y,ph:i*1.3});}
 // arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
-const RING_TILT=MOB?-.16:-.2,ALPHA=MOB?.95:1.0;ring.rotation.x=RING_TILT;const RY=MOB?MY-.6:-.9;ring.position.set(HX,RY,0);
-const NC=MOB?12:16,RR=MOB?1.9:6.6,RS=MOB?.95:1.65,EX=1,CW=MOB?.88:2.4,CH=CW*.625;
+const RING_TILT=MOB?-.16:-.2,ALPHA=MOB?.72:1.0;ring.rotation.x=RING_TILT;const RY=MOB?MY-.15:-.9;ring.position.set(HX,RY,0);
+const NC=MOB?11:16,RR=MOB?1.9:6.6,RS=MOB?.95:1.65,EX=1,CW=MOB?.92:2.4,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
