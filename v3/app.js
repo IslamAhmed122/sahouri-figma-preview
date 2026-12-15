@@ -165,7 +165,7 @@ const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((M
 // arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
 const RING_TILT=MOB?-.16:-.2,ALPHA=MOB?.95:1.0;ring.rotation.x=RING_TILT;const RY=MOB?MY-.6:-.9;ring.position.set(HX,RY,0);
-const NC=MOB?12:16,RR=MOB?1.9:6.6,RS=MOB?1.15:2.35,EX=1,CW=MOB?.84:2.3,CH=CW*.625;
+const NC=MOB?12:16,RR=MOB?1.9:6.6,RS=MOB?.95:1.65,EX=1,CW=MOB?.88:2.4,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
@@ -526,7 +526,7 @@ function tick(){
       qZ.setFromAxisAngle(AZ,rz);qX.setFromAxisAngle(AX,ALPHA*sp+c.h*.25);qR.copy(qZ).multiply(qX);qX.setFromAxisAngle(AY,pitch);qR.multiply(qX);c.m.quaternion.copy(qR);
       // cards on the near half of the carousel sink into the haze
       const sn=Math.sin(th);c.m.material.opacity=1-sp*(1-ss(-.42,-.05,sn));c.m.visible=c.m.visible&&c.m.material.opacity>.02;
-      tmpV.z+=c.h*.4;c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.16,1,ss(0,L0*1.1,c.d*x))*lerp(MOB?.62:.5,1,sp)*(1+c.h*.08));});
+      tmpV.z+=c.h*.4;c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.16,1,ss(0,L0*1.1,c.d*x))*lerp(MOB?.6:.55,1,sp)*(1+c.h*.08));});
     // mascot
     mascot.visible=lap.visible=true;mascot.rotation.z=0;lap.rotation.z=0;lap.rotation.x=-.12;
     const mi=ss(.25,.85,introP);
