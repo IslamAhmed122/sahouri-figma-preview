@@ -274,8 +274,8 @@ function person(i){const g=new THREE.Group();const b=shad(new THREE.Mesh(new THR
 for(let i=0;i<(MOB?10:16);i++){const g=person(i);const s=i%2?1:-1;g.position.set(s*(2.35+((i*7)%3)*.12),.16,6-i*4.6);townG.add(g);people.push({g,s,v:(i%3?1:-1)*(.5+(i%4)*.15),ph:i});}
 // a small queue in front of the hero shop
 const queue=[];for(let i=0;i<4;i++){const g=person(i+3);g.position.set(2.75-i*.02,.16,heroB.z+1.2+i*.55);g.rotation.y=Math.PI*.98;townG.add(g);queue.push(g);}
-const townPath=new THREE.CatmullRomCurve3([new THREE.Vector3(0,19,16),new THREE.Vector3(.2,10,4),new THREE.Vector3(.5,4,-9),new THREE.Vector3(1.1,1.9,-18),new THREE.Vector3(1.8,1.45,HERO_Z+2.5),new THREE.Vector3(2.45,1.3,HERO_Z)]);
-const townLook=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,-12),new THREE.Vector3(0,.8,-20),new THREE.Vector3(.8,1.4,-28),new THREE.Vector3(2.2,1.5,HERO_Z-3),new THREE.Vector3(3.4,1.3,HERO_Z-.6),new THREE.Vector3(4.5,1.15,HERO_Z)]);
+const townPath=new THREE.CatmullRomCurve3([new THREE.Vector3(0,19,16),new THREE.Vector3(.2,10,4),new THREE.Vector3(.5,4,-9),new THREE.Vector3(1.1,1.9,-18),new THREE.Vector3(.3,1.7,HERO_Z+4.6),new THREE.Vector3(-.7,1.55,HERO_Z+1.1)]);
+const townLook=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,-12),new THREE.Vector3(0,.8,-20),new THREE.Vector3(.8,1.4,-28),new THREE.Vector3(2.2,1.5,HERO_Z-3),new THREE.Vector3(3.2,2.0,HERO_Z-.4),new THREE.Vector3(3.2,2.05,HERO_Z)]);
 
 /* =================== DESK =================== */
 const deskG=new THREE.Group();scene.add(deskG);deskG.visible=false;
