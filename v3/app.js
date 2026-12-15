@@ -319,7 +319,7 @@ drawScreen(0);
 
 
 /* =================== real photo scenes =================== */
-const PH=$('#ph');
+const PHE=$('#ph');
 // focal points are fractions of each photo; nx/ny = where the focal point sits on screen at the end of the move
 const SCN=[
  {el:$('#sc0'),fx:.5,fy:.42},
@@ -344,8 +344,8 @@ function homog(w,h,q){const src=[[0,0],[w,0],[w,h],[0,h]],A=[],B=[];
 
 // --- billboard ad on the real poster frame in the street photo ---
 const BBQ=[[.8985,.1871],[.9501,.1097],[.9725,.4413],[.9118,.4903]];
-const bb=$('#bb'),bbGlow=$('#bbGlow'),seen=$('#seen');
-function drawBB(){const x=bb.getContext('2d'),w=600,h=900;const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#FFB15C');g.addColorStop(.5,'#FF8A1F');g.addColorStop(1,'#EB192F');x.fillStyle=g;x.fillRect(0,0,w,h);
+const bbE=$('#bb'),bbGlow=$('#bbGlow'),seenE=$('#seen');
+function drawBB(){const x=bbE.getContext('2d'),w=600,h=900;const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#FFB15C');g.addColorStop(.5,'#FF8A1F');g.addColorStop(1,'#EB192F');x.fillStyle=g;x.fillRect(0,0,w,h);
   x.globalAlpha=.18;x.fillStyle='#fff';x.beginPath();x.arc(520,170,260,0,7);x.fill();x.globalAlpha=1;
   // logo face
   x.save();x.translate(300,300);x.scale(7.4,7.4);x.translate(-19,-22);
@@ -358,19 +358,19 @@ function drawBB(){const x=bb.getContext('2d'),w=600,h=900;const g=x.createLinear
   x.font='600 46px Fredoka, sans-serif';x.fillStyle='#fff';x.fillText('YOUR BRAND,',300,720);x.fillText('EVERYWHERE.',300,772);
   x.fillStyle='#15120F';x.beginPath();x.roundRect?x.roundRect(170,808,260,52,26):x.rect(170,808,260,52);x.fill();x.fillStyle='#fff';x.font='600 24px "DM Sans", sans-serif';x.fillText('wawww.com',300,843);}
 drawBB();fontsReady.then(drawBB);
-SCN[3].after=o=>{const q=BBQ.map(([a,b])=>[a*o.W,b*o.H]);const m=homog(600,900,q);bb.style.transform=m;bbGlow.style.transform=m;
-  seen.style.left=(.70*o.W)+'px';seen.style.top=(.52*o.H)+'px';};
+SCN[3].after=o=>{const q=BBQ.map(([a,b])=>[a*o.W,b*o.H]);const m=homog(600,900,q);bbE.style.transform=m;bbGlow.style.transform=m;
+  seenE.style.left=(.70*o.W)+'px';seenE.style.top=(.52*o.H)+'px';};
 // --- search card + pin in the Cairo shot ---
 const pinUi=$('#pinUi'),srch=$('#srch');
 SCN[2].after=o=>{pinUi.style.left=(.555*o.W)+'px';pinUi.style.top=(.6*o.H)+'px';srch.style.left=(.555*o.W+30)+'px';srch.style.top=(.6*o.H-250)+'px';};
 // --- phone screen on the desk photo ---
-const SCR=[.5769,.2452,.7651,.7742],scr=$('#scr'),nl=$('#nl'),nc=$('#nc'),rng=$('#rng');
-SCN[4].after=o=>{const w=(SCR[2]-SCR[0])*o.W,h=(SCR[3]-SCR[1])*o.H;Object.assign(scr.style,{left:SCR[0]*o.W+'px',top:SCR[1]*o.H+'px',width:w+'px',height:h+'px',borderRadius:(w*.13)+'px'});
-  rng.style.left=((SCR[0]+SCR[2])/2*o.W)+'px';rng.style.top=((SCR[1]+SCR[3])/2*o.H)+'px';};
+const SCR=[.5769,.2452,.7651,.7742],scrE=$('#scr'),nlE=$('#nl'),ncE=$('#nc'),rngE=$('#rng');
+SCN[4].after=o=>{const w=(SCR[2]-SCR[0])*o.W,h=(SCR[3]-SCR[1])*o.H;Object.assign(scrE.style,{left:SCR[0]*o.W+'px',top:SCR[1]*o.H+'px',width:w+'px',height:h+'px',borderRadius:(w*.13)+'px'});
+  rngE.style.left=((SCR[0]+SCR[2])/2*o.W)+'px';rngE.style.top=((SCR[1]+SCR[3])/2*o.H)+'px';};
 let lastNP=-1;
-function drawNotifs(n){if(n===lastNP)return;const prev=lastNP;lastNP=n;nl.innerHTML='';for(let k=0;k<n;k++){const it=NOTIF[n-1-k];const d=document.createElement('div');d.className='nt';if(!(k===0&&n>prev))d.style.animation='none';
-  d.innerHTML=`<div class="ic" style="background:${it.c}">${it.a[0]}</div><div class="tx"><div class="ap"><span>${it.a}</span><span>now</span></div><b>${it.t}</b><span class="bd">${it.b}</span></div>`;nl.appendChild(d);}
-  nc.textContent=n+' new';nc.style.opacity=n>0?1:0;}
+function drawNotifs(n){if(n===lastNP)return;const prev=lastNP;lastNP=n;nlE.innerHTML='';for(let k=0;k<n;k++){const it=NOTIF[n-1-k];const d=document.createElement('div');d.className='nt';if(!(k===0&&n>prev))d.style.animation='none';
+  d.innerHTML=`<div class="ic" style="background:${it.c}">${it.a[0]}</div><div class="tx"><div class="ap"><span>${it.a}</span><span>now</span></div><b>${it.t}</b><span class="bd">${it.b}</span></div>`;nlE.appendChild(d);}
+  ncE.textContent=n+' new';ncE.style.opacity=n>0?1:0;}
 
 function photos(p,t,dt){
   const px=-ptrS.x*10,py=ptrS.y*7;
@@ -389,16 +389,16 @@ function photos(p,t,dt){
   const s2=clamp((p-.44)/(.72-.44));
   if(phase===2){const k=s2<.5?2*s2*s2:1-Math.pow(-2*s2+2,2)/2;o3.el.style.opacity=1;
     cam(o3,lerp(1,MOB?2.1:2.35,k),lerp(o3.n0x,MOB?.62:.74,k),lerp(o3.n0y,MOB?.3:.42,k),px*(1-k),py*(1-k));
-    const fl=ss(.2,.34,s2);bb.style.opacity=fl;bbGlow.style.opacity=fl>0&&fl<1?Math.sin(fl*Math.PI):0;
-    const sn=ss(.5,.62,s2);seen.style.opacity=sn;seen.style.transform=`translateY(${(1-sn)*16}px) scale(${MOB?.5:.42})`;
+    const fl=ss(.2,.34,s2);bbE.style.opacity=fl;bbGlow.style.opacity=fl>0&&fl<1?Math.sin(fl*Math.PI):0;
+    const sn=ss(.5,.62,s2);seenE.style.opacity=sn;seenE.style.transform=`translateY(${(1-sn)*16}px) scale(${MOB?.5:.42})`;
   }else o3.el.style.opacity=0;
   // desk: the phone lights up and fills with customers
   const s3=clamp((p-.72)/(1-.72));
   if(phase===3){const k=ss(0,.75,s3);o4.el.style.opacity=1;
     cam(o4,lerp(1,MOB?1.18:1.14,k),lerp(o4.n0x,MOB?.5:.66,k),lerp(o4.n0y,MOB?.4:.5,k),px*(1-k)*.6,py*(1-k)*.6);
-    const lit=ss(.12,.24,s3);scr.style.opacity=lit;
+    const lit=ss(.12,.24,s3);scrE.style.opacity=lit;
     const n=lit<.5?0:Math.min(5,1+Math.floor((s3-.24)/.11));drawNotifs(n);
-    const ringing=s3>.24?1:0;[...rng.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
+    const ringing=s3>.24?1:0;[...rngE.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
   }else o4.el.style.opacity=0;
 }
 
@@ -427,8 +427,8 @@ function tick(){
   const t=clock.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
   ptrS.lerp(ptr,.06);
   const r=story.getBoundingClientRect();
-  if(r.bottom<-50&&P===null){canvas.style.visibility='hidden';PH.style.visibility='hidden';requestAnimationFrame(tick);return;}
-  canvas.style.visibility='visible';PH.style.visibility='visible';
+  if(r.bottom<-50&&P===null){canvas.style.visibility='hidden';PHE.style.visibility='hidden';requestAnimationFrame(tick);return;}
+  canvas.style.visibility='visible';PHE.style.visibility='visible';
   const p=storyP();
   setPhase(p<.165?0:p<.44?1:p<.72?2:3);
   // wipes
