@@ -69,7 +69,7 @@ function drawPhotoSite(c,s,i,img){const x=c.getContext('2d'),W=640,H=400;x.clear
 }
 const SITE_HOOK=[];
 function loadSitePhotos(){SITES.forEach((s,i)=>{const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
-  im.onload=()=>{const c=SITE_C[i];drawPhotoSite(c,s,i,im);try{SITE_URL[i]=c.toDataURL('image/jpeg',.84);document.querySelectorAll(`img[data-si="${i}"]`).forEach(e=>e.src=SITE_URL[i]);}catch(e){}SITE_HOOK.forEach(f=>f(i));};
+  im.onload=()=>{const c=SITE_C[i];drawPhotoSite(c,s,i,im);try{SITE_URL[i]=c.toDataURL('image/jpeg',.84);document.querySelectorAll(`img[data-si="${i}"]`).forEach(e=>e.src=SITE_URL[i]);}catch(e){}SITE_HOOK.forEach(f=>f(i,im));};
   im.src=`https://images.unsplash.com/photo-${s.ph}?w=900&h=560&q=72&auto=format&fit=crop`;});}
 let SITE_C=[],SITE_URL=[];
 function buildSites(){SITE_C=SITES.map(drawSite);SITE_URL=SITE_C.map(c=>c.toDataURL('image/jpeg',.82));loadSitePhotos();}
@@ -145,7 +145,7 @@ function cloud(seed){let q=seed*131+7;const rnd=()=>{q=(q*9301+49297)%233280;ret
 /* =================== HERO =================== */
 const heroG=new THREE.Group();scene.add(heroG);
 const mascot=makeMascot();heroG.add(mascot);
-const MS=MOB?.46:.68,MY=MOB?2.8:1.05,HX=MOB?0:4.6;
+const MS=MOB?.46:.62,MY=MOB?2.8:.42,HX=MOB?0:.15;
 mascot.scale.setScalar(MS);mascot.position.set(HX,MY,0);
 // laptop held in front of the mascot (we see the lid with a wawww sticker)
 const lap=new THREE.Group();
@@ -164,29 +164,28 @@ const bank=new THREE.Group();heroG.add(bank);bank.visible=false;
 const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((MOB?11:16)-1)-.5)*(MOB?9:20);c.position.set(sx+(i%2?.6:-.4),(MOB?-3.4:-2.9)-(i%3)*.35,-2.5+(i%4)*1.4);c.scale.setScalar(1.1+(i%3)*.45);bank.add(c);BANK.push({c,y:c.position.y,ph:i*1.3});}
 // arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
-const RING_TILT=MOB?-.18:-.24;ring.rotation.x=RING_TILT;const RY=MY-(MOB?.25:.42);ring.position.set(HX,RY,0);
-const NC=MOB?17:24,RR=MOB?1.62:2.6,EX=MOB?1.05:1.14,CW=MOB?.74:1.06,CH=CW*.625;
+const RING_TILT=MOB?-.18:-.2;ring.rotation.x=RING_TILT;const RY=MOB?MY-.25:-.78;ring.position.set(HX,RY,0);
+const NC=MOB?8:11,RR=MOB?1.62:3.55,EX=MOB?1.08:1.5,CW=MOB?.72:1.46,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
-for(let i=0;i<NC;i++){const si=i%SITE_C.length;const t=ctex(SITE_C[si]);const m=new THREE.Mesh(cardGeo,new THREE.MeshBasicMaterial({map:t,toneMapped:false}));
+// each card is its own bright, rounded thumbnail: the photo full-bleed with a light browser bar
+function drawRingCard(c,s,img,src){const x=c.getContext('2d'),W=c.width,H=c.height,R=22;x.clearRect(0,0,W,H);
+  x.save();rr(x,0,0,W,H,R);x.clip();
+  if(img){const r=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*r,ih=img.naturalHeight*r;x.filter='saturate(1.12) contrast(1.06) brightness(1.04)';x.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih);x.filter='none';}
+  else x.drawImage(src,0,0,W,H);
+  let g=x.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,0,W,46);
+  ['#ff5f57','#febc2e','#28c840'].forEach((k,j)=>{x.fillStyle=k;x.beginPath();x.arc(26+j*20,23,6.5,0,7);x.fill();});
+  x.fillStyle='rgba(21,18,15,.08)';rr(x,110,12,W-220,22,11);x.fill();x.fillStyle='rgba(21,18,15,.5)';x.font='600 14px "DM Sans", sans-serif';x.textAlign='center';x.fillText(s.t.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.com',W/2,28);x.textAlign='left';
+  x.fillStyle='#fff';x.font='700 50px Fredoka, sans-serif';x.fillText(s.t,30,H-40);x.fillStyle=s.ac;rr(x,W-176,H-80,146,46,23);x.fill();
+  x.restore();x.lineWidth=5;x.strokeStyle='rgba(255,255,255,.85)';rr(x,2.5,2.5,W-5,H-5,R-2);x.stroke();}
+const RC=SITES.map((s,i)=>{const c=document.createElement('canvas');c.width=640;c.height=400;drawRingCard(c,s,null,SITE_C[i]);return c;});
+const RTX=RC.map(c=>ctex(c));
+for(let i=0;i<NC;i++){const si=(i*5)%SITES.length;const t=RTX[si];const m=new THREE.Mesh(cardGeo,new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:true,alphaTest:.4}));
   const b=new THREE.Mesh(cardGeo,backMat);b.rotation.y=Math.PI;b.position.z=-.004;m.add(b);m.renderOrder=i;
   ring.add(m);cards.push({m,t,si,h:0,d:0});}
-SITE_HOOK.push(i=>cards.forEach(c=>{if(c.si===i)c.t.needsUpdate=true;}));
-// the path: a short wavy stream from the emitter, then the arch from its right foot over the top to its left foot
-const TH0=-.17,TH1=Math.PI+.17;
-const PX=[],PY=[],PZ=[],PL=[];
-{const circ=(a,z)=>new THREE.Vector3(Math.cos(a)*RR*EX,Math.sin(a)*RR,z);
- const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(RR*.42,-RR*1.08,1.3),new THREE.Vector3(RR*.18,-RR*.8,.95),new THREE.Vector3(RR*.62,-RR*.66,.55),new THREE.Vector3(RR*.98,-RR*.6,.25),circ(TH0-.32,.04),circ(TH0,0)],false,'centripetal');
- const a=cv.getPoints(90);a.forEach(v=>{PX.push(v.x);PY.push(v.y);PZ.push(v.z);});
- for(let k=1;k<=260;k++){const th=TH0+(TH1-TH0)*k/260;PX.push(Math.cos(th)*RR*EX);PY.push(Math.sin(th)*RR);PZ.push(0);}
- let L=0;PL.push(0);for(let k=1;k<PX.length;k++){L+=Math.hypot(PX[k]-PX[k-1],PY[k]-PY[k-1],PZ[k]-PZ[k-1]);PL.push(L);}}
-const L0=PL[90],LT=PL[PL.length-1];
-cards.forEach((c,i)=>{c.d=L0+(LT-L0)*(1-i/(NC-1));});
-const PO={x:0,y:0,z:0,a:0};
-function pathAt(d){d=Math.max(0,Math.min(LT,d));let lo=0,hi=PL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(PL[m]<=d)lo=m;else hi=m;}
-  const f=(d-PL[lo])/Math.max(1e-6,PL[hi]-PL[lo]);PO.x=PX[lo]+(PX[hi]-PX[lo])*f;PO.y=PY[lo]+(PY[hi]-PY[lo])*f;PO.z=PZ[lo]+(PZ[hi]-PZ[lo])*f;
-  const a=Math.max(0,lo-2),b=Math.min(PL.length-1,hi+2);PO.a=Math.atan2(PY[b]-PY[a],PX[b]-PX[a]);return PO;}
+SITE_HOOK.push((i,im)=>{if(!im)return;drawRingCard(RC[i],SITES[i],im);RTX[i].needsUpdate=true;});
 const nrm=new THREE.Vector3();
 const qZ=new THREE.Quaternion(),qX=new THREE.Quaternion(),qR=new THREE.Quaternion(),AX=new THREE.Vector3(1,0,0),AZ=new THREE.Vector3(0,0,1),AY=new THREE.Vector3(0,1,0);
 let ringRot=0,ringBoost=0;
