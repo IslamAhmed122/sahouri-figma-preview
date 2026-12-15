@@ -164,8 +164,8 @@ const bank=new THREE.Group();heroG.add(bank);bank.visible=false;
 const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((MOB?11:16)-1)-.5)*(MOB?9:20);c.position.set(sx+(i%2?.6:-.4),(MOB?-3.4:-2.9)-(i%3)*.35,-2.5+(i%4)*1.4);c.scale.setScalar(1.1+(i%3)*.45);bank.add(c);BANK.push({c,y:c.position.y,ph:i*1.3});}
 // arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
-const RING_TILT=MOB?-.16:-.2;ring.rotation.x=RING_TILT;const RY=MOB?MY-.55:-1.62;ring.position.set(HX,RY,0);
-const NC=MOB?16:22,RR=MOB?1.75:4.05,RS=RR*(MOB?.62:.52),EX=MOB?1.02:1.12,CW=MOB?.82:1.5,CH=CW*.625;
+const RING_TILT=MOB?-.16:-.2,ALPHA=MOB?.95:1.0;ring.rotation.x=RING_TILT;const RY=MOB?MY-.6:-.9;ring.position.set(HX,RY,0);
+const NC=MOB?12:16,RR=MOB?1.9:6.6,RS=MOB?1.15:2.35,EX=1,CW=MOB?.84:2.3,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
@@ -182,8 +182,8 @@ function drawRingCard(c,s,img,src){const x=c.getContext('2d'),W=c.width,H=c.heig
   x.restore();x.lineWidth=5;x.strokeStyle='rgba(255,255,255,.85)';rr(x,2.5,2.5,W-5,H-5,R-2);x.stroke();}
 const RC=SITES.map((s,i)=>{const c=document.createElement('canvas');c.width=640;c.height=400;drawRingCard(c,s,null,SITE_C[i]);return c;});
 const RTX=RC.map(c=>ctex(c));
-for(let i=0;i<NC;i++){const si=(i*5)%SITES.length;const t=RTX[si];const m=new THREE.Mesh(cardGeo,new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:true,alphaTest:.4}));
-  const b=new THREE.Mesh(cardGeo,backMat);b.rotation.y=Math.PI;b.position.z=-.004;m.add(b);m.renderOrder=i;
+for(let i=0;i<NC;i++){const si=(i*5)%SITES.length;const t=RTX[si];const m=new THREE.Mesh(cardGeo,new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:true,alphaTest:.02}));
+  const b=new THREE.Mesh(cardGeo,backMat);b.rotation.y=Math.PI;b.position.z=-.004;m.add(b);
   ring.add(m);cards.push({m,t,si,h:0,d:0});}
 SITE_HOOK.push((i,im)=>{if(!im)return;drawRingCard(RC[i],SITES[i],im);RTX[i].needsUpdate=true;});
 // the path: a short wavy stream from the emitter, then a tight arch (radius RS) from its right foot over the top to its left foot
@@ -469,7 +469,7 @@ function photos(p,t,dt){
 const ptr=new THREE.Vector2(),ptrS=new THREE.Vector2();let hasPtr=false;
 addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);hasPtr=true;});
 const ray=new THREE.Raycaster();
-addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,textarea,.pills,form'))return;if(phase!==0)return;ringBoost=1;const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v,camera);if(ray.intersectObject(mascot,true).length){gsap.fromTo(mascot.scale,{x:MS*1.25,y:MS*.8,z:MS*1.25},{x:MS,y:MS,z:MS,duration:.9,ease:'elastic.out(1,.35)'});}});
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,textarea,.pills,form'))return;if(phase!==0)return;ringBoost=2.5;const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v,camera);if(ray.intersectObject(mascot,true).length){gsap.fromTo(mascot.scale,{x:MS*1.25,y:MS*.8,z:MS*1.25},{x:MS,y:MS,z:MS,duration:.9,ease:'elastic.out(1,.35)'});}});
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();});
 const story=$('#story'),wipe=$('#wipe'),heroCopy=$('#heroCopy'),heroFog=$('#heroFog'),hint=$('#hint');
 const scrim=$('#scrim');const caps=[$('#capA'),$('#capB'),$('#capC')],progI=$$('#prog i'),prog=$('#prog');
@@ -507,22 +507,26 @@ function tick(){
     const e=ss(.03,.165,p);
     camera.position.set(ptrS.x*.35,ptrS.y*.2+(MOB?.2:0)+e*.5,lerp(14,4.5,e));camera.lookAt(0,MOB?.5:0,0);
     ringBoost*=Math.pow(.25,dt);
-    ring.rotation.x=RING_TILT+ptrS.y*.12;ring.rotation.y=ptrS.x*.22;ring.rotation.z=-e*1.1;ring.scale.setScalar(1+e*e*4.5);
+    ring.rotation.x=lerp(RING_TILT,-ALPHA,ss(.78,1,introP))+ptrS.y*.08;ring.rotation.y=ptrS.x*.18;ring.rotation.z=-e*1.1;ring.scale.setScalar(1+e*e*4.5);
     // hover
     let hov=-1;if(hasPtr&&e<.05){ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(cards.map(c=>c.m),false)[0];if(hit)hov=cards.findIndex(c=>c.m===hit.object);}
-    // intro: cards leave one point one by one, snake up into a tight, steep coil, then the coil opens into the big ring
+    // intro: cards leave one point one by one, snake up into a tight coil, then the coil opens into a big tilted carousel that keeps turning
     const V=LT/.6,sp0=ss(.78,1,introP),sp=sp0*sp0*(3-2*sp0);
+    ringRot+=dt*(.1+ringBoost*.35)*sp;ringBoost*=Math.pow(.3,dt);
+    const KS=(Math.PI*2*(NC-1)/NC)/(TH1-TH0);
     cards.forEach((c,i)=>{const te=.02+i/(NC-1)*.56,T=c.d/V,x=Math.min(1,Math.max(0,(introP-te)/T));
       c.m.visible=introP>te;const done=ss(.85,1,x);
       c.h+=((i===hov?1:0)-c.h)*.15;
       const P=pathAt(c.d*(1-Math.pow(1-x,1.7)));
-      const th=c.th+sp*(Math.sin(t*.5+i*.4)*.012+ringBoost*Math.sin(t*9-i*.55)*.03),Rf=1+c.h*.06;
-      const fx=Math.cos(th)*RR*EX*Rf,fy=Math.sin(th)*RR*Rf;
-      tmpV.set(lerp(P.x,fx,sp),lerp(P.y,fy,sp),lerp(P.z,0,sp)+i*.006+c.h*.5);
+      const thF=Math.PI/2+(c.th-Math.PI/2)*KS+ringRot,th=lerp(c.th,thF,sp),Rf=1+c.h*.04;
+      const fx=Math.cos(th)*RR*Rf,fy=Math.sin(th)*RR*Rf;
+      tmpV.set(lerp(P.x,fx,sp),lerp(P.y,fy,sp),lerp(P.z+i*.006,0,sp));
       const rz=lerp(P.a+Math.PI,th+Math.PI*1.5,sp);
-      const pitch=lerp(1.12,.42,sp)-c.h*.38+(1-done)*Math.sin(t*6+i)*.3;
-      qZ.setFromAxisAngle(AZ,rz);qX.setFromAxisAngle(AY,pitch);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
-      c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.16,1,ss(0,L0*1.1,c.d*x))*lerp(MOB?.8:.72,1,sp)*(1+c.h*.1));});
+      const pitch=lerp(1.12,0,sp)+(1-done)*Math.sin(t*6+i)*.3;
+      qZ.setFromAxisAngle(AZ,rz);qX.setFromAxisAngle(AX,ALPHA*sp+c.h*.25);qR.copy(qZ).multiply(qX);qX.setFromAxisAngle(AY,pitch);qR.multiply(qX);c.m.quaternion.copy(qR);
+      // cards on the near half of the carousel sink into the haze
+      const sn=Math.sin(th);c.m.material.opacity=1-sp*(1-ss(-.42,-.05,sn));c.m.visible=c.m.visible&&c.m.material.opacity>.02;
+      tmpV.z+=c.h*.4;c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.16,1,ss(0,L0*1.1,c.d*x))*lerp(MOB?.62:.5,1,sp)*(1+c.h*.08));});
     // mascot
     mascot.visible=lap.visible=true;mascot.rotation.z=0;lap.rotation.z=0;lap.rotation.x=-.12;
     const mi=ss(.25,.85,introP);
