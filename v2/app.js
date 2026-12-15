@@ -402,7 +402,7 @@ function tick(){
   }
   else{
     const s=clamp((p-.72)/(1-.72));const e=ss(0,.75,s);
-    const DX=MOB?0:-1.05;camera.position.set(lerp(-.4,.15,e)+DX+ptrS.x*.2,lerp(MOB?6.4:5.2,MOB?3.2:2.45,e),lerp(MOB?5.6:5.4,MOB?1.5:1.85,e));camera.lookAt(lerp(0,.1,e)+DX,0,lerp(0,.15,e));
+    const DX=MOB?0:-1.05;camera.position.set(lerp(-.4,.15,e)+DX+ptrS.x*.2,lerp(MOB?6.4:5.2,MOB?3.2:2.75,e),lerp(MOB?5.6:5.4,MOB?1.5:2.1,e));camera.lookAt(lerp(0,.1,e)+DX,0,lerp(0,.15,e));
     const lit=ss(.14,.26,s);scrM.color.setScalar(lerp(.04,1,lit));
     const n=lit<.5?0:Math.min(5,1+Math.floor((s-.26)/.11));if(n!==lastN){drawScreen(Math.max(0,n));lastN=n;}
     const ringing=s>.24?1:0;const buzz=ringing*(Math.sin(t*9)>.2?1:0);
