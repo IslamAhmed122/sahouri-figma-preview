@@ -164,8 +164,8 @@ const bank=new THREE.Group();heroG.add(bank);bank.visible=false;
 const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((MOB?11:16)-1)-.5)*(MOB?9:20);c.position.set(sx+(i%2?.6:-.4),(MOB?-3.4:-2.9)-(i%3)*.35,-2.5+(i%4)*1.4);c.scale.setScalar(1.1+(i%3)*.45);bank.add(c);BANK.push({c,y:c.position.y,ph:i*1.3});}
 // arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
-const RING_TILT=MOB?-.18:-.2;ring.rotation.x=RING_TILT;const RY=MOB?MY-.25:-.78;ring.position.set(HX,RY,0);
-const NC=MOB?8:11,RR=MOB?1.62:3.55,EX=MOB?1.08:1.5,CW=MOB?.72:1.46,CH=CW*.625;
+const RING_TILT=MOB?-.16:-.2;ring.rotation.x=RING_TILT;const RY=MOB?MY-.55:-1.25;ring.position.set(HX,RY,0);
+const NC=MOB?16:22,RR=MOB?1.75:4.25,RS=RR*(MOB?.62:.52),EX=MOB?1.02:1.12,CW=MOB?.82:1.5,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
@@ -186,6 +186,20 @@ for(let i=0;i<NC;i++){const si=(i*5)%SITES.length;const t=RTX[si];const m=new TH
   const b=new THREE.Mesh(cardGeo,backMat);b.rotation.y=Math.PI;b.position.z=-.004;m.add(b);m.renderOrder=i;
   ring.add(m);cards.push({m,t,si,h:0,d:0});}
 SITE_HOOK.push((i,im)=>{if(!im)return;drawRingCard(RC[i],SITES[i],im);RTX[i].needsUpdate=true;});
+// the path: a short wavy stream from the emitter, then a tight arch (radius RS) from its right foot over the top to its left foot
+const TH0=MOB?-.38:-.58,TH1=Math.PI-TH0;
+const PX=[],PY=[],PZ=[],PL=[];
+{const circ=(a,z)=>new THREE.Vector3(Math.cos(a)*RS*EX,Math.sin(a)*RS,z);
+ const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(RS*.42,-RS*1.08,1.3),new THREE.Vector3(RS*.18,-RS*.8,.95),new THREE.Vector3(RS*.62,-RS*.66,.55),new THREE.Vector3(RS*.98,-RS*.6,.25),circ(TH0-.32,.04),circ(TH0,0)],false,'centripetal');
+ const a=cv.getPoints(90);a.forEach(v=>{PX.push(v.x);PY.push(v.y);PZ.push(v.z);});
+ for(let k=1;k<=260;k++){const th=TH0+(TH1-TH0)*k/260;PX.push(Math.cos(th)*RS*EX);PY.push(Math.sin(th)*RS);PZ.push(0);}
+ let L=0;PL.push(0);for(let k=1;k<PX.length;k++){L+=Math.hypot(PX[k]-PX[k-1],PY[k]-PY[k-1],PZ[k]-PZ[k-1]);PL.push(L);}}
+const L0=PL[90],LT=PL[PL.length-1];
+cards.forEach((c,i)=>{const f=1-i/(NC-1);c.d=L0+(LT-L0)*f;c.th=TH0+(TH1-TH0)*f;});
+const PO={x:0,y:0,z:0,a:0};
+function pathAt(d){d=Math.max(0,Math.min(LT,d));let lo=0,hi=PL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(PL[m]<=d)lo=m;else hi=m;}
+  const f=(d-PL[lo])/Math.max(1e-6,PL[hi]-PL[lo]);PO.x=PX[lo]+(PX[hi]-PX[lo])*f;PO.y=PY[lo]+(PY[hi]-PY[lo])*f;PO.z=PZ[lo]+(PZ[hi]-PZ[lo])*f;
+  const a=Math.max(0,lo-2),b=Math.min(PL.length-1,hi+2);PO.a=Math.atan2(PY[b]-PY[a],PX[b]-PX[a]);return PO;}
 const nrm=new THREE.Vector3();
 const qZ=new THREE.Quaternion(),qX=new THREE.Quaternion(),qR=new THREE.Quaternion(),AX=new THREE.Vector3(1,0,0),AZ=new THREE.Vector3(0,0,1),AY=new THREE.Vector3(0,1,0);
 let ringRot=0,ringBoost=0;
@@ -457,7 +471,7 @@ addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/
 const ray=new THREE.Raycaster();
 addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,textarea,.pills,form'))return;if(phase!==0)return;ringBoost=1;const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v,camera);if(ray.intersectObject(mascot,true).length){gsap.fromTo(mascot.scale,{x:MS*1.25,y:MS*.8,z:MS*1.25},{x:MS,y:MS,z:MS,duration:.9,ease:'elastic.out(1,.35)'});}});
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();});
-const story=$('#story'),wipe=$('#wipe'),heroCopy=$('#heroCopy'),hint=$('#hint');
+const story=$('#story'),wipe=$('#wipe'),heroCopy=$('#heroCopy'),heroFog=$('#heroFog'),hint=$('#hint');
 const scrim=$('#scrim');const caps=[$('#capA'),$('#capB'),$('#capC')],progI=$$('#prog i'),prog=$('#prog');
 const BG=[$('#bgSky'),$('#bgSpace'),$('#bgTown'),$('#bgDesk')];
 let phase=-1;
@@ -484,7 +498,7 @@ function tick(){
   const w1=ss(.115,.165,p)*(1-ss(.165,.215,p)),w2=ss(.4,.44,p)*(1-ss(.44,.485,p)),w3=ss(.68,.72,p)*(1-ss(.72,.765,p));
   wipe.style.opacity=0;
   // DOM copy
-  const hc=1-ss(.015,.07,p);heroCopy.style.opacity=hc;heroCopy.style.transform=`translateY(${(1-hc)*-40}px)`;hint.style.opacity=(1-ss(0,.02,p))*(introP>=1?1:0);
+  const hc=1-ss(.015,.07,p);heroCopy.style.opacity=hc;heroFog.style.opacity=hc*(introP>=1?1:ss(.8,1,introP));heroCopy.style.transform=`translateY(${(1-hc)*-40}px)`;hint.style.opacity=(1-ss(0,.02,p))*(introP>=1?1:0);
   const ca=[ss(.19,.235,p)*(1-ss(.36,.4,p)),ss(.49,.53,p)*(1-ss(.64,.68,p)),ss(.79,.83,p)*(1-ss(.87,.91,p))];
   scrim.style.opacity=Math.max(ca[0],ca[1],ca[2]).toFixed(3);caps.forEach((c,i)=>{c.style.opacity=ca[i];c.style.transform=`translateY(${(1-ca[i])*30}px)`;});
   prog.style.opacity=ss(.17,.2,p);progI.forEach((e,i)=>e.classList.toggle('on',phase-1===i));
@@ -496,17 +510,19 @@ function tick(){
     ring.rotation.x=RING_TILT+ptrS.y*.12;ring.rotation.y=ptrS.x*.22;ring.rotation.z=-e*1.1;ring.scale.setScalar(1+e*e*4.5);
     // hover
     let hov=-1;if(hasPtr&&e<.05){ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(cards.map(c=>c.m),false)[0];if(hit)hov=cards.findIndex(c=>c.m===hit.object);}
-    // intro: one card at a time leaves the emitter, the stream snakes up and wraps into the arch
-    const V=LT/.62;
-    cards.forEach((c,i)=>{const te=.03+i/(NC-1)*.6,T=c.d/V,x=Math.min(1,Math.max(0,(introP-te)/T));
+    // intro: cards leave one point one by one, snake up into a tight, steep coil, then the coil opens into the big ring
+    const V=LT/.6,sp0=ss(.78,1,introP),sp=sp0*sp0*(3-2*sp0);
+    cards.forEach((c,i)=>{const te=.02+i/(NC-1)*.56,T=c.d/V,x=Math.min(1,Math.max(0,(introP-te)/T));
       c.m.visible=introP>te;const done=ss(.85,1,x);
       c.h+=((i===hov?1:0)-c.h)*.15;
-      const wob=done*(Math.sin(t*.7+i*.45)*.025+ringBoost*Math.sin(t*9-i*.55)*.04);
-      const P=pathAt(c.d*(1-Math.pow(1-x,1.7))+wob);
-      const R=1+c.h*.07;tmpV.set(P.x*R,P.y*R,P.z+i*.012+c.h*.3);
-      const fl=(1-done)*Math.sin(t*6+i)*.35;
-      qZ.setFromAxisAngle(AZ,P.a+Math.PI);qX.setFromAxisAngle(AY,fl);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
-      c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.18,1,ss(0,L0*1.1,c.d*x))*(1+c.h*.12));});
+      const P=pathAt(c.d*(1-Math.pow(1-x,1.7)));
+      const th=c.th+sp*(Math.sin(t*.5+i*.4)*.012+ringBoost*Math.sin(t*9-i*.55)*.03),Rf=1+c.h*.06;
+      const fx=Math.cos(th)*RR*EX*Rf,fy=Math.sin(th)*RR*Rf;
+      tmpV.set(lerp(P.x,fx,sp),lerp(P.y,fy,sp),lerp(P.z,0,sp)+i*.006+c.h*.5);
+      const rz=lerp(P.a+Math.PI,th+Math.PI*1.5,sp);
+      const pitch=lerp(1.12,.5,sp)-c.h*.38+(1-done)*Math.sin(t*6+i)*.3;
+      qZ.setFromAxisAngle(AZ,rz);qX.setFromAxisAngle(AY,pitch);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
+      c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.16,1,ss(0,L0*1.1,c.d*x))*lerp(MOB?.8:.72,1,sp)*(1+c.h*.1));});
     // mascot
     mascot.visible=lap.visible=true;mascot.rotation.z=0;lap.rotation.z=0;lap.rotation.x=-.12;
     const mi=ss(.25,.85,introP);
