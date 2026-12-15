@@ -326,7 +326,7 @@ const SCN=[
  {el:$('#sc1'),fx:.3,fy:.42},
  {el:$('#sc2'),fx:.5,fy:.4},
  {el:$('#sc3'),fx:.935,fy:.3},
- {el:$('#sc4'),fx:.668,fy:.51,sx:.66,maxB:(vw,vh,o)=>vh*(MOB?.5:.7)/(.529*o.ih)}];
+ {el:$('#sc4'),fx:.668,fy:.51,sx:MOB?.5:.66,maxB:(vw,vh,o)=>vh*(MOB?.5:.7)/(.529*o.ih)}];
 SCN.forEach(o=>{o.pi=o.el.querySelector('.pi');o.img=o.pi.querySelector('img');o.iw=16;o.ih=10;const f=()=>{o.iw=o.img.naturalWidth||16;o.ih=o.img.naturalHeight||10;layoutSc(o);};if(o.img.complete&&o.img.naturalWidth)f();else o.img.addEventListener('load',f);});
 function layoutSc(o){const vw=innerWidth,vh=innerHeight;let b=Math.max(vw/o.iw,vh/o.ih)*1.04;if(o.maxB)b=Math.min(b,o.maxB(vw,vh,o));o.gap=o.iw*b<vw||o.ih*b<vh;o.W=o.iw*b;o.H=o.ih*b;o.L=o.gap?(o.sx||.5)*vw-o.fx*o.W:clamp(vw/2-o.fx*o.W,vw-o.W,0);o.T=o.gap?vh/2-o.fy*o.H:clamp(vh/2-o.fy*o.H,vh-o.H,0);
   o.pi.style.width=o.W+'px';o.pi.style.height=o.H+'px';o.pi.style.left=o.L+'px';o.pi.style.top=o.T+'px';o.n0x=(o.L+o.fx*o.W)/vw;o.n0y=(o.T+o.fy*o.H)/vh;if(o.after)o.after(o);}
