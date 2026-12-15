@@ -384,7 +384,7 @@ function tick(){
     earthSpin.rotation.y=pinYaw-(1-ss(0,.8,s))*2.4+t*.0;eClouds.rotation.y=t*.01;
     earthTilt.rotation.x=lerp(.15,pinLat,ss(.1,.85,s));
     earthG.position.set(lerp(MOB?0:3.3,0,ss(.45,.9,s)),lerp(MOB?1.3:.55,0,ss(.45,.9,s)),0);
-    const dist=lerp(lerp(24,10.5,zoomA),ER+.55,dive*dive*(3-2*dive));
+    const dist=lerp(lerp(MOB?34:24,MOB?15:10.5,zoomA),ER+.55,dive*dive*(3-2*dive));
     camera.position.set(ptrS.x*.3*(1-dive),ptrS.y*.2*(1-dive),dist);camera.lookAt(earthG.position.x*(1-dive)*.2,earthG.position.y*(1-dive)*.2,0);
     arcs.forEach((a,i)=>{const pr=ss(.32+i*.04,.62+i*.04,s);a.m.geometry.setDrawRange(0,Math.floor(a.total*pr/3)*3);a.d.scale.setScalar(pr>.98?1:.001);});
     pulses.forEach((r,i)=>{const k=(t*.6+i/3)%1;r.scale.setScalar(1+k*5);r.material.opacity=(1-k)*.9;});
