@@ -381,8 +381,8 @@ function tick(){
   else if(phase===1){
     const s=clamp((p-.165)/(.44-.165));
     const zoomA=ss(0,.72,s),dive=ss(.72,1,s);
-    earthSpin.rotation.y=pinYaw-(1-ss(0,.8,s))*2.4+t*.0;eClouds.rotation.y=t*.01;
-    earthTilt.rotation.x=lerp(.15,pinLat,ss(.1,.85,s));
+    earthSpin.rotation.y=pinYaw-(1-ss(0,.55,s))*2.4;eClouds.rotation.y=t*.01;
+    earthTilt.rotation.x=lerp(.15,pinLat,ss(.05,.6,s));
     earthG.position.set(lerp(MOB?0:3.3,0,ss(.45,.9,s)),lerp(MOB?1.3:.55,0,ss(.45,.9,s)),0);
     const dist=lerp(lerp(MOB?34:24,MOB?15:10.5,zoomA),ER+.55,dive*dive*(3-2*dive));
     camera.position.set(ptrS.x*.3*(1-dive),ptrS.y*.2*(1-dive),dist);camera.lookAt(earthG.position.x*(1-dive)*.2,earthG.position.y*(1-dive)*.2,0);
