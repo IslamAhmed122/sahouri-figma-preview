@@ -430,11 +430,11 @@ function photos(p,t,dt){
   {const inn=ss(T3-.03,T3+.03,p),ent=ss(T3-.04,T3+.08,p),op=inn;fx(o4.el,op,(1-ent)*12);
    const d=ss(.86,.99,p),dd=d*d*(3-2*d);
    if(op>0){const k=ss(0,.5,s3);
-     const z=lerp(2.2,1,ent)*lerp(1,MOB?1.1:1.08,k)*lerp(1,MOB?7:9,dd*dd);
+     const z=lerp(1.45,1,ent)*lerp(1,MOB?1.1:1.08,k)*lerp(1,MOB?7:9,dd*dd);
      cam(o4,z,lerp(lerp(o4.n0x,MOB?.5:.66,k),.5,dd),lerp(MOB?.33:lerp(o4.n0y,.54,k),.5,dd),px*(1-k)*.6,py*(1-k)*.6);}
-   const lit=ss(.1,.2,s3);scrE.style.opacity=lit;
-   const n=lit<.5?0:Math.min(5,1+Math.floor((s3-.2)/.07));drawNotifs(n);
-   const ringing=s3>.2?1-d:0;[...rngE.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
+   const lit=ss(-.08,.06,s3);scrE.style.opacity=lit;
+   const n=s3<.12?0:Math.min(5,1+Math.floor((s3-.12)/.08));drawNotifs(n);
+   const ringing=s3>.12?1-d:0;[...rngE.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
    diveE.style.opacity=ss(.93,.995,p).toFixed(3);}
 }
 
@@ -567,7 +567,7 @@ function initDomAnims(){
   // sections fly in like the reference: they rise from below with a 3D tilt and settle
   const fly=(el,from,st='top 98%',en='top 45%',trig)=>gsap.fromTo(el,from,{x:0,y:0,z:0,rotateX:0,rotateY:0,rotateZ:0,scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:trig||el,start:st,end:en,scrub:.8}});
   gsap.set('.ways,.results,.contact,.work .pin',{transformPerspective:1400});
-  fly('.ways .head',{y:160,rotateX:38,opacity:0,transformOrigin:'50% 100%'},'top 105%','top 55%');
+  fly('.ways .head',{y:120,rotateX:38,opacity:0,transformOrigin:'50% 100%'},'top 135%','top 78%');
   cs.forEach((c,i)=>gsap.fromTo(c,{y:220,rotateX:28,rotateZ:i%2?2.5:-2.5,transformPerspective:1400,transformOrigin:'50% 0'},{y:0,rotateX:0,rotateZ:0,ease:'none',scrollTrigger:{trigger:c,start:'top 110%',end:'top 35%',scrub:.8}}));
   fly('.work .head',{y:140,rotateX:30,opacity:0},'top 90%','top 30%','#work');
   gsap.fromTo('.wk .im',{x:()=>innerWidth*.45,rotateY:-38,z:-260,opacity:0,transformPerspective:1200},{x:0,rotateY:0,z:0,opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'#work',start:'top 95%',end:'top 5%',scrub:.8}});
