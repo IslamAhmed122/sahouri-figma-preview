@@ -164,8 +164,8 @@ const bank=new THREE.Group();heroG.add(bank);bank.visible=false;
 const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((MOB?11:16)-1)-.5)*(MOB?9:20);c.position.set(sx+(i%2?.6:-.4),(MOB?-3.4:-2.9)-(i%3)*.35,-2.5+(i%4)*1.4);c.scale.setScalar(1.1+(i%3)*.45);bank.add(c);BANK.push({c,y:c.position.y,ph:i*1.3});}
 // arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
-const RING_TILT=MOB?-.18:-.24;ring.rotation.x=RING_TILT;ring.position.set(HX,MY,0);
-const NC=MOB?17:24,RR=MOB?1.62:2.6,CW=MOB?.72:.98,CH=CW*.625;
+const RING_TILT=MOB?-.18:-.24;ring.rotation.x=RING_TILT;const RY=MY-(MOB?.25:.42);ring.position.set(HX,RY,0);
+const NC=MOB?17:24,RR=MOB?1.62:2.6,EX=MOB?1.05:1.14,CW=MOB?.74:1.06,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
@@ -176,13 +176,13 @@ SITE_HOOK.push(i=>cards.forEach(c=>{if(c.si===i)c.t.needsUpdate=true;}));
 // the path: a short wavy stream from the emitter, then the arch from its right foot over the top to its left foot
 const TH0=-.17,TH1=Math.PI+.17;
 const PX=[],PY=[],PZ=[],PL=[];
-{const circ=(a,z)=>new THREE.Vector3(Math.cos(a)*RR,Math.sin(a)*RR,z);
+{const circ=(a,z)=>new THREE.Vector3(Math.cos(a)*RR*EX,Math.sin(a)*RR,z);
  const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(RR*.42,-RR*1.08,1.3),new THREE.Vector3(RR*.18,-RR*.8,.95),new THREE.Vector3(RR*.62,-RR*.66,.55),new THREE.Vector3(RR*.98,-RR*.6,.25),circ(TH0-.32,.04),circ(TH0,0)],false,'centripetal');
  const a=cv.getPoints(90);a.forEach(v=>{PX.push(v.x);PY.push(v.y);PZ.push(v.z);});
- for(let k=1;k<=260;k++){const th=TH0+(TH1-TH0)*k/260;PX.push(Math.cos(th)*RR);PY.push(Math.sin(th)*RR);PZ.push(0);}
+ for(let k=1;k<=260;k++){const th=TH0+(TH1-TH0)*k/260;PX.push(Math.cos(th)*RR*EX);PY.push(Math.sin(th)*RR);PZ.push(0);}
  let L=0;PL.push(0);for(let k=1;k<PX.length;k++){L+=Math.hypot(PX[k]-PX[k-1],PY[k]-PY[k-1],PZ[k]-PZ[k-1]);PL.push(L);}}
 const L0=PL[90],LT=PL[PL.length-1];
-cards.forEach((c,i)=>{c.d=L0+RR*(TH1-TH0)*(1-i/(NC-1));});
+cards.forEach((c,i)=>{c.d=L0+(LT-L0)*(1-i/(NC-1));});
 const PO={x:0,y:0,z:0,a:0};
 function pathAt(d){d=Math.max(0,Math.min(LT,d));let lo=0,hi=PL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(PL[m]<=d)lo=m;else hi=m;}
   const f=(d-PL[lo])/Math.max(1e-6,PL[hi]-PL[lo]);PO.x=PX[lo]+(PX[hi]-PX[lo])*f;PO.y=PY[lo]+(PY[hi]-PY[lo])*f;PO.z=PZ[lo]+(PZ[hi]-PZ[lo])*f;
