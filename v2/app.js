@@ -334,7 +334,7 @@ function storyP(){if(P!==null)return P;const r=story.getBoundingClientRect();ret
 
 function setPhase(n){if(n===phase)return;phase=n;heroG.visible=n===0;spaceG.visible=n===1;townG.visible=n===2;deskG.visible=n===3;BG.forEach((b,i)=>b.style.opacity=i===n?1:0);
   sun.intensity=n===2?2.4:0;key.intensity=n===2?.35:n===3?1.1:1.5;rim.intensity=n===2?.2:.8;hemi.intensity=n===2?.9:n===3?.8:.5;
-  scene.fog.near=n===2?22:1000;scene.fog.far=n===2?62:2000;
+  scene.fog.near=n===2?34:1000;scene.fog.far=n===2?95:2000;
   camera.fov=n===2?(MOB?62:48):n===3?(MOB?52:38):(MOB?46:35);camera.updateProjectionMatrix();
   wipe.classList.toggle('warm',n>=2);}
 
