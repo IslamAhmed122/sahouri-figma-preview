@@ -126,7 +126,7 @@ function cloud(seed){let q=seed*131+7;const rnd=()=>{q=(q*9301+49297)%233280;ret
 /* =================== HERO =================== */
 const heroG=new THREE.Group();scene.add(heroG);
 const mascot=makeMascot();heroG.add(mascot);
-const MS=MOB?.55:.6,MY=MOB?.95:1.0,HX=MOB?0:4.6;
+const MS=MOB?.55:.68,MY=MOB?.95:.85,HX=MOB?0:4.6;
 mascot.scale.setScalar(MS);mascot.position.set(HX,MY,0);
 // laptop held in front of the mascot (we see the lid with a wawww sticker)
 const lap=new THREE.Group();
@@ -137,7 +137,7 @@ const lap=new THREE.Group();
  const st=new THREE.Mesh(new THREE.CircleGeometry(.2,40),phys(C.orange,{roughness:.3}));st.position.set(0,.5,.03);lidG.add(st);
  const se=new THREE.Mesh(new THREE.CircleGeometry(.05,20),phys(0x111111));se.position.set(0,.47,.035);se.scale.y=1.3;lidG.add(se);
  lidG.rotation.x=.28;}
-lap.scale.setScalar(MS);lap.position.set(HX,MY-.95*MS,.95*MS);lap.rotation.x=-.12;heroG.add(lap);
+lap.scale.setScalar(MS);lap.position.set(HX,MY-1.12*MS,.95*MS);lap.rotation.x=-.12;heroG.add(lap);
 // seat cloud
 const seat=cloud(3);seat.scale.setScalar(MOB?.75:1);seat.position.set(HX,MY-1.45*MS,.1);heroG.add(seat);
 // cloud bank
@@ -371,10 +371,10 @@ function tick(){
       c.m.quaternion.copy(qR);c.m.scale.setScalar(Math.max(.001,ti)*(1+c.h*.12));});
     // mascot
     const mi=ss(.25,.85,introP);
-    mascot.position.set(HX*(1-e),MY+Math.sin(t*1.4)*.06+e*3.5,e*5);ring.position.x=HX*(1-e);mascot.rotation.y=ptrS.x*.35;mascot.rotation.x=-ptrS.y*.2;
+    mascot.position.set(HX*(1-e),MY+Math.sin(t*1.4)*.06+e*3.5,e*5);ring.position.x=HX*(1-e);mascot.rotation.y=ptrS.x*.35-(MOB?0:.3);mascot.rotation.x=-ptrS.y*.2;
     const ms=MS*Math.max(.001,mi);if(!gsap.isTweening(mascot.scale))mascot.scale.setScalar(ms);
     mascot.userData.eyes.forEach(pp=>{pp.position.x=ptrS.x*.07;pp.position.y=ptrS.y*.07;});
-    lap.position.set(HX*(1-e),MY-.95*MS+Math.sin(t*1.4)*.06+e*3.5,.95*MS+e*5);lap.rotation.y=ptrS.x*.35;lap.scale.setScalar(MS*Math.max(.001,mi));
+    lap.position.set(HX*(1-e),MY-1.12*MS+Math.sin(t*1.4)*.06+e*3.5,.95*MS+e*5);lap.rotation.y=ptrS.x*.35-(MOB?0:.3);lap.scale.setScalar(MS*Math.max(.001,mi));
     seat.position.set(HX*(1-e),MY-1.45*MS+Math.sin(t*1.4)*.06+e*2,.1+e*4);seat.scale.setScalar((MOB?.75:1)*Math.max(.001,mi));
     BANK.forEach((b,i)=>{b.c.position.y=b.y+Math.sin(t*.5+b.ph)*.08+e*(4.2+(i%3)*.8)-(1-ss(0,.6,introP))*2;b.c.position.z=-2.5+(i%4)*1.4+e*7;});
   }
