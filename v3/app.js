@@ -362,7 +362,7 @@ SCN[3].after=o=>{const q=BBQ.map(([a,b])=>[a*o.W,b*o.H]);const m=homog(600,900,q
   seenE.style.left=(.70*o.W)+'px';seenE.style.top=(.52*o.H)+'px';};
 // --- search card + pin in the Cairo shot ---
 const pinUi=$('#pinUi'),srch=$('#srch');
-SCN[2].after=o=>{pinUi.style.left=(.555*o.W)+'px';pinUi.style.top=(.6*o.H)+'px';srch.style.left=(.555*o.W+(MOB?-95:30))+'px';srch.style.top=(.6*o.H-(MOB?235:250))+'px';};
+SCN[2].after=o=>{pinUi.style.left=(.555*o.W)+'px';pinUi.style.top=(.6*o.H)+'px';srch.style.left=(.555*o.W+(MOB?-190:30))+'px';srch.style.top=(.6*o.H-(MOB?235:250))+'px';};
 // --- phone screen on the desk photo ---
 const SCR=[.5769,.2452,.7651,.7742],scrE=$('#scr'),nlE=$('#nl'),ncE=$('#nc'),rngE=$('#rng');
 SCN[4].after=o=>{const w=(SCR[2]-SCR[0])*o.W,h=(SCR[3]-SCR[1])*o.H;Object.assign(scrE.style,{left:SCR[0]*o.W+'px',top:SCR[1]*o.H+'px',width:w+'px',height:h+'px',borderRadius:(w*.13)+'px'});
@@ -382,9 +382,9 @@ function photos(p,t,dt){
   // space -> Cairo
   const s1=clamp((p-.165)/(.44-.165));
   if(phase===1){const zA=ss(0,.75,s1);
-    o1.el.style.opacity=1-ss(.64,.8,s1);cam(o1,lerp(1,3.2,zA*zA),lerp(o1.n0x,MOB?.5:.62,ss(0,.6,s1)),lerp(o1.n0y,.48,ss(0,.6,s1)),px,py);
-    const c=ss(.62,.8,s1);o2.el.style.opacity=c;cam(o2,lerp(1.5,1.06,ss(.62,1,s1)),.5,lerp(.5,.42,ss(.62,1,s1)),px,py);
-    const u=ss(.8,.9,s1);pinUi.style.opacity=u;srch.style.opacity=ss(.84,.94,s1);srch.style.transform=`translateY(${(1-ss(.84,.94,s1))*20}px) scale(${(MOB?.62:.8)+ss(.84,.94,s1)*(MOB?.08:.1)})`;
+    o1.el.style.opacity=1-ss(.44,.6,s1);cam(o1,lerp(1,3.2,ss(0,.6,s1)**2),lerp(o1.n0x,MOB?.5:.62,ss(0,.6,s1)),lerp(o1.n0y,.48,ss(0,.6,s1)),px,py);
+    const c=ss(.42,.6,s1);o2.el.style.opacity=c;cam(o2,lerp(1.5,1.06,ss(.42,.95,s1)),.5,lerp(.5,.42,ss(.42,.95,s1)),px,py);
+    const u=ss(.58,.66,s1);pinUi.style.opacity=u;const v=ss(.62,.72,s1);srch.style.opacity=v;srch.style.transform=`translateY(${(1-v)*20}px) scale(${(MOB?.62:.8)+v*(MOB?.08:.1)})`;
   }else{o1.el.style.opacity=0;o2.el.style.opacity=0;}
   // street: walk towards the poster frame that turns into a wawww ad
   const s2=clamp((p-.44)/(.72-.44));
