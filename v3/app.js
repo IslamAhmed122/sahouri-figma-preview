@@ -162,17 +162,31 @@ const seat=cloud(3);seat.visible=false;seat.scale.setScalar(MOB?.75:1);seat.posi
 // cloud bank
 const bank=new THREE.Group();heroG.add(bank);bank.visible=false;
 const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((MOB?11:16)-1)-.5)*(MOB?9:20);c.position.set(sx+(i%2?.6:-.4),(MOB?-3.4:-2.9)-(i%3)*.35,-2.5+(i%4)*1.4);c.scale.setScalar(1.1+(i%3)*.45);bank.add(c);BANK.push({c,y:c.position.y,ph:i*1.3});}
-// ring of site cards
+// arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
-const RING_TILT=MOB?-.22:-.3;ring.rotation.x=RING_TILT;ring.position.set(HX,MY,0);
-const NC=MOB?12:14,RR=MOB?1.6:2.55,CW=MOB?.7:.96,CH=CW*.625;
+const RING_TILT=MOB?-.18:-.24;ring.rotation.x=RING_TILT;ring.position.set(HX,MY,0);
+const NC=MOB?17:24,RR=MOB?1.62:2.6,CW=MOB?.72:.98,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
 for(let i=0;i<NC;i++){const si=i%SITE_C.length;const t=ctex(SITE_C[si]);const m=new THREE.Mesh(cardGeo,new THREE.MeshBasicMaterial({map:t,toneMapped:false}));
-  const b=new THREE.Mesh(cardGeo,backMat);b.rotation.y=Math.PI;b.position.z=-.005;m.add(b);
-  ring.add(m);cards.push({m,t,si,a:Math.PI/2+i/NC*Math.PI*2,k:i/NC*Math.PI*2,h:0});}
+  const b=new THREE.Mesh(cardGeo,backMat);b.rotation.y=Math.PI;b.position.z=-.004;m.add(b);m.renderOrder=i;
+  ring.add(m);cards.push({m,t,si,h:0,d:0});}
 SITE_HOOK.push(i=>cards.forEach(c=>{if(c.si===i)c.t.needsUpdate=true;}));
+// the path: a short wavy stream from the emitter, then the arch from its right foot over the top to its left foot
+const TH0=-.17,TH1=Math.PI+.17;
+const PX=[],PY=[],PZ=[],PL=[];
+{const circ=(a,z)=>new THREE.Vector3(Math.cos(a)*RR,Math.sin(a)*RR,z);
+ const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(RR*.42,-RR*1.08,1.3),new THREE.Vector3(RR*.18,-RR*.8,.95),new THREE.Vector3(RR*.62,-RR*.66,.55),new THREE.Vector3(RR*.98,-RR*.6,.25),circ(TH0-.32,.04),circ(TH0,0)],false,'centripetal');
+ const a=cv.getPoints(90);a.forEach(v=>{PX.push(v.x);PY.push(v.y);PZ.push(v.z);});
+ for(let k=1;k<=260;k++){const th=TH0+(TH1-TH0)*k/260;PX.push(Math.cos(th)*RR);PY.push(Math.sin(th)*RR);PZ.push(0);}
+ let L=0;PL.push(0);for(let k=1;k<PX.length;k++){L+=Math.hypot(PX[k]-PX[k-1],PY[k]-PY[k-1],PZ[k]-PZ[k-1]);PL.push(L);}}
+const L0=PL[90],LT=PL[PL.length-1];
+cards.forEach((c,i)=>{c.d=L0+RR*(TH1-TH0)*(1-i/(NC-1));});
+const PO={x:0,y:0,z:0,a:0};
+function pathAt(d){d=Math.max(0,Math.min(LT,d));let lo=0,hi=PL.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(PL[m]<=d)lo=m;else hi=m;}
+  const f=(d-PL[lo])/Math.max(1e-6,PL[hi]-PL[lo]);PO.x=PX[lo]+(PX[hi]-PX[lo])*f;PO.y=PY[lo]+(PY[hi]-PY[lo])*f;PO.z=PZ[lo]+(PZ[hi]-PZ[lo])*f;
+  const a=Math.max(0,lo-2),b=Math.min(PL.length-1,hi+2);PO.a=Math.atan2(PY[b]-PY[a],PX[b]-PX[a]);return PO;}
 const nrm=new THREE.Vector3();
 const qZ=new THREE.Quaternion(),qX=new THREE.Quaternion(),qR=new THREE.Quaternion(),AX=new THREE.Vector3(1,0,0),AZ=new THREE.Vector3(0,0,1),AY=new THREE.Vector3(0,1,0);
 let ringRot=0,ringBoost=0;
@@ -442,7 +456,7 @@ function photos(p,t,dt){
 const ptr=new THREE.Vector2(),ptrS=new THREE.Vector2();let hasPtr=false;
 addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);hasPtr=true;});
 const ray=new THREE.Raycaster();
-addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,textarea,.pills,form'))return;if(phase!==0)return;ringBoost=3.2;const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v,camera);if(ray.intersectObject(mascot,true).length){gsap.fromTo(mascot.scale,{x:MS*1.25,y:MS*.8,z:MS*1.25},{x:MS,y:MS,z:MS,duration:.9,ease:'elastic.out(1,.35)'});}});
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,textarea,.pills,form'))return;if(phase!==0)return;ringBoost=1;const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v,camera);if(ray.intersectObject(mascot,true).length){gsap.fromTo(mascot.scale,{x:MS*1.25,y:MS*.8,z:MS*1.25},{x:MS,y:MS,z:MS,duration:.9,ease:'elastic.out(1,.35)'});}});
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();});
 const story=$('#story'),wipe=$('#wipe'),heroCopy=$('#heroCopy'),hint=$('#hint');
 const scrim=$('#scrim');const caps=[$('#capA'),$('#capB'),$('#capC')],progI=$$('#prog i'),prog=$('#prog');
@@ -479,18 +493,21 @@ function tick(){
   if(phase===0){
     const e=ss(.03,.165,p);
     camera.position.set(ptrS.x*.35,ptrS.y*.2+(MOB?.2:0)+e*.5,lerp(14,4.5,e));camera.lookAt(0,MOB?.5:0,0);
-    ringBoost*=Math.pow(.25,dt);ringRot+=dt*(.12+ringBoost*.6+e*2.2);
-    ring.rotation.x=RING_TILT+ptrS.y*.12;ring.rotation.y=ptrS.x*.22;ring.scale.setScalar(1+e*e*4.5);
+    ringBoost*=Math.pow(.25,dt);
+    ring.rotation.x=RING_TILT+ptrS.y*.12;ring.rotation.y=ptrS.x*.22;ring.rotation.z=-e*1.1;ring.scale.setScalar(1+e*e*4.5);
     // hover
     let hov=-1;if(hasPtr&&e<.05){ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(cards.map(c=>c.m),false)[0];if(hit)hov=cards.findIndex(c=>c.m===hit.object);}
-    // intro: the cards start as one closed stack at the top, then fan open around the circle
-    const sh=ss(0,.16,introP),fu=ss(.14,.95,introP),u=1-Math.pow(1-fu,3);
-    cards.forEach((c,i)=>{const a=Math.PI/2+ringRot+c.k*u;
+    // intro: one card at a time leaves the emitter, the stream snakes up and wraps into the arch
+    const V=LT/.62;
+    cards.forEach((c,i)=>{const te=.03+i/(NC-1)*.6,T=c.d/V,x=Math.min(1,Math.max(0,(introP-te)/T));
+      c.m.visible=introP>te;const done=ss(.85,1,x);
       c.h+=((i===hov?1:0)-c.h)*.15;
-      const R=RR+c.h*.25;tmpV.set(Math.cos(a)*R,Math.sin(a)*R,c.h*.35);
-      qZ.setFromAxisAngle(AZ,a-Math.PI/2);qX.setFromAxisAngle(AX,-.2);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
-      nrm.set(0,0,1).applyQuaternion(qR);tmpV.addScaledVector(nrm,(NC-i)*.018*(1-u));
-      c.m.position.copy(tmpV);c.m.scale.setScalar(Math.max(.001,sh)*(1+c.h*.12));});
+      const wob=done*(Math.sin(t*.7+i*.45)*.025+ringBoost*Math.sin(t*9-i*.55)*.04);
+      const P=pathAt(c.d*(1-Math.pow(1-x,1.7))+wob);
+      const R=1+c.h*.07;tmpV.set(P.x*R,P.y*R,P.z+i*.012+c.h*.3);
+      const fl=(1-done)*Math.sin(t*6+i)*.35;
+      qZ.setFromAxisAngle(AZ,P.a+Math.PI);qX.setFromAxisAngle(AY,fl);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
+      c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.18,1,ss(0,L0*1.1,c.d*x))*(1+c.h*.12));});
     // mascot
     mascot.visible=lap.visible=true;mascot.rotation.z=0;lap.rotation.z=0;lap.rotation.x=-.12;
     const mi=ss(.25,.85,introP);
