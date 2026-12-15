@@ -344,7 +344,7 @@ const PHE=$('#ph'),diveE=$('#dive');
 // focal points are fractions of each photo; nx/ny = where the focal point sits on screen at the end of the move
 const SCN=[
  {el:$('#sc0'),fx:.5,fy:.42},
- {el:$('#sc1'),fx:.3,fy:.42},
+ {el:$('#sc1'),fx:.235,fy:.43},
  {el:$('#sc2'),fx:.555,fy:.6},
  {el:$('#sc3'),fx:.935,fy:.3},
  {el:$('#sc4'),fx:.668,fy:.51,sx:MOB?.5:.66,maxB:(vw,vh,o)=>vh*(MOB?.5:.7)/(.529*o.ih)}];
