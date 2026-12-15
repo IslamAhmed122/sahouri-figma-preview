@@ -326,7 +326,7 @@ const SCN=[
  {el:$('#sc1'),fx:.3,fy:.42},
  {el:$('#sc2'),fx:.5,fy:.4},
  {el:$('#sc3'),fx:.935,fy:.3},
- {el:$('#sc4'),fx:.668,fy:.51,sx:.66,maxB:(vw,vh,o)=>vh*.8/(.529*o.ih)}];
+ {el:$('#sc4'),fx:.668,fy:.51,sx:.66,maxB:(vw,vh,o)=>vh*.7/(.529*o.ih)}];
 SCN.forEach(o=>{o.pi=o.el.querySelector('.pi');o.img=o.pi.querySelector('img');o.iw=16;o.ih=10;const f=()=>{o.iw=o.img.naturalWidth||16;o.ih=o.img.naturalHeight||10;layoutSc(o);};if(o.img.complete&&o.img.naturalWidth)f();else o.img.addEventListener('load',f);});
 function layoutSc(o){const vw=innerWidth,vh=innerHeight;let b=Math.max(vw/o.iw,vh/o.ih)*1.04;if(o.maxB)b=Math.min(b,o.maxB(vw,vh,o));o.gap=o.iw*b<vw||o.ih*b<vh;o.W=o.iw*b;o.H=o.ih*b;o.L=o.gap?(o.sx||.5)*vw-o.fx*o.W:clamp(vw/2-o.fx*o.W,vw-o.W,0);o.T=o.gap?vh/2-o.fy*o.H:clamp(vh/2-o.fy*o.H,vh-o.H,0);
   o.pi.style.width=o.W+'px';o.pi.style.height=o.H+'px';o.pi.style.left=o.L+'px';o.pi.style.top=o.T+'px';o.n0x=(o.L+o.fx*o.W)/vw;o.n0y=(o.T+o.fy*o.H)/vh;if(o.after)o.after(o);}
@@ -396,7 +396,7 @@ function photos(p,t,dt){
   // desk: the phone lights up and fills with customers
   const s3=clamp((p-.72)/(1-.72));
   if(phase===3){const k=ss(0,.75,s3);o4.el.style.opacity=1;
-    cam(o4,lerp(1,MOB?1.18:1.1,k),lerp(o4.n0x,MOB?.5:.66,k),lerp(o4.n0y,MOB?.4:.5,k),px*(1-k)*.6,py*(1-k)*.6);
+    cam(o4,lerp(1,MOB?1.18:1.08,k),lerp(o4.n0x,MOB?.5:.66,k),lerp(o4.n0y,MOB?.4:.54,k),px*(1-k)*.6,py*(1-k)*.6);
     const lit=ss(.12,.24,s3);scrE.style.opacity=lit;
     const n=lit<.5?0:Math.min(5,1+Math.floor((s3-.24)/.11));drawNotifs(n);
     const ringing=s3>.24?1:0;[...rngE.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
