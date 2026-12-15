@@ -326,7 +326,7 @@ const SCN=[
  {el:$('#sc1'),fx:.3,fy:.42},
  {el:$('#sc2'),fx:.5,fy:.4},
  {el:$('#sc3'),fx:.935,fy:.3},
- {el:$('#sc4'),fx:.668,fy:.51,sx:.66,maxB:(vw,vh,o)=>vh*.7/(.529*o.ih)}];
+ {el:$('#sc4'),fx:.668,fy:.51,sx:.66,maxB:(vw,vh,o)=>vh*(MOB?.5:.7)/(.529*o.ih)}];
 SCN.forEach(o=>{o.pi=o.el.querySelector('.pi');o.img=o.pi.querySelector('img');o.iw=16;o.ih=10;const f=()=>{o.iw=o.img.naturalWidth||16;o.ih=o.img.naturalHeight||10;layoutSc(o);};if(o.img.complete&&o.img.naturalWidth)f();else o.img.addEventListener('load',f);});
 function layoutSc(o){const vw=innerWidth,vh=innerHeight;let b=Math.max(vw/o.iw,vh/o.ih)*1.04;if(o.maxB)b=Math.min(b,o.maxB(vw,vh,o));o.gap=o.iw*b<vw||o.ih*b<vh;o.W=o.iw*b;o.H=o.ih*b;o.L=o.gap?(o.sx||.5)*vw-o.fx*o.W:clamp(vw/2-o.fx*o.W,vw-o.W,0);o.T=o.gap?vh/2-o.fy*o.H:clamp(vh/2-o.fy*o.H,vh-o.H,0);
   o.pi.style.width=o.W+'px';o.pi.style.height=o.H+'px';o.pi.style.left=o.L+'px';o.pi.style.top=o.T+'px';o.n0x=(o.L+o.fx*o.W)/vw;o.n0y=(o.T+o.fy*o.H)/vh;if(o.after)o.after(o);}
@@ -362,7 +362,7 @@ SCN[3].after=o=>{const q=BBQ.map(([a,b])=>[a*o.W,b*o.H]);const m=homog(600,900,q
   seenE.style.left=(.70*o.W)+'px';seenE.style.top=(.52*o.H)+'px';};
 // --- search card + pin in the Cairo shot ---
 const pinUi=$('#pinUi'),srch=$('#srch');
-SCN[2].after=o=>{pinUi.style.left=(.555*o.W)+'px';pinUi.style.top=(.6*o.H)+'px';srch.style.left=(.555*o.W+30)+'px';srch.style.top=(.6*o.H-250)+'px';};
+SCN[2].after=o=>{pinUi.style.left=(.555*o.W)+'px';pinUi.style.top=(.6*o.H)+'px';srch.style.left=(.555*o.W+(MOB?-95:30))+'px';srch.style.top=(.6*o.H-(MOB?235:250))+'px';};
 // --- phone screen on the desk photo ---
 const SCR=[.5769,.2452,.7651,.7742],scrE=$('#scr'),nlE=$('#nl'),ncE=$('#nc'),rngE=$('#rng');
 SCN[4].after=o=>{const w=(SCR[2]-SCR[0])*o.W,h=(SCR[3]-SCR[1])*o.H;Object.assign(scrE.style,{left:SCR[0]*o.W+'px',top:SCR[1]*o.H+'px',width:w+'px',height:h+'px',borderRadius:(w*.13)+'px'});
@@ -396,7 +396,7 @@ function photos(p,t,dt){
   // desk: the phone lights up and fills with customers
   const s3=clamp((p-.72)/(1-.72));
   if(phase===3){const k=ss(0,.75,s3);o4.el.style.opacity=1;
-    cam(o4,lerp(1,MOB?1.18:1.08,k),lerp(o4.n0x,MOB?.5:.66,k),lerp(o4.n0y,MOB?.4:.54,k),px*(1-k)*.6,py*(1-k)*.6);
+    cam(o4,lerp(1,MOB?1.1:1.08,k),lerp(o4.n0x,MOB?.5:.66,k),MOB?.33:lerp(o4.n0y,.54,k),px*(1-k)*.6,py*(1-k)*.6);
     const lit=ss(.12,.24,s3);scrE.style.opacity=lit;
     const n=lit<.5?0:Math.min(5,1+Math.floor((s3-.24)/.11));drawNotifs(n);
     const ringing=s3>.24?1:0;[...rngE.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
@@ -418,7 +418,7 @@ const clock=new THREE.Clock();let last=0;
 const P=Q.has('p')?parseFloat(Q.get('p')):null;
 function storyP(){if(P!==null)return P;const r=story.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight));}
 
-function setPhase(n){if(n===phase)return;phase=n;heroG.visible=n===0;spaceG.visible=false;townG.visible=false;deskG.visible=false;BG.forEach(b=>b.style.opacity=0);scrim.classList.toggle('top',MOB&&n===3);caps[2].classList.toggle('top',MOB);
+function setPhase(n){if(n===phase)return;phase=n;heroG.visible=n===0;spaceG.visible=false;townG.visible=false;deskG.visible=false;BG.forEach(b=>b.style.opacity=0);
   sun.intensity=n===2?2.4:0;key.intensity=n===2?.35:n===3?1.1:1.5;rim.intensity=n===2?.2:.8;hemi.intensity=n===2?.9:n===3?.8:.5;
   scene.fog.near=n===2?34:1000;scene.fog.far=n===2?95:2000;
   camera.fov=n===2?(MOB?62:48):n===3?(MOB?52:38):(MOB?46:35);camera.updateProjectionMatrix();
