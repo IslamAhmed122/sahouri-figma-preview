@@ -145,7 +145,7 @@ function cloud(seed){let q=seed*131+7;const rnd=()=>{q=(q*9301+49297)%233280;ret
 /* =================== HERO =================== */
 const heroG=new THREE.Group();scene.add(heroG);
 const mascot=makeMascot();heroG.add(mascot);
-const MS=MOB?.46:.68,MY=MOB?2.8:.85,HX=MOB?0:4.6;
+const MS=MOB?.46:.68,MY=MOB?2.8:1.05,HX=MOB?0:4.6;
 mascot.scale.setScalar(MS);mascot.position.set(HX,MY,0);
 // laptop held in front of the mascot (we see the lid with a wawww sticker)
 const lap=new THREE.Group();
@@ -488,7 +488,7 @@ function tick(){
     cards.forEach((c,i)=>{const a=Math.PI/2+ringRot+c.k*u;
       c.h+=((i===hov?1:0)-c.h)*.15;
       const R=RR+c.h*.25;tmpV.set(Math.cos(a)*R,Math.sin(a)*R,c.h*.35);
-      qZ.setFromAxisAngle(AZ,a-Math.PI/2);qX.setFromAxisAngle(AX,-.38);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
+      qZ.setFromAxisAngle(AZ,a-Math.PI/2);qX.setFromAxisAngle(AX,-.2);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
       nrm.set(0,0,1).applyQuaternion(qR);tmpV.addScaledVector(nrm,(NC-i)*.018*(1-u));
       c.m.position.copy(tmpV);c.m.scale.setScalar(Math.max(.001,sh)*(1+c.h*.12));});
     // mascot
@@ -542,7 +542,7 @@ requestAnimationFrame(tick);
 
 /* ---------- intro: counter + cards flying into the ring ---------- */
 const cnt=$('#cnt'),io={v:0};
-gsap.to(io,{v:1,duration:Q.has('fast')?.2:2.8,ease:'power2.inOut',onUpdate:()=>{introP=io.v;cnt.textContent=String(Math.round(io.v*100)).padStart(2,'0');},onComplete:()=>{introP=1;
+gsap.to(io,{v:1,duration:Q.has('fast')?.2:Q.has('slow')?9:3.2,ease:'power2.inOut',onUpdate:()=>{introP=io.v;cnt.textContent=String(Math.round(io.v*100)).padStart(2,'0');},onComplete:()=>{introP=1;
   gsap.to('#loader',{opacity:0,duration:.5});document.body.classList.remove('loading');
   gsap.set('.h1w',{opacity:1});gsap.from('.reveal-line>span',{yPercent:110,duration:.9,stagger:.09,ease:'power3.out'});gsap.from('.hero-copy .side',{y:30,opacity:0,duration:.9,delay:.25,ease:'power3.out'});gsap.from('.chip',{y:20,opacity:0,duration:.7,ease:'power3.out'});
   ScrollTrigger.refresh();
