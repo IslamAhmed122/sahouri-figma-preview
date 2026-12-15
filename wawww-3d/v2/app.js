@@ -431,7 +431,7 @@ gsap.to(io,{v:1,duration:Q.has('fast')?.2:2.8,ease:'power2.inOut',onUpdate:()=>{
    3. DOM animations (stack cards, horizontal work, counters)
    ========================================================= */
 function initDomAnims(){
-  const cs=$$('.card');cs.forEach((c,i)=>{if(i===cs.length-1)return;gsap.to(c,{scale:.93,filter:'brightness(.82)',ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top bottom',end:'top 30%',scrub:true}});});
+  const cs=$$('.card');cs.forEach((c,i)=>{if(i===cs.length-1)return;gsap.fromTo(c,{scale:1,filter:'brightness(1)'},{scale:.93,filter:'brightness(.82)',ease:'none',immediateRender:false,scrollTrigger:{trigger:cs[i+1],start:'top bottom',end:'top 30%',scrub:true}});});
   const track=$('#track');
   let sk=0,bl=0,tSk=0,tBl=0;
   const dist=()=>Math.max(0,track.scrollWidth-innerWidth+innerWidth*.08);
