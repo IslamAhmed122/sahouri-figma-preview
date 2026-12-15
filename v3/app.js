@@ -145,7 +145,7 @@ function cloud(seed){let q=seed*131+7;const rnd=()=>{q=(q*9301+49297)%233280;ret
 /* =================== HERO =================== */
 const heroG=new THREE.Group();scene.add(heroG);
 const mascot=makeMascot();heroG.add(mascot);
-const MS=MOB?.46:.62,MY=MOB?2.8:.42,HX=MOB?0:.15;
+const MS=MOB?.5:.8,MY=MOB?2.8:.05,HX=MOB?0:.15;
 mascot.scale.setScalar(MS);mascot.position.set(HX,MY,0);
 // laptop held in front of the mascot (we see the lid with a wawww sticker)
 const lap=new THREE.Group();
@@ -164,8 +164,8 @@ const bank=new THREE.Group();heroG.add(bank);bank.visible=false;
 const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((MOB?11:16)-1)-.5)*(MOB?9:20);c.position.set(sx+(i%2?.6:-.4),(MOB?-3.4:-2.9)-(i%3)*.35,-2.5+(i%4)*1.4);c.scale.setScalar(1.1+(i%3)*.45);bank.add(c);BANK.push({c,y:c.position.y,ph:i*1.3});}
 // arch of site cards: they stream out of one point below, snake up and settle into an arch over the mascot
 const ring=new THREE.Group();heroG.add(ring);
-const RING_TILT=MOB?-.16:-.2;ring.rotation.x=RING_TILT;const RY=MOB?MY-.55:-1.25;ring.position.set(HX,RY,0);
-const NC=MOB?16:22,RR=MOB?1.75:4.25,RS=RR*(MOB?.62:.52),EX=MOB?1.02:1.12,CW=MOB?.82:1.5,CH=CW*.625;
+const RING_TILT=MOB?-.16:-.2;ring.rotation.x=RING_TILT;const RY=MOB?MY-.55:-1.62;ring.position.set(HX,RY,0);
+const NC=MOB?16:22,RR=MOB?1.75:4.05,RS=RR*(MOB?.62:.52),EX=MOB?1.02:1.12,CW=MOB?.82:1.5,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
@@ -520,7 +520,7 @@ function tick(){
       const fx=Math.cos(th)*RR*EX*Rf,fy=Math.sin(th)*RR*Rf;
       tmpV.set(lerp(P.x,fx,sp),lerp(P.y,fy,sp),lerp(P.z,0,sp)+i*.006+c.h*.5);
       const rz=lerp(P.a+Math.PI,th+Math.PI*1.5,sp);
-      const pitch=lerp(1.12,.5,sp)-c.h*.38+(1-done)*Math.sin(t*6+i)*.3;
+      const pitch=lerp(1.12,.42,sp)-c.h*.38+(1-done)*Math.sin(t*6+i)*.3;
       qZ.setFromAxisAngle(AZ,rz);qX.setFromAxisAngle(AY,pitch);qR.copy(qZ).multiply(qX);c.m.quaternion.copy(qR);
       c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.16,1,ss(0,L0*1.1,c.d*x))*lerp(MOB?.8:.72,1,sp)*(1+c.h*.1));});
     // mascot
