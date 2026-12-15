@@ -126,7 +126,7 @@ function cloud(seed){let q=seed*131+7;const rnd=()=>{q=(q*9301+49297)%233280;ret
 /* =================== HERO =================== */
 const heroG=new THREE.Group();scene.add(heroG);
 const mascot=makeMascot();heroG.add(mascot);
-const MS=MOB?.5:.68,MY=MOB?2.05:.85,HX=MOB?0:4.6;
+const MS=MOB?.46:.68,MY=MOB?2.8:.85,HX=MOB?0:4.6;
 mascot.scale.setScalar(MS);mascot.position.set(HX,MY,0);
 // laptop held in front of the mascot (we see the lid with a wawww sticker)
 const lap=new THREE.Group();
@@ -146,7 +146,7 @@ const BANK=[];for(let i=0;i<(MOB?11:16);i++){const c=cloud(i+10);const sx=(i/((M
 // ring of site cards
 const ring=new THREE.Group();heroG.add(ring);
 const RING_TILT=MOB?-.22:-.3;ring.rotation.x=RING_TILT;ring.position.set(HX,MY,0);
-const NC=MOB?12:15,RR=MOB?1.85:2.55,CW=MOB?.98:1.22,CH=CW*.625;
+const NC=MOB?12:15,RR=MOB?1.6:2.55,CW=MOB?.86:1.22,CH=CW*.625;
 const cardGeo=new THREE.PlaneGeometry(CW,CH);
 const backMat=new THREE.MeshBasicMaterial({color:0x1a1714});
 const cards=[];
