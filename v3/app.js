@@ -428,6 +428,7 @@ function drawNotifs(n){if(n===lastNP)return;const prev=lastNP;lastNP=n;nlE.inner
 
 const T1=.165,T2=.44,T3=.72;
 const PORTAL={x:innerWidth/2,y:innerHeight/2,r:0},_pc=new THREE.Vector3(),_pr=new THREE.Vector3();
+const reveal=(el,k,cx,cy)=>{el.style.clipPath=k>0&&k<1?`circle(${(Math.pow(k,1.5)*Math.hypot(innerWidth,innerHeight)*1.05).toFixed(1)}px at ${(cx*innerWidth).toFixed(1)}px ${(cy*innerHeight).toFixed(1)}px)`:'none';};
 const fx=(el,op,blur,br=1)=>{el.style.opacity=op.toFixed(3);el.style.visibility=op>.001?'visible':'hidden';el.style.filter=(blur>.3?`blur(${blur.toFixed(1)}px) `:'')+(br!==1?`brightness(${br.toFixed(3)})`:'');};
 function photos(p,t,dt){
   const px=-ptrS.x*10,py=ptrS.y*7;
@@ -437,26 +438,26 @@ function photos(p,t,dt){
    if(op>0){const e=ss(.03,T1,p);cam(o0,(1+e*.55+Math.sin(t*.15)*.01)*(1+f*f*2.4),.5,lerp(o0.n0y,.5,e),px,py);}}
   // 1) Earth: we come out above the clouds, then zoom in on Egypt without stopping
   const s1=clamp((p-T1)/(T2-T1));
-  {const inn=ss(.045,.075,p),ent=ss(.05,T1+.06,p),zi=ss(.06,.66,s1),out=ss(.56,.66,s1);
+  {const inn=ss(.045,.075,p),ent=ss(.05,T1+.06,p),zi=ss(.06,.66,s1),out=ss(.615,.625,s1);
    const op=inn*(1-out);fx(o1.el,op,ss(.5,.64,s1)*3);
    {const R=PORTAL.r*.86*ss(.03,.075,p);o1.el.style.clipPath=p<T1&&R<1.2*Math.hypot(innerWidth,innerHeight)?`circle(${R.toFixed(1)}px at ${PORTAL.x.toFixed(1)}px ${PORTAL.y.toFixed(1)}px)`:'none';}
    if(op>0)cam(o1,lerp(1.3,1,ent)*lerp(1,MOB?9:11,Math.pow(zi,1.7)),lerp(o1.n0x,MOB?.5:.6,ss(0,.5,s1)),lerp(o1.n0y,MOB?.42:.42,ss(0,.5,s1)),px,py);}
   // 2) Cairo: comes up out of the blur, then the camera dives at the pin and lands in the street
-  {const inn=ss(.5,.6,s1),f=ss(T2-.05,T2+.04,p),op=inn*(1-ss(T2-.01,T2+.045,p));
-   fx(o2.el,op,(1-ss(.5,.7,s1))*3+f*4);
+  {const inn=ss(.495,.5,s1),f=ss(T2-.05,T2+.04,p),op=inn*(1-ss(T2+.024,T2+.03,p));
+   fx(o2.el,op,f*3);reveal(o2.el,ss(.5,.62,s1),MOB?.5:.6,.42);
    if(op>0)cam(o2,lerp(2.8,1.06,ss(.5,.92,s1))*(1+f*f*3),MOB?.5:.56,MOB?.6:.62,px*(1-f),py*(1-f));
    const ui=1-ss(T2-.07,T2-.03,p);const u=ss(.6,.68,s1)*ui;pinUi.style.opacity=u;const v=ss(.64,.74,s1)*ui;srch.style.opacity=v;srch.style.transform=`translateY(${(1-v)*20}px) scale(${(MOB?.62:.8)+v*(MOB?.08:.1)})`;}
   // 3) street: walk towards the wawww poster, then fly into it
   const s2=clamp((p-T2)/(T3-T2));
-  {const inn=ss(T2-.03,T2+.03,p),ent=ss(T2-.04,T2+.08,p),f=ss(T3-.06,T3+.04,p),op=inn*(1-ss(T3-.01,T3+.045,p));
-   fx(o3.el,op,(1-ent)*3+f*4);
+  {const inn=ss(T2-.036,T2-.035,p),ent=ss(T2-.04,T2+.08,p),f=ss(T3-.06,T3+.04,p),op=inn*(1-ss(T3+.024,T3+.03,p));
+   fx(o3.el,op,f*3);reveal(o3.el,ss(T2-.035,T2+.025,p),MOB?.5:.56,MOB?.6:.62);
    if(op>0){const k=ss(.08,1,s2),kk=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
      cam(o3,lerp(1.9,1,ent)*lerp(1,MOB?2.1:2.35,kk)*(1+f*f*2.6),lerp(o3.n0x,MOB?.62:.74,kk),lerp(o3.n0y,MOB?.3:.42,kk),px*(1-kk),py*(1-kk));}
    bbE.style.opacity=1;bbGlow.style.opacity=0;
    const sn=ss(.5,.62,s2)*(1-ss(T3-.06,T3-.02,p));seenE.style.opacity=sn;seenE.style.transform=`translateY(${(1-sn)*16}px) scale(${MOB?.5:.42})`;}
   // 4) desk: the phone lights up and fills with customers, then we dive into the screen
   const s3=clamp((p-T3)/(1-T3));
-  {const inn=ss(T3-.03,T3+.03,p),ent=ss(T3-.04,T3+.08,p),op=inn;fx(o4.el,op,(1-ent)*3);
+  {const inn=ss(T3-.036,T3-.035,p),ent=ss(T3-.04,T3+.08,p),op=inn;fx(o4.el,op,0);reveal(o4.el,ss(T3-.035,T3+.025,p),MOB?.62:.74,MOB?.3:.42);
    const d=ss(.86,.99,p),dd=d*d*(3-2*d);
    if(op>0){const k=ss(0,.5,s3);
      const z=lerp(1.45,1,ent)*lerp(1,MOB?1.1:1.08,k)*lerp(1,MOB?7:9,dd*dd);
@@ -608,7 +609,7 @@ function initDomAnims(){
   // sections fly in like the reference: they rise from below with a 3D tilt and settle
   const fly=(el,from,st='top 98%',en='top 45%',trig)=>gsap.fromTo(el,from,{x:0,y:0,z:0,rotateX:0,rotateY:0,rotateZ:0,scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:trig||el,start:st,end:en,scrub:.8}});
   gsap.set('.ways,.results,.contact,.work .pin',{transformPerspective:1400});
-  fly('.ways .head',{y:120,rotateX:38,opacity:0,transformOrigin:'50% 100%'},'top 100%','top 55%');
+  fly('.ways .head',{y:120,rotateX:38,opacity:0,transformOrigin:'50% 100%'},'top 102%','top 62%','#ways');addEventListener('load',()=>ScrollTrigger.refresh());
   cs.forEach((c,i)=>gsap.fromTo(c,{y:220,rotateX:28,rotateZ:i%2?2.5:-2.5,transformPerspective:1400,transformOrigin:'50% 0'},{y:0,rotateX:0,rotateZ:0,ease:'none',scrollTrigger:{trigger:c,start:'top 110%',end:'top 35%',scrub:.8}}));
   fly('.work .head',{y:140,rotateX:30,opacity:0},'top 90%','top 30%','#work');
   gsap.fromTo('.wk .im',{x:()=>innerWidth*.45,rotateY:-38,z:-260,opacity:0,transformPerspective:1200},{x:0,rotateY:0,z:0,opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'#work',start:'top 95%',end:'top 5%',scrub:.8}});
