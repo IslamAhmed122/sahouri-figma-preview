@@ -427,6 +427,7 @@ function drawNotifs(n){if(n===lastNP)return;const prev=lastNP;lastNP=n;nlE.inner
   ncE.textContent=n+' new';ncE.style.opacity=n>0?1:0;}
 
 const T1=.165,T2=.44,T3=.72;
+const PORTAL={x:innerWidth/2,y:innerHeight/2,r:0},_pc=new THREE.Vector3(),_pr=new THREE.Vector3();
 const fx=(el,op,blur,br=1)=>{el.style.opacity=op.toFixed(3);el.style.visibility=op>.001?'visible':'hidden';el.style.filter=(blur>.3?`blur(${blur.toFixed(1)}px) `:'')+(br!==1?`brightness(${br.toFixed(3)})`:'');};
 function photos(p,t,dt){
   const px=-ptrS.x*10,py=ptrS.y*7;
@@ -438,7 +439,7 @@ function photos(p,t,dt){
   const s1=clamp((p-T1)/(T2-T1));
   {const inn=ss(.045,.075,p),ent=ss(.05,T1+.06,p),zi=ss(.06,.66,s1),out=ss(.56,.66,s1);
    const op=inn*(1-out);fx(o1.el,op,ss(.5,.64,s1)*3);
-   {const g=ss(.05,T1,p),R=Math.hypot(innerWidth,innerHeight)*.62*Math.pow(g,1.6)*1.1;o1.el.style.clipPath=g<1?`circle(${R.toFixed(1)}px at 50% ${MOB?46:50}%)`:'none';}
+   {const R=PORTAL.r*.86*ss(.03,.075,p);o1.el.style.clipPath=p<T1&&R<1.2*Math.hypot(innerWidth,innerHeight)?`circle(${R.toFixed(1)}px at ${PORTAL.x.toFixed(1)}px ${PORTAL.y.toFixed(1)}px)`:'none';}
    if(op>0)cam(o1,lerp(1.3,1,ent)*lerp(1,MOB?9:11,Math.pow(zi,1.7)),lerp(o1.n0x,MOB?.5:.6,ss(0,.5,s1)),lerp(o1.n0y,MOB?.42:.42,ss(0,.5,s1)),px,py);}
   // 2) Cairo: comes up out of the blur, then the camera dives at the pin and lands in the street
   {const inn=ss(.5,.6,s1),f=ss(T2-.05,T2+.04,p),op=inn*(1-ss(T2-.01,T2+.045,p));
@@ -509,7 +510,9 @@ function tick(){
     camera.position.set(ptrS.x*.35*(1-e),ptrS.y*.2*(1-e)+(MOB?.2:0),lerp(14,4.5,e));camera.lookAt(0,MOB?.5:0,0);
     ringBoost*=Math.pow(.25,dt);
     const g=ss(.02,.11,p),gg=g*g*(3-2*g);
-    ring.rotation.x=lerp(lerp(RING_TILT,-ALPHA,ss(.78,1,introP))+ptrS.y*.08,0,gg);ring.rotation.y=ptrS.x*.18*(1-gg);ring.rotation.z=-e*.9;ring.scale.setScalar(1+Math.pow(e,2.2)*7);ring.position.y=lerp(RY,MOB?.5:0,gg);
+    ring.rotation.x=lerp(lerp(RING_TILT,-ALPHA,ss(.78,1,introP))+ptrS.y*.08,0,gg);ring.rotation.y=ptrS.x*.18*(1-gg);ring.rotation.z=-e*.9;ring.scale.setScalar(1+Math.pow(e,2.4)*6);ring.position.y=lerp(RY,MOB?.5:0,gg);
+    ring.updateMatrixWorld(true);_pc.set(0,0,0);ring.localToWorld(_pc).project(camera);_pr.set(0,RR,0);ring.localToWorld(_pr).project(camera);
+    PORTAL.x=(_pc.x*.5+.5)*innerWidth;PORTAL.y=(-_pc.y*.5+.5)*innerHeight;PORTAL.r=_pr.z<1?Math.hypot((_pr.x-_pc.x)*.5*innerWidth,(_pr.y-_pc.y)*.5*innerHeight):1e5;
     // hover
     let hov=-1;if(hasPtr&&e<.05){ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(cards.map(c=>c.m),false)[0];if(hit)hov=cards.findIndex(c=>c.m===hit.object);}
     // intro: cards leave one point one by one, snake up into a tight coil, then the coil opens into a big tilted carousel that keeps turning
