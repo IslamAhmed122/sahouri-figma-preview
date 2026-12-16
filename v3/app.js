@@ -465,7 +465,7 @@ function photos(p,t,dt){
    const lit=ss(-.08,.06,s3);scrE.style.opacity=lit;
    const n=s3<.12?0:Math.min(5,1+Math.floor((s3-.12)/.08));drawNotifs(n);
    const ringing=s3>.12?1-d:0;[...rngE.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
-   diveE.style.opacity=ss(.9,.95,p).toFixed(3);}
+   diveE.style.opacity=ss(.92,.97,p).toFixed(3);}
 }
 
 /* =================== state, pointer, resize =================== */
