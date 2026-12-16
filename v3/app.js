@@ -428,7 +428,7 @@ function drawNotifs(n){if(n===lastNP)return;const prev=lastNP;lastNP=n;nlE.inner
 
 const T1=.165,T2=.44,T3=.72;
 const PORTAL={x:innerWidth/2,y:innerHeight/2,r:0},_pc=new THREE.Vector3(),_pr=new THREE.Vector3();
-const reveal=(el,k,cx,cy)=>{el.style.clipPath=k>0&&k<1?`circle(${(Math.pow(k,1.5)*Math.hypot(innerWidth,innerHeight)*1.05).toFixed(1)}px at ${(cx*innerWidth).toFixed(1)}px ${(cy*innerHeight).toFixed(1)}px)`:'none';};
+const reveal=(el,k,cx,cy)=>{el.style.clipPath=k<=0?'circle(0px at 50% 50%)':k<1?`circle(${(Math.pow(k,1.5)*Math.hypot(innerWidth,innerHeight)*1.05).toFixed(1)}px at ${(cx*innerWidth).toFixed(1)}px ${(cy*innerHeight).toFixed(1)}px)`:'none';};
 const fx=(el,op,blur,br=1)=>{el.style.opacity=op.toFixed(3);el.style.visibility=op>.001?'visible':'hidden';el.style.filter=(blur>.3?`blur(${blur.toFixed(1)}px) `:'')+(br!==1?`brightness(${br.toFixed(3)})`:'');};
 function photos(p,t,dt){
   const px=-ptrS.x*10,py=ptrS.y*7;
