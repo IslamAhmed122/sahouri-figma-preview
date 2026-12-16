@@ -432,29 +432,30 @@ function photos(p,t,dt){
   const px=-ptrS.x*10,py=ptrS.y*7;
   const o0=SCN[0],o1=SCN[1],o2=SCN[2],o3=SCN[3],o4=SCN[4];
   // 0) clouds: slow push, then we fly up through them
-  {const f=ss(T1-.06,T1+.05,p),op=1-ss(T1-.005,T1+.05,p);fx(o0.el,op,f*18,1+f*.35);
+  {const f=ss(.06,T1,p),op=1-ss(T1-.02,T1+.01,p);fx(o0.el,op,f*3,1+f*.25);
    if(op>0){const e=ss(.03,T1,p);cam(o0,(1+e*.55+Math.sin(t*.15)*.01)*(1+f*f*2.4),.5,lerp(o0.n0y,.5,e),px,py);}}
   // 1) Earth: we come out above the clouds, then zoom in on Egypt without stopping
   const s1=clamp((p-T1)/(T2-T1));
-  {const inn=ss(T1-.035,T1+.03,p),ent=ss(T1-.035,T1+.08,p),zi=ss(.06,.66,s1),out=ss(.56,.66,s1);
-   const op=inn*(1-out);fx(o1.el,op,(1-ent)*10+ss(.4,.64,s1)*14);
+  {const inn=ss(.045,.075,p),ent=ss(.05,T1+.06,p),zi=ss(.06,.66,s1),out=ss(.56,.66,s1);
+   const op=inn*(1-out);fx(o1.el,op,ss(.5,.64,s1)*3);
+   {const g=ss(.05,T1,p),R=Math.hypot(innerWidth,innerHeight)*.62*Math.pow(g,1.6)*1.1;o1.el.style.clipPath=g<1?`circle(${R.toFixed(1)}px at 50% ${MOB?46:50}%)`:'none';}
    if(op>0)cam(o1,lerp(1.3,1,ent)*lerp(1,MOB?9:11,Math.pow(zi,1.7)),lerp(o1.n0x,MOB?.5:.6,ss(0,.5,s1)),lerp(o1.n0y,MOB?.42:.42,ss(0,.5,s1)),px,py);}
   // 2) Cairo: comes up out of the blur, then the camera dives at the pin and lands in the street
   {const inn=ss(.5,.6,s1),f=ss(T2-.05,T2+.04,p),op=inn*(1-ss(T2-.01,T2+.045,p));
-   fx(o2.el,op,(1-ss(.5,.7,s1))*14+f*16);
+   fx(o2.el,op,(1-ss(.5,.7,s1))*3+f*4);
    if(op>0)cam(o2,lerp(2.8,1.06,ss(.5,.92,s1))*(1+f*f*3),MOB?.5:.56,MOB?.6:.62,px*(1-f),py*(1-f));
    const ui=1-ss(T2-.07,T2-.03,p);const u=ss(.6,.68,s1)*ui;pinUi.style.opacity=u;const v=ss(.64,.74,s1)*ui;srch.style.opacity=v;srch.style.transform=`translateY(${(1-v)*20}px) scale(${(MOB?.62:.8)+v*(MOB?.08:.1)})`;}
   // 3) street: walk towards the wawww poster, then fly into it
   const s2=clamp((p-T2)/(T3-T2));
   {const inn=ss(T2-.03,T2+.03,p),ent=ss(T2-.04,T2+.08,p),f=ss(T3-.06,T3+.04,p),op=inn*(1-ss(T3-.01,T3+.045,p));
-   fx(o3.el,op,(1-ent)*12+f*16);
+   fx(o3.el,op,(1-ent)*3+f*4);
    if(op>0){const k=ss(.08,1,s2),kk=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
      cam(o3,lerp(1.9,1,ent)*lerp(1,MOB?2.1:2.35,kk)*(1+f*f*2.6),lerp(o3.n0x,MOB?.62:.74,kk),lerp(o3.n0y,MOB?.3:.42,kk),px*(1-kk),py*(1-kk));}
    bbE.style.opacity=1;bbGlow.style.opacity=0;
    const sn=ss(.5,.62,s2)*(1-ss(T3-.06,T3-.02,p));seenE.style.opacity=sn;seenE.style.transform=`translateY(${(1-sn)*16}px) scale(${MOB?.5:.42})`;}
   // 4) desk: the phone lights up and fills with customers, then we dive into the screen
   const s3=clamp((p-T3)/(1-T3));
-  {const inn=ss(T3-.03,T3+.03,p),ent=ss(T3-.04,T3+.08,p),op=inn;fx(o4.el,op,(1-ent)*12);
+  {const inn=ss(T3-.03,T3+.03,p),ent=ss(T3-.04,T3+.08,p),op=inn;fx(o4.el,op,(1-ent)*3);
    const d=ss(.86,.99,p),dd=d*d*(3-2*d);
    if(op>0){const k=ss(0,.5,s3);
      const z=lerp(1.45,1,ent)*lerp(1,MOB?1.1:1.08,k)*lerp(1,MOB?7:9,dd*dd);
@@ -462,7 +463,7 @@ function photos(p,t,dt){
    const lit=ss(-.08,.06,s3);scrE.style.opacity=lit;
    const n=s3<.12?0:Math.min(5,1+Math.floor((s3-.12)/.08));drawNotifs(n);
    const ringing=s3>.12?1-d:0;[...rngE.children].forEach((r,i)=>{const q=(t*.7+i/3)%1;r.style.transform=`scale(${.5+q*1.4})`;r.style.opacity=((1-q)*.55*ringing).toFixed(3);});
-   diveE.style.opacity=ss(.93,.995,p).toFixed(3);}
+   diveE.style.opacity=ss(.9,.95,p).toFixed(3);}
 }
 
 /* =================== state, pointer, resize =================== */
@@ -505,9 +506,10 @@ function tick(){
 
   if(phase===0){
     const e=ss(.03,.165,p);
-    camera.position.set(ptrS.x*.35,ptrS.y*.2+(MOB?.2:0)+e*.5,lerp(14,4.5,e));camera.lookAt(0,MOB?.5:0,0);
+    camera.position.set(ptrS.x*.35*(1-e),ptrS.y*.2*(1-e)+(MOB?.2:0),lerp(14,4.5,e));camera.lookAt(0,MOB?.5:0,0);
     ringBoost*=Math.pow(.25,dt);
-    ring.rotation.x=lerp(RING_TILT,-ALPHA,ss(.78,1,introP))+ptrS.y*.08;ring.rotation.y=ptrS.x*.18;ring.rotation.z=-e*1.1;ring.scale.setScalar(1+e*e*4.5);
+    const g=ss(.02,.11,p),gg=g*g*(3-2*g);
+    ring.rotation.x=lerp(lerp(RING_TILT,-ALPHA,ss(.78,1,introP))+ptrS.y*.08,0,gg);ring.rotation.y=ptrS.x*.18*(1-gg);ring.rotation.z=-e*.9;ring.scale.setScalar(1+Math.pow(e,2.2)*7);ring.position.y=lerp(RY,MOB?.5:0,gg);
     // hover
     let hov=-1;if(hasPtr&&e<.05){ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(cards.map(c=>c.m),false)[0];if(hit)hov=cards.findIndex(c=>c.m===hit.object);}
     // intro: cards leave one point one by one, snake up into a tight coil, then the coil opens into a big tilted carousel that keeps turning
@@ -523,26 +525,26 @@ function tick(){
       tmpV.set(lerp(P.x,fx,sp),lerp(P.y,fy,sp),lerp(P.z+i*.006,0,sp));
       const rz=lerp(P.a+Math.PI,th+Math.PI*1.5,sp);
       const pitch=lerp(1.12,0,sp)+(1-done)*Math.sin(t*6+i)*.3;
-      qZ.setFromAxisAngle(AZ,rz);qX.setFromAxisAngle(AX,ALPHA*sp+c.h*.25);qR.copy(qZ).multiply(qX);qX.setFromAxisAngle(AY,pitch);qR.multiply(qX);c.m.quaternion.copy(qR);
+      qZ.setFromAxisAngle(AZ,rz);qX.setFromAxisAngle(AX,ALPHA*sp*(1-gg)+c.h*.25);qR.copy(qZ).multiply(qX);qX.setFromAxisAngle(AY,pitch);qR.multiply(qX);c.m.quaternion.copy(qR);
       // cards on the near half of the carousel sink into the haze
-      const sn=Math.sin(th);c.m.material.opacity=1-sp*(1-ss(-.42,-.05,sn));c.m.visible=c.m.visible&&c.m.material.opacity>.02;
+      const sn=Math.sin(th);c.m.material.opacity=lerp(1-sp*(1-ss(-.42,-.05,sn)),1,gg)*(1-ss(.14,.165,p));c.m.visible=c.m.visible&&c.m.material.opacity>.02;
       tmpV.z+=c.h*.4;c.m.position.copy(tmpV);c.m.scale.setScalar(lerp(.16,1,ss(0,L0*1.1,c.d*x))*lerp(MOB?.6:.55,1,sp)*(1+c.h*.08));});
     // mascot
     mascot.visible=lap.visible=true;mascot.rotation.z=0;lap.rotation.z=0;lap.rotation.x=-.12;
     const mi=ss(.25,.85,introP);
-    mascot.position.set(HX*(1-e),MY+Math.sin(t*1.4)*.06+e*3.5,e*5);ring.position.x=HX*(1-e);mascot.rotation.y=ptrS.x*.35-(MOB?0:.3);mascot.rotation.x=-ptrS.y*.2;
+    const me=ss(.025,.165,p),mz=-me*me*42;mascot.position.set(HX*(1-me),lerp(MY+Math.sin(t*1.4)*.06,MOB?.5:0,ss(0,.4,me)),mz);ring.position.x=HX*(1-e);mascot.rotation.y=ptrS.x*.35-(MOB?0:.3);mascot.rotation.x=-ptrS.y*.2;
     const ms=MS*Math.max(.001,mi);if(!gsap.isTweening(mascot.scale))mascot.scale.setScalar(ms);
     mascot.userData.eyes.forEach(pp=>{pp.position.x=ptrS.x*.07;pp.position.y=ptrS.y*.07;});
-    lap.position.set(HX*(1-e),MY-1.12*MS+Math.sin(t*1.4)*.06+e*3.5,.95*MS+e*5);lap.rotation.y=ptrS.x*.35-(MOB?0:.3);lap.scale.setScalar(MS*Math.max(.001,mi));
-    seat.position.set(HX*(1-e),MY-1.45*MS+Math.sin(t*1.4)*.06+e*2,.1+e*4);seat.scale.setScalar((MOB?.75:1)*Math.max(.001,mi));
+    lap.position.set(HX*(1-me),lerp(MY+Math.sin(t*1.4)*.06,MOB?.5:0,ss(0,.4,me))-1.12*MS,.95*MS+mz);lap.rotation.y=ptrS.x*.35-(MOB?0:.3);lap.scale.setScalar(MS*Math.max(.001,mi));
+    seat.position.set(HX*(1-e),MY-1.45*MS+Math.sin(t*1.4)*.06-e*3,.1+e*4);seat.scale.setScalar((MOB?.75:1)*Math.max(.001,mi)*(1-ss(.02,.07,p))+.001);
     BANK.forEach((b,i)=>{b.c.position.y=b.y+Math.sin(t*.5+b.ph)*.08+e*(4.2+(i%3)*.8)-(1-ss(0,.6,introP))*2;b.c.position.z=-2.5+(i%4)*1.4+e*7;});
   }
   else if(phase===1){
     // the mascot rides along into space, floats beside the Earth, then flies past the camera
     const s=clamp((p-.165)/(.44-.165));
-    const ein=1-Math.pow(1-ss(0,.16,s),3),out=ss(.3,.52,s);
+    const ein=1-Math.pow(1-ss(0,.2,s),3),out=ss(.3,.52,s);
     const bx=MOB?-.2:-4.3,by=MOB?2.35:1.55,sc=MOB?.34:.5;
-    const x=lerp(bx+.6,bx,ein)+lerp(0,MOB?-2.5:-5,out*out),y=lerp(by+5.5,by,ein)+Math.sin(t*1.1)*.12+out*1.2,z=lerp(0,MOB?8:9,out*out);
+    const x=lerp(0,bx,ein)+lerp(0,MOB?-2.5:-5,out*out),y=lerp(MOB?.5:0,by,ein)+Math.sin(t*1.1)*.12+out*1.2,z=lerp(-32,0,ein)+lerp(0,MOB?8:9,out*out);
     camera.position.set(ptrS.x*.3,ptrS.y*.2,14);camera.lookAt(0,0,0);
     mascot.visible=lap.visible=s<.56;
     mascot.position.set(x,y,z);mascot.rotation.set(-ptrS.y*.2+Math.sin(t*.7)*.08,.55+ptrS.x*.3+out*1.4,Math.sin(t*.9)*.1-out*.6);
@@ -603,7 +605,7 @@ function initDomAnims(){
   // sections fly in like the reference: they rise from below with a 3D tilt and settle
   const fly=(el,from,st='top 98%',en='top 45%',trig)=>gsap.fromTo(el,from,{x:0,y:0,z:0,rotateX:0,rotateY:0,rotateZ:0,scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:trig||el,start:st,end:en,scrub:.8}});
   gsap.set('.ways,.results,.contact,.work .pin',{transformPerspective:1400});
-  fly('.ways .head',{y:120,rotateX:38,opacity:0,transformOrigin:'50% 100%'},'top 135%','top 78%');
+  fly('.ways .head',{y:120,rotateX:38,opacity:0,transformOrigin:'50% 100%'},'top 100%','top 55%');
   cs.forEach((c,i)=>gsap.fromTo(c,{y:220,rotateX:28,rotateZ:i%2?2.5:-2.5,transformPerspective:1400,transformOrigin:'50% 0'},{y:0,rotateX:0,rotateZ:0,ease:'none',scrollTrigger:{trigger:c,start:'top 110%',end:'top 35%',scrub:.8}}));
   fly('.work .head',{y:140,rotateX:30,opacity:0},'top 90%','top 30%','#work');
   gsap.fromTo('.wk .im',{x:()=>innerWidth*.45,rotateY:-38,z:-260,opacity:0,transformPerspective:1200},{x:0,rotateY:0,z:0,opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'#work',start:'top 95%',end:'top 5%',scrub:.8}});
