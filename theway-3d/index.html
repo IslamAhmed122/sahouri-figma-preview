@@ -131,8 +131,8 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
   #top .eyebrow{font-size:10px;letter-spacing:.14em;gap:8px}
   #top .eyebrow:before,#top .eyebrow:after{width:16px}
   #top .q{font-size:19px}
-  .cycle{height:clamp(38px,10vw,64px)}
-  .cycle span{font-size:clamp(26px,8.4vw,56px)}
+  .cycle{height:clamp(66px,19vw,112px)}
+  .cycle span{white-space:normal;font-size:clamp(28px,8.6vw,54px);line-height:1.04;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-wrap:balance}
   #top .eyebrow,#top .q{text-shadow:0 2px 18px rgba(3,8,7,.95),0 0 4px rgba(3,8,7,.9)}
   .cycle span{filter:drop-shadow(0 2px 10px rgba(3,8,7,.9))}
 }
@@ -441,45 +441,34 @@ const logo=new THREE.Group();
 /* ---------- chapter objects ---------- */
 const objs={};
 function mk(name,build){const g=new THREE.Group();build(g);scene.add(g);objs[name]=g;g.userData.spin=g.userData.spin||.25;return g;}
-mk('story',g=>{const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),glossy(C.teal2,{flatShading:true,metalness:.4}));g.add(core);
-  [2.4,3.1].forEach((r,i)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,.018,6,140),glow(i?C.vio:C.mint));o.rotation.set(1.2+i*.5,i*.6,0);g.add(o);
-    const moon=new THREE.Mesh(new THREE.SphereGeometry(.16,20,20),glow(i?C.mag:C.mint));moon.position.x=r;o.add(moon);});g.userData.rings=true;});
-mk('identity',g=>{g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,0),glossy(C.mint,{flatShading:true})));const s=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,1),wire(C.teal));g.add(s);
-  const dna=new THREE.Group();for(let i=0;i<26;i++){const a=i*.55,y=-2.4+i*.19;[0,Math.PI].forEach((o,k)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.07,10,10),glow(k?C.vio:C.mint));b.position.set(Math.cos(a+o)*2.7,y,Math.sin(a+o)*2.7);dna.add(b)})}g.add(dna);});
-mk('growth',g=>{for(let i=0;i<5;i++){const h=.6+i*.55;const b=new THREE.Mesh(new THREE.BoxGeometry(.55,h,.55),glossy(i==4?C.mint:C.teal,{metalness:.3}));b.position.set(-1.6+i*.8,-1.6+h/2,0);g.add(b);
-    const cap=new THREE.Mesh(new THREE.BoxGeometry(.58,.05,.58),glow(i==4?C.mag:C.mint));cap.position.set(b.position.x,-1.6+h+.03,0);g.add(cap);}
-  const pts=[[-1.6,-.6],[-.8,-.1],[0,.2],[.8,.9],[1.6,1.9]].map(([x,y])=>new THREE.Vector3(x,y+.4,.6));
-  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.035,8),glow(C.mag)));
-  const head=new THREE.Mesh(new THREE.ConeGeometry(.16,.4,16),glow(C.mag));head.position.copy(pts[4]);head.rotation.z=-.7;g.add(head);
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.06,64),glossy(0x0B1917,{metalness:.6}));base.position.y=-1.65;g.add(base);g.userData.spin=.15;});
-mk('experience',g=>{const k=new THREE.Mesh(new THREE.TorusKnotGeometry(1.15,.34,200,32,2,3),glossy(C.vio,{metalness:.35,roughness:.15,iridescence:.8}));g.add(k);
-  const fl=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,.05,64),glossy(0x0B1917,{metalness:.6}));fl.position.y=-2;g.add(fl);
-  for(let i=0;i<3;i++){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,4.2,6),glow(C.mag));const a=i/3*Math.PI*2;sp.position.set(Math.cos(a)*2.2,.1,Math.sin(a)*2.2);g.add(sp);}});
-mk('visual',g=>{const body=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.45,1.6,64,1,true),glossy(0x111a19,{metalness:.8,roughness:.25,side:THREE.DoubleSide}));body.rotation.x=Math.PI/2;g.add(body);
-  [1.32,1.08,.84].forEach((r,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.06,12,90),i==1?glow(C.mag):glossy(0x2a3a38,{metalness:.9}));t.position.z=.8-i*.12;g.add(t)});
-  const lens=new THREE.Mesh(new THREE.SphereGeometry(.85,48,48,0,Math.PI*2,0,Math.PI/2.4),glossy(0x0a0f1f,{metalness:.1,roughness:.02,iridescence:1,iridescenceIOR:1.8}));lens.rotation.x=Math.PI/2;lens.position.z=.45;g.add(lens);
-  const iris=new THREE.Mesh(new THREE.CircleGeometry(.28,40),glow(C.vio));iris.position.z=.55;g.add(iris);g.userData.face=true;});
-mk('domination',g=>{const geo=new THREE.BoxGeometry(.34,.34,.34);const n=4;let c=0;const im=new THREE.InstancedMesh(geo,glossy(C.teal,{metalness:.35}),120);const d=new THREE.Object3D();
-  for(let l=0;l<n;l++){const s=n-l;for(let x=0;x<s;x++)for(let z=0;z<s;z++){d.position.set((x-(s-1)/2)*.4,-1.4+l*.4,(z-(s-1)/2)*.4);d.updateMatrix();im.setMatrixAt(c++,d.matrix);}}im.count=c;g.add(im);
-  const top=new THREE.Mesh(new THREE.OctahedronGeometry(.42),glow(C.mint));top.position.y=.55;g.add(top);
-  const crown=new THREE.Mesh(new THREE.TorusGeometry(1.9,.02,6,120),glow(C.vio));crown.rotation.x=Math.PI/2;crown.position.y=-1.55;g.add(crown);});
-mk('stairs',g=>{for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(1.5,.35,1.1),glossy(i==3?C.mint:0x123230,{metalness:.4}));s.position.set(-1.6+i*1.05,-1.5+i*.7,0);g.add(s);
-    const e=new THREE.LineSegments(new THREE.EdgesGeometry(s.geometry),new THREE.LineBasicMaterial({color:[C.mint,C.teal,C.vio,C.mag][i]}));e.position.copy(s.position);g.add(e);}
-  const flag=new THREE.Mesh(new THREE.SphereGeometry(.22,24,24),glow(C.mag));flag.position.set(1.55,.9,0);g.add(flag);g.userData.spin=.12;});
-mk('brain',g=>{const n=mobile?520:900,pts=[];
-  for(let i=0;i<n;i++){const h=i%2?1:-1;const u=Math.random()*Math.PI*2,v=Math.acos(2*Math.random()-1);const r=1+Math.sin(u*5)*.06+Math.sin(v*7)*.05;
-    pts.push(new THREE.Vector3(h*.12+Math.sin(v)*Math.cos(u)*1.15*r*(h>0?1:1)+h*.95*Math.abs(Math.sin(v)*Math.cos(u))*.15,Math.cos(v)*1.25*r,Math.sin(v)*Math.sin(u)*1.6*r).multiplyScalar(1.25).add(new THREE.Vector3(h*.55,0,0)));}
-  const pg=new THREE.BufferGeometry().setFromPoints(pts);const cols=new Float32Array(n*3);pts.forEach((p,i)=>{const k=new THREE.Color(C.mint).lerp(new THREE.Color(C.mag),(p.y+1.6)/3.2);cols.set([k.r,k.g,k.b],i*3)});pg.setAttribute('color',new THREE.BufferAttribute(cols,3));
-  g.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.13,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
-  const lp=[];for(let i=0;i<n;i++){let best=[];for(let j=0;j<n;j++){if(i==j)continue;const d=pts[i].distanceToSquared(pts[j]);if(d<.22)best.push([d,j])}best.sort((a,b)=>a[0]-b[0]);best.slice(0,2).forEach(([,j])=>lp.push(pts[i],pts[j]))}
-  g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lp),new THREE.LineBasicMaterial({color:C.vio,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false})));
-  g.userData.spin=.18;});
-mk('pillars',g=>{[[1.5,C.teal],[2.4,C.vio],[3.2,C.mag]].forEach(([h,c],i)=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,h,40),glossy(c,{transmission:.6,thickness:1,roughness:.1,metalness:0}));p.position.set(-1.4+i*1.4,-1.6+h/2,0);g.add(p);
-    const t=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.06,40),glow(c));t.position.set(p.position.x,-1.6+h,0);g.add(t);});
-  const fl=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.05,64),glossy(0x0B1917,{metalness:.6}));fl.position.y=-1.62;g.add(fl);g.userData.spin=.14;});
-mk('orbit',g=>{const hub=new THREE.Mesh(new THREE.SphereGeometry(.7,48,48),glossy(C.teal,{metalness:.4}));g.add(hub);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,.015,6,160),glow(C.mint));ring.rotation.x=Math.PI/2.3;g.add(ring);
-  const pl=new THREE.Group();pl.rotation.x=Math.PI/2.3-Math.PI/2;[C.mint,C.teal,C.vio,C.mag,C.white,C.vio].forEach((c,i)=>{const a=i/6*Math.PI*2;const s=new THREE.Mesh(new THREE.SphereGeometry(.2,24,24),glossy(c,{emissive:c,emissiveIntensity:.6}));s.position.set(Math.cos(a)*2.2,0,Math.sin(a)*2.2);pl.add(s)});g.add(pl);g.userData.orb=pl;g.userData.spin=.08;});
+/* real work as 3D cards (the agency's own projects) */
+const WK={id:['00','03','05','06','07'],mock:['01','02','04','08','09'],social:['10','14','15','17','18','19'],food:['20','22','24'],jewel:['30','31','32','33','34','35','36','37','39'],booth:['40','41','42','43','44','45']};
+const TL=new THREE.TextureLoader();
+const RND=(()=>{const c=document.createElement('canvas');c.width=160;c.height=200;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,160,200);x.fillStyle='#fff';x.beginPath();x.roundRect(3,3,154,194,16);x.fill();return new THREE.CanvasTexture(c)})();
+const CARD=new THREE.PlaneGeometry(1,1.25),floaters=[];
+function card(f,{w=1,glowC=C.teal}={}){
+  const t=TL.load('img/work/'+f+'.webp',tx=>{const r=tx.image.width/tx.image.height,a=.8;if(r>a){tx.repeat.set(a/r,1);tx.offset.set((1-a/r)/2,0)}else{tx.repeat.set(1,r/a);tx.offset.set(0,(1-r/a)/2)}tx.needsUpdate=true});
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  const m=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({map:t,alphaMap:RND,transparent:true,toneMapped:false,color:0xc4c4c4,side:THREE.DoubleSide}));
+  const fr=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({color:glowC,alphaMap:RND,transparent:true,opacity:.55,side:THREE.DoubleSide}));fr.scale.set(1.045,1.04,1);fr.position.z=-.012;m.add(fr);
+  m.scale.setScalar(w);m.userData.ph=Math.random()*6.28;floaters.push(m);return m;}
+const put=(m,x,y,z,ry=0,rz=0)=>{m.position.set(x,y,z);m.rotation.set(0,ry,rz);m.userData.y0=y;return m};
+// a hand of cards, fanned around a point below
+function fan(g,list,{r=3.2,step=.2,w=1.05,y=-.4}={}){const n=list.length;list.forEach((f,i)=>{const a=(i-(n-1)/2)*step;g.add(put(card(f,{w}),Math.sin(a)*r,y+Math.cos(a)*r-r,i*.04,0,-a))});g.userData.face=true;}
+// cards standing on a ring, the group spins
+function ring(g,list,{r=2.1,w=.95,tilt=.12}={}){const n=list.length;list.forEach((f,i)=>{const a=i/n*Math.PI*2;const m=put(card(f,{w}),Math.sin(a)*r,0,Math.cos(a)*r,a);g.add(m)});g.rotation.x=tilt;g.userData.spin=.35;}
+
+mk('story',g=>fan(g,[WK.id[1],WK.booth[0],WK.social[1],WK.jewel[6],WK.food[1],WK.mock[2],WK.id[3]],{r:3.4,step:.19,w:1.02}));
+mk('identity',g=>fan(g,[...WK.id,WK.mock[0]],{step:.21,w:1.08}));
+mk('growth',g=>{WK.social.slice(0,4).forEach((f,i)=>g.add(put(card(f,{w:.92+i*.06}),(i-1.5)*1.05,-.9+i*.45,i*.05,0,0)));
+  const arrow=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-2.2,-1.9,.3),new THREE.Vector3(0,-.6,.4),new THREE.Vector3(2.2,1.6,.5)]),40,.035,8),glow(C.mag));g.add(arrow);g.userData.face=true;});
+mk('experience',g=>ring(g,WK.booth,{r:2.2,w:1}));
+mk('visual',g=>fan(g,[WK.food[0],WK.jewel[0],WK.food[1],WK.jewel[3],WK.food[2],WK.jewel[7]],{step:.2,w:1.06}));
+mk('domination',g=>{[[0,1.05],[-1.05,-.35],[1.05,-.35],[-2.1,-1.75],[0,-1.75],[2.1,-1.75]].forEach(([x,y],i)=>g.add(put(card([WK.mock[1],WK.mock[3],WK.mock[4],WK.id[2],WK.social[4],WK.booth[3]][i],{w:.9}),x,y+.4,-Math.abs(x)*.12)));g.userData.face=true;});
+mk('stairs',g=>{[WK.id[4],WK.social[2],WK.booth[2],WK.jewel[4]].forEach((f,i)=>g.add(put(card(f,{w:.95,glowC:i==3?C.mag:C.teal}),-1.65+i*1.1,-1.3+i*.75,-i*.25,0,0)));g.userData.face=true;});
+mk('brain',g=>{const L=[...WK.jewel,...WK.social,...WK.food].slice(0,14),n=L.length;L.forEach((f,i)=>{const y=1-2*(i+.5)/n,rr=Math.sqrt(1-y*y),a=i*2.39996;const m=put(card(f,{w:.58,glowC:i%3?C.teal:C.vio}),Math.cos(a)*rr*1.9,y*1.7,Math.sin(a)*rr*1.9);m.lookAt(m.position.clone().multiplyScalar(2));g.add(m)});g.userData.spin=.3;});
+mk('pillars',g=>{[WK.food[2],WK.social[5],WK.id[0]].forEach((f,i)=>g.add(put(card(f,{w:1.15,glowC:[C.teal,C.vio,C.mag][i]}),(i-1)*1.35,(i-1)*-.12+(i==1?.25:0),i==1?.3:0,(i-1)*-.15)));g.userData.face=true;});
+mk('orbit',g=>{const hub=new THREE.Mesh(new THREE.SphereGeometry(.45,40,40),glossy(C.teal,{metalness:.4}));g.add(hub);const o=new THREE.Group();[WK.food[0],WK.mock[0],WK.booth[4],WK.social[3],WK.id[1],WK.jewel[2]].forEach((f,i)=>{const a=i/6*Math.PI*2;const m=put(card(f,{w:.7}),Math.sin(a)*2,Math.sin(a*2)*.25,Math.cos(a)*2,a);o.add(m)});g.add(o);g.userData.spin=.25;g.rotation.x=.15;});
 mk('finale',g=>{const l=logo.clone();l.scale.setScalar(.4);l.position.set(0,1.2,-3);g.add(l);
   const step=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.12,80),glossy(0x0e2a27,{metalness:.5}));step.position.y=-1.5;g.add(step);
   const halo=new THREE.Mesh(new THREE.TorusGeometry(2.25,.05,10,160),glow(C.mint));halo.rotation.x=Math.PI/2;halo.position.y=-1.43;g.add(halo);g.userData.spin=.2;});
@@ -522,6 +511,7 @@ function tick(){
     if(o.userData.face){o.lookAt(camera.position);o.rotateY(Math.sin(T*.7)*.35)}
     const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1.3)*(.55+.45*Math.max(0,1-d/.06));o.scale.setScalar(s);o.visible=d<.12;}
   rings.forEach((r,i)=>r.rotation.z+=dt*(i%2?.2:-.15));
+  for(const c of floaters)c.position.y=c.userData.y0+Math.sin(T*1.2+c.userData.ph)*.06;
   hudf.style.transform=`scaleY(${t})`;km.textContent=(t*LEN/100).toFixed(2);
   composer.render();requestAnimationFrame(tick);
 }
