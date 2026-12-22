@@ -136,6 +136,7 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
   #top .eyebrow,#top .q{text-shadow:0 2px 18px rgba(3,8,7,.95),0 0 4px rgba(3,8,7,.9)}
   .cycle span{filter:drop-shadow(0 2px 10px rgba(3,8,7,.9))}
 }
+@media(max-width:900px) and (max-height:780px){#top .eyebrow{display:none}#top .q{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.hint i{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
@@ -440,7 +441,7 @@ const logo=new THREE.Group();
 
 /* ---------- chapter objects ---------- */
 const objs={};
-function mk(name,build){const g=new THREE.Group();build(g);scene.add(g);objs[name]=g;g.userData.spin=g.userData.spin||.25;if(name!='finale')g.userData.k=mobile?1.35:1.55;return g;}
+function mk(name,build){const g=new THREE.Group();build(g);scene.add(g);objs[name]=g;g.userData.spin=g.userData.spin||.25;if(name!='finale')g.userData.k=mobile?1.7:1.55;return g;}
 /* real work as 3D cards (the agency's own projects) */
 const WK={id:['00','03','05','06','07'],mock:['01','02','04','08','09'],social:['10','14','15','17','18','19'],food:['20','22','24'],jewel:['30','31','32','33','34','35','36','37','39'],booth:['40','41','42','43','44','45']};
 const TL=new THREE.TextureLoader();
@@ -481,7 +482,7 @@ function layout(){
   secs.forEach(s=>{const name=s.dataset.obj;if(!name)return;const o=objs[name];
     const mid=s.offsetTop+s.offsetHeight/2-innerHeight/2;const t=Math.min(.985,Math.max(0,mid/maxScroll)+AHEAD);
     const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?1:-1)*(s.querySelector('.w2')?4.6:3.5));
-    o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?1.3:(name=='pillars'?3.3:.25));o.userData.t=t;
+    o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?(name=='finale'?1.3:2.0):(name=='pillars'?3.3:.25));o.userData.t=t;
     if(name=='finale')o.position.addScaledVector(UP,1.4);
     if(mobile)o.scale.setScalar(.72);});
 }
