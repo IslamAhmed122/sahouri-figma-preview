@@ -480,7 +480,7 @@ function layout(){
   maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   secs.forEach(s=>{const name=s.dataset.obj;if(!name)return;const o=objs[name];
     const mid=s.offsetTop+s.offsetHeight/2-innerHeight/2;const t=Math.min(.985,Math.max(0,mid/maxScroll)+AHEAD);
-    const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?1:-1)*(s.querySelector('.w2')?3.8:2.9));
+    const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?1:-1)*(s.querySelector('.w2')?4.6:3.5));
     o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?1.3:(name=='pillars'?3.3:.25));o.userData.t=t;
     if(name=='finale')o.position.addScaledVector(UP,1.4);
     if(mobile)o.scale.setScalar(.72);});
