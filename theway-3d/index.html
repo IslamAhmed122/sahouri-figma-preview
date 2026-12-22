@@ -323,7 +323,7 @@ if(/debug/.test(location.search)){const e=document.getElementById('err');const s
     var km=document.getElementById('km'),hf=document.getElementById('hudf'),lis=[].slice.call(document.querySelectorAll('#hudl li')),secs=[].slice.call(document.querySelectorAll('section[data-ch]'));
     var on=function(){var max=document.documentElement.scrollHeight-innerHeight||1,t=Math.min(1,scrollY/max),k=t<.34?0:t<.72?1:2;
       bgs.forEach(function(b,i){b.classList.toggle('on',i===k)});
-      if(km)km.textContent=(t*5.06).toFixed(2);if(hf)hf.style.transform='scaleY('+t+')';
+      if(km)km.textContent=(t*5.33).toFixed(2);if(hf)hf.style.transform='scaleY('+t+')';
       var mid=scrollY+innerHeight*.55,ch=0;secs.forEach(function(s){if(s.offsetTop<=mid)ch=+s.dataset.ch});lis.forEach(function(l,i){l.classList.toggle('on',i===ch)});};
     addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
     var w=[].slice.call(document.querySelectorAll('.cycle span')),n=0;
