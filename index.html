@@ -82,8 +82,8 @@ ul.dots li:before{content:"";width:6px;height:6px;border-radius:50%;background:v
 #top .eyebrow:before,#top .eyebrow:after{content:"";width:34px;height:1px;background:var(--teal)}
 #top .q{font-family:var(--fd);font-weight:300;font-size:clamp(20px,2.3vw,34px);margin:18px 0 6px}
 #top .q b{font-weight:700}
-.cycle{position:relative;height:clamp(52px,7.4vw,112px);width:100%;overflow:hidden}
-.cycle span{position:absolute;left:0;right:0;font-family:var(--fd);font-weight:900;font-size:clamp(40px,7vw,104px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
+.cycle{position:relative;height:clamp(44px,6.2vw,100px);width:100%;overflow:hidden}
+.cycle span{position:absolute;left:0;right:0;font-family:var(--fd);font-weight:900;font-size:clamp(34px,5.6vw,92px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
 #top .cta{display:flex;gap:12px;margin-top:28px;justify-content:center;flex-wrap:wrap}
 .hint{margin-top:30px}
 .hint i{display:block;width:1px;height:40px;margin:10px auto 0;background:linear-gradient(var(--mint),transparent);animation:dr 2s infinite}
@@ -125,10 +125,33 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
   .rcs{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr}
   .coords{display:none}
+  .panel.w2 .steps{grid-template-columns:1fr}
+  nav .btn{padding:11px 16px;font-size:13px;white-space:nowrap}
+  #top{padding-bottom:6vh}
+  #top .eyebrow{font-size:10px;letter-spacing:.14em;gap:8px}
+  #top .eyebrow:before,#top .eyebrow:after{width:16px}
+  #top .q{font-size:19px}
+  .cycle{height:clamp(38px,10vw,64px)}
+  .cycle span{font-size:clamp(26px,8.4vw,56px)}
+  #top .eyebrow,#top .q{text-shadow:0 2px 18px rgba(3,8,7,.95),0 0 4px rgba(3,8,7,.9)}
+  .cycle span{filter:drop-shadow(0 2px 10px rgba(3,8,7,.9))}
 }
 @media(prefers-reduced-motion:reduce){.hint i{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
+<style>
+/* shot mode: canvas only, for capturing the still backgrounds */
+html.shot body>*:not(#gl):not(.vignette){visibility:hidden!important}
+/* no-WebGL fallback: still frames of the road behind the same panels */
+.nogl-bg{display:none}
+html.nogl #gl{display:none}
+html.nogl #loader{display:none}
+html.nogl .nogl-bg{display:block;position:fixed;inset:0;z-index:0;background:#06100E center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+html.nogl .nogl-bg.on{opacity:1}
+html.nogl .nogl-bg i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,14,.15),rgba(6,16,14,.55))}
+html.nogl .cycle span{opacity:0;transform:translateY(60%);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.nogl .cycle span.on{opacity:1;transform:none}
+</style>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -169,7 +192,7 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
       <div class="mono">( 01 ) — Our story</div>
       <h2>We don't follow trends. <span class="gt">We create them.</span></h2>
       <p>The way to success begins with a single step. We use neuromarketing — psychology, and the science of colors and shapes — to understand how your audience thinks, feels and decides. AI analyzes the data; people craft the feeling.</p>
-      <div class="stats"><div><strong class="gt">8+</strong><span>Years of experience</span></div><div><strong class="gt">2.5X</strong><span>Avg. growth in leads</span></div><div><strong class="gt">5</strong><span>Specialist divisions</span></div></div>
+      <div class="stats"><div><strong class="gt">10</strong><span>Years of experience</span></div><div><strong class="gt">2.5X</strong><span>Avg. growth in leads</span></div><div><strong class="gt">5</strong><span>Specialist divisions</span></div></div>
       <div class="clients">Trusted by <b>Ministry of Defence</b> · <b>British Council</b> · <b>Burger King</b> · <b>King Saud University</b> · <b>Domino's</b> · <b>Dunkin'</b> · <b>Sadafko</b> · <b>Smart Ex</b> · <b>Lords of the Wings</b> · <b>Narcissus</b> · <b>SMI</b> · <b>Sky</b> · <b>Top Snap</b></div>
     </div>
   </section>
@@ -296,6 +319,30 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
 <script>
 if(/debug/.test(location.search)){const e=document.getElementById('err');const show=m=>{e.style.display='block';e.textContent+=m+'\n'};window.addEventListener('error',x=>show(x.message+' @'+x.lineno));window.addEventListener('unhandledrejection',x=>show('promise: '+(x.reason&&x.reason.message||x.reason)));}
 </script>
+<script>
+(function(){
+  var Q=new URLSearchParams(location.search);
+  if(Q.has('shot'))document.documentElement.classList.add('shot');
+  var gl=false;
+  if(!Q.has('nogl')){try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}}
+  window.toNoGL=function(){
+    if(window.NOGL)return;window.NOGL=true;
+    var H=document.documentElement;H.classList.add('nogl');
+    var L=document.getElementById('loader');if(L)L.remove();
+    var shots=['img/road-1.jpg','img/road-2.jpg','img/road-3.jpg'],bgs=shots.map(function(u,i){var d=document.createElement('div');d.className='nogl-bg'+(i?'':' on');d.style.backgroundImage='url('+u+')';d.innerHTML='<i></i>';document.body.insertBefore(d,document.body.firstChild);return d});
+    var km=document.getElementById('km'),hf=document.getElementById('hudf'),lis=[].slice.call(document.querySelectorAll('#hudl li')),secs=[].slice.call(document.querySelectorAll('section[data-ch]'));
+    var on=function(){var max=document.documentElement.scrollHeight-innerHeight||1,t=Math.min(1,scrollY/max),k=t<.34?0:t<.72?1:2;
+      bgs.forEach(function(b,i){b.classList.toggle('on',i===k)});
+      if(km)km.textContent=(t*5.33).toFixed(2);if(hf)hf.style.transform='scaleY('+t+')';
+      var mid=scrollY+innerHeight*.55,ch=0;secs.forEach(function(s){if(s.offsetTop<=mid)ch=+s.dataset.ch});lis.forEach(function(l,i){l.classList.toggle('on',i===ch)});};
+    addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+    [].forEach.call(document.querySelectorAll('[data-c]'),function(el){el.textContent=(el.dataset.f||'{}').replace('{}',el.dataset.c)});
+    var w=[].slice.call(document.querySelectorAll('.cycle span')),n=0;
+    if(w.length){w[0].classList.add('on');setInterval(function(){w[n].classList.remove('on');n=(n+1)%w.length;w[n].classList.add('on')},2400);}
+  };
+  if(!gl){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.toNoGL);else window.toNoGL();}
+})();
+</script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script type="module">
@@ -306,6 +353,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
+if(window.NOGL||!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()||new URLSearchParams(location.search).has('nogl')){window.toNoGL&&window.toNoGL();await new Promise(()=>{});}
 gsap.registerPlugin(ScrollTrigger);
 const Q=new URLSearchParams(location.search);
 const mobile=matchMedia('(max-width:900px)').matches;
@@ -313,7 +361,7 @@ const C={ink:0x06100E,teal:0x17B3A0,teal2:0x0C7E73,mint:0xA6EBDC,vio:0x7B5CFF,ma
 
 /* ---------- renderer / scene ---------- */
 const canvas=document.getElementById('gl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});}catch(e){window.toNoGL&&window.toNoGL();await new Promise(()=>{});}
 renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
