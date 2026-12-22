@@ -40,7 +40,7 @@ html.nogl .ngw img{width:100%;height:100%;object-fit:cover;display:block;transit
 html.nogl .ngw figure:hover img{transform:scale(1.05)}
 html.nogl #ngw{grid-template-columns:repeat(4,minmax(0,1fr))}
 html.nogl #ngh{display:flex}
-#ngh{display:none;position:absolute;inset-inline:0;bottom:-6vh;justify-content:center;gap:14px;pointer-events:none;opacity:.9}
+#ngh{display:none;position:absolute;inset-inline:0;bottom:-2vh;justify-content:center;gap:14px;pointer-events:none;opacity:.9}
 #ngh img{width:clamp(90px,10vw,150px);aspect-ratio:1/1.3;object-fit:cover;border-radius:14px;box-shadow:0 14px 34px rgba(11,15,14,.12)}
 #ngh img:nth-child(odd){transform:translateY(-22px) rotate(-3deg)}#ngh img:nth-child(even){transform:rotate(3deg)}
 @media(max-width:640px),(max-aspect-ratio:9/10){html.nogl .ngw{order:-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}html.nogl #ngw{grid-template-columns:repeat(4,minmax(0,1fr))}html.nogl #svs,html.nogl #wks{align-items:center}#ngh{display:none!important}}
@@ -277,10 +277,11 @@ $('#mqa').innerHTML = lrow(clients.slice(0, 10)); $('#mqb').innerHTML = lrow(cli
 $('#tm').innerHTML = team.map(([f, n, r]) => `<figure><img src="img/team_${f}.jpg" alt="${n}" loading="lazy"><b>${n}</b><span>${r}</span></figure>`).join('');
 
 // ---------- no-WebGL grids ----------
+const ngMix = (() => { const by = [1, 2, 3, 4, 5, 6].map((c) => files.filter((f) => cat(+f) === c)), o = []; for (let i = 0; o.length < files.length; i++) by.forEach((b) => b[i] && o.push(b[i])); return o; })();
 const ngFig = (f) => `<figure data-f="${f}"><img src="img/${f}.webp" alt="${CAT[cat(+f)]}" loading="lazy"></figure>`;
 const ngDraw = () => { if (!document.documentElement.classList.contains('nogl')) return; const ph = innerWidth <= 640 || innerWidth / innerHeight < .9;
-  $('#ngs').innerHTML = files.filter((f) => svcHL.includes(cat(+f))).slice(0, ph ? 3 : 9).map(ngFig).join('');
-  $('#ngw').innerHTML = files.filter((f) => !wallF || cat(+f) === wallF).slice(0, ph ? 4 : 12).map(ngFig).join(''); };
+  $('#ngs').innerHTML = files.filter((f) => svcHL.includes(cat(+f))).slice(0, ph ? 3 : 6).map(ngFig).join('');
+  $('#ngw').innerHTML = (wallF ? files.filter((f) => cat(+f) === wallF) : ngMix).slice(0, ph ? 4 : 12).map(ngFig).join(''); };
 // ---------- three ----------
 const PH = () => innerWidth <= 640 || innerWidth / innerHeight < .9;
 // half the visible width at z=0, so left-hand scenes stay in the left column on any screen
