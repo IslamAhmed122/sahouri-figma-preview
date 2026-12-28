@@ -540,9 +540,9 @@ const rim2=new THREE.PointLight(C.teal,40,40,1.6);scene.add(rim2);
 const composer=new EffectComposer(renderer);
 const RP=new RenderPass(scene,camera);composer.addPass(RP);
 const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),mobile?.45:.55,.4,.62);composer.addPass(bloom);
-const film=new ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:0},uT:{value:0},uTint:{value:new THREE.Color(0x3CC08F)},uFlash:{value:0},uMist:{value:0},uFly:{value:0},uDown:{value:0},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)},uSteps:{value:mobile?18:30}},
+const film=new ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:0},uT:{value:0},uTint:{value:new THREE.Color(0x3CC08F)},uFlash:{value:0},uMist:{value:0},uFly:{value:0},uDown:{value:0},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)},uSteps:{value:mobile?18:30},uDip:{value:0}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D tDiffuse;uniform float uAmt,uT,uFlash,uMist,uFly,uDown,uSteps;uniform vec2 uRes;uniform vec3 uTint;varying vec2 vUv;
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float uAmt,uT,uFlash,uMist,uFly,uDown,uSteps,uDip;uniform vec2 uRes;uniform vec3 uTint;varying vec2 vUv;
     float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
     float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -562,7 +562,7 @@ const film=new ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:0},uT:{va
             float a=d*.38;col+=T*a*lit;T*=1.-a;}
           t+=.3+t*.06;}
         acc=acc*T+col;}
-      acc+=(h(vUv*vec2(1920.,1080.)+fract(uT*7.))-.5)*.045;
+      acc*=1.-uDip*.93;acc+=(h(vUv*vec2(1920.,1080.)+fract(uT*7.))-.5)*.045;
       gl_FragColor=vec4(acc,1.);}`});
 composer.addPass(film);
 composer.addPass(new OutputPass());
@@ -955,64 +955,71 @@ for(let i=0;i<(mobile?40:70);i++){const m=new THREE.SpriteMaterial({map:CLOUDTX,
   const sp=new THREE.Sprite(m);sp.userData.o=.35+Math.random()*.35;sp.userData.r=[Math.random(),Math.random()*2-1,Math.random(),Math.random()];roadClouds.add(sp);}
 function placeRoadClouds(tc){roadClouds.children.forEach(sp=>{const[a,b,c,d]=sp.userData.r,t=Math.min(.995,Math.max(0,tc-.03+a*.034)),f=frame(t);
   sp.position.copy(f.p).addScaledVector(f.side,b*(1.5+c*9)).addScaledVector(UP,-1+d*6);const z=5+c*14;sp.scale.set(z*1.6,z,1);sp.material.rotation=(d-.5)*.5;});}
-// Riyadh in real photographs: each picture builds itself from tiles as you arrive, then breaks apart as you go deeper
-const PH_FOV=55,fitD=h=>h/(2*Math.tan(PH_FOV*Math.PI/360));
-function mosaic(url,{w,h,cols,rows,depth=0,recolor=0}){const n=cols*rows,cell=new Float32Array(n*2),rnd=new Float32Array(n*4);
-  for(let r=0,i=0;r<rows;r++)for(let c=0;c<cols;c++,i++){cell.set([c,r],i*2);rnd.set([Math.random(),Math.random(),Math.random(),Math.random()],i*4);}
-  const geo=new THREE.PlaneGeometry(1,1);geo.setAttribute('aCell',new THREE.InstancedBufferAttribute(cell,2));geo.setAttribute('aRnd',new THREE.InstancedBufferAttribute(rnd,4));
-  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{map:{value:null},uHas:{value:0},uGrid:{value:new THREE.Vector2(cols,rows)},uSize:{value:new THREE.Vector2(w,h)},uP:{value:0},uQ:{value:0},uDepth:{value:depth},uRe:{value:recolor}},
-    vertexShader:`attribute vec2 aCell;attribute vec4 aRnd;uniform vec2 uGrid,uSize;uniform float uP,uQ,uDepth;varying vec2 vUv;varying float vA;
-      mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
-      void main(){vec2 ts=uSize/uGrid;vec2 cc=(aCell+.5)/uGrid-.5;vec3 tgt=vec3(cc*uSize,-cc.y*uDepth);
-        float e=clamp((uP-aRnd.x*.45)/.55,0.,1.);e=1.-pow(1.-e,3.);float q=clamp((uQ-aRnd.y*.35)/.65,0.,1.);q=q*q;
-        vec3 from=tgt+vec3((aRnd.z-.5)*uSize.x*1.3,(aRnd.w-.5)*uSize.y*1.3-uSize.y*.35,-(380.+aRnd.x*900.));
-        vec2 dir=normalize(cc+vec2(.0013,.0021));vec3 away=tgt+vec3(dir*uSize.y*(.9+aRnd.z)*q,q*(520.+aRnd.w*520.));
-        vec3 p=mix(from,tgt,e);p=mix(p,away,q);float ang=(1.-e)*(aRnd.z-.5)*3.2+q*(aRnd.w-.5)*4.;
-        vec3 lp=rz(ang)*rx(ang*.6)*vec3(position.xy*ts*1.004,0.);vUv=(aCell+uv)/uGrid;vA=e*(1.-smoothstep(.7,1.,q));
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(p+lp,1.);}`,
-    fragmentShader:`uniform sampler2D map;uniform float uHas,uRe;varying vec2 vUv;varying float vA;
-      void main(){vec3 c=texture2D(map,vUv).rgb;c=mix(mix(vec3(.03,.025,.06),vec3(.1,.07,.15),vUv.y),c*1.12,uHas);
-        float lum=dot(c,vec3(.3,.59,.11));float warm=clamp((c.r-c.b)*2.2,0.,1.)*smoothstep(.12,.45,lum);c=mix(c,vec3(.24,.75,.56)*lum*2.4,warm*uRe);
-        gl_FragColor=vec4(c,vA);}`});
-  const im=new THREE.InstancedMesh(geo,mat,n);im.frustumCulled=false;
-  TL.load(url,tx=>{tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;mat.uniforms.map.value=tx;mat.uniforms.uHas.value=1;},undefined,()=>{});
-  return im;}
-const PA=new THREE.Vector3(0,300,-900),AERW=1700,AERH=AERW*351/626;
-const aerial=mosaic('img/riyadh/aerial.jpg',{w:AERW,h:AERH,cols:mobile?20:32,rows:mobile?11:18,depth:160});aerial.position.copy(PA);cityScene.add(aerial);
-const KIH=760,KIW=KIH*417/626,PK=PA.clone().add(new THREE.Vector3(51,286,-450));
-const kingdom=mosaic('img/riyadh/kingdom.jpg',{w:KIW,h:KIH,cols:mobile?10:14,rows:mobile?15:21,depth:40});kingdom.position.copy(PK);cityScene.add(kingdom);
-const OFW=1500,OFH=OFW*351/626,PO=PK.clone().add(new THREE.Vector3(8,213,-450));
-const office=mosaic('img/riyadh/office.jpg',{w:OFW,h:OFH,cols:mobile?20:32,rows:mobile?11:18,depth:60,recolor:1});office.position.copy(PO);cityScene.add(office);
-// The Way's W on the office's lit wall
+// Riyadh, made from the three real photos by camera mapping: each photo is stretched over simple 3D shapes
+// (ground, building faces, sky) seen from where it was taken, so moving the camera gives real depth.
+const D2R=Math.PI/180,ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);},mixf=(a,b,t)=>a+(b-a)*t;
+function rot(d,p){const c=Math.cos(p*D2R),s=Math.sin(p*D2R),y=d.y*c-d.z*s,z=d.y*s+d.z*c;d.y=y;d.z=z;return d;}
+function camMap(url,{hfov,aspect,pitch=0,cols=150,rows=96,depth}){const tx=Math.tan(hfov*D2R/2),ty=tx/aspect;
+  const pos=new Float32Array((cols+1)*(rows+1)*3),uvs=new Float32Array((cols+1)*(rows+1)*2),idx=[];
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const u=i/cols,v=j/rows,k=j*(cols+1)+i;
+    const d=rot(new THREE.Vector3((u*2-1)*tx,(1-v*2)*ty,-1).normalize(),pitch),r=depth(u,v,d);pos.set([d.x*r,d.y*r,d.z*r],k*3);uvs.set([u,1-v],k*2);
+    if(i<cols&&j<rows){const a=k,b=k+1,c=k+cols+1,e=c+1;idx.push(a,c,b,b,c,e);}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uvs,2));g.setIndex(idx);
+  const m=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:1,toneMapped:false,side:THREE.DoubleSide});
+  TL.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;m.map=t;m.needsUpdate=true;},undefined,()=>{});
+  const mesh=new THREE.Mesh(g,m);mesh.frustumCulled=false;return mesh;}
+// 1. Riyadh from above: the ground below the horizon, the far skyline and the sky
+const AE={hfov:70,aspect:5824/3264,pitch:-12,H:320};
+const aerialG=new THREE.Group();cityScene.add(aerialG);
+const aerialM=camMap('img/riyadh/aerial.jpg',{hfov:AE.hfov,aspect:AE.aspect,pitch:AE.pitch,cols:mobile?100:170,rows:mobile?60:100,depth:(u,v,d)=>{
+  // the city stands as a wall of towers about 900 m out, the ground reaches it from below, the sky sits far behind
+  const ground=d.y<-.004?AE.H/(-d.y):1e9;let r=Math.min(ground,900);r=mixf(r,5200,ss(.27,.19,v));return Math.max(240,r);}});
+aerialG.add(aerialM);
+// 2. Street level at the Kingdom Centre: road, palms and lobby, the tower face, the sky
+const KS={hfov:52,aspect:4640/6960,pitch:12};
+const streetG=new THREE.Group();streetG.position.set(30000,0,0);cityScene.add(streetG);
+const streetM=camMap('img/riyadh/kingdom.jpg',{hfov:KS.hfov,aspect:KS.aspect,pitch:KS.pitch,cols:mobile?70:110,rows:mobile?100:160,depth:(u,v,d)=>{
+  const ground=d.y<-.01?1.8/(-d.y):1e9;const tower=ss(.27,.31,u)*ss(.73,.69,u)*ss(.06,.12,v);let r=1600;
+  r=mixf(r,190,tower);r=mixf(r,75,ss(.7,.76,v));r=Math.min(r,ground);return Math.max(6,Math.min(r,1600));}});
+streetG.add(streetM);
+// 3. The office lobby: floor, ceiling, the lit back wall, the glass room on the right
+const OF={hfov:68,aspect:5824/3264,pitch:0};
+const officeG=new THREE.Group();officeG.position.set(60000,0,0);cityScene.add(officeG);
+const officeM=camMap('img/riyadh/office.jpg',{hfov:OF.hfov,aspect:OF.aspect,pitch:0,cols:mobile?90:150,rows:mobile?56:90,depth:(u,v,d)=>{
+  const floor=d.y<-.01?1.55/(-d.y):1e9,ceil=d.y>.01?2.6/d.y:1e9;let r=mixf(11,8.5,ss(.47,.53,u));r=mixf(r,14,ss(.75,.85,u)*ss(.2,.35,v));
+  return Math.max(2.2,Math.min(r,floor,ceil));}});
+officeG.add(officeM);
+// the office's lit wall turns teal and carries The Way's W
+officeM.material.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  {float lum=dot(diffuseColor.rgb,vec3(.3,.59,.11));float warm=clamp((diffuseColor.r-diffuseColor.b)*2.2,0.,1.)*smoothstep(.1,.4,lum);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.75,.56)*lum*2.3,warm);}`);};
 const offW=logo.clone(true);offW.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.emissive=new THREE.Color(C.teal);o.material.emissiveIntensity=.7;o.position.set(0,0,0);o.scale.setScalar(1);o.rotation.set(0,0,0);}});
-const OWS=380/11;offW.scale.setScalar(OWS);offW.position.copy(PO).add(new THREE.Vector3(-264,50,40));offW.rotation.set(0,0,0);offW.visible=false;cityScene.add(offW);
-cityScene.add(new THREE.AmbientLight(0xffffff,.5));{const l=new THREE.PointLight(C.teal,6e5,900,2);l.position.copy(offW.position).add(new THREE.Vector3(0,120,260));cityScene.add(l);}
-// clouds sit between the first two camera positions
-{const Da=fitD(AERH*.9),cc=PA.clone().add(new THREE.Vector3(0,0,Da+700)),c0=PA.clone().add(new THREE.Vector3(0,820,Da+1000));clouds.forEach((c,i)=>{if(i%3==0){c.position.set(c0.x+(Math.random()-.5)*500,c0.y+(Math.random()-.5)*260,c0.z-Math.random()*700);return;}const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*1300;c.position.set(cc.x+Math.cos(a)*r,PA.y+520+Math.random()*560,cc.z+Math.sin(a)*r*.8);});}
-// camera keys: above the clouds, through them, face Riyadh, push to the Kingdom Centre, into its arch, into the office
-const CK=(()=>{const V=(b,x,y,z)=>b.clone().add(new THREE.Vector3(x,y,z)),Da=fitD(AERH*.9),Dk=fitD(KIH*.9),Do=fitD(OFH*.9);
-  return[[0,V(PA,0,820,Da+1000),V(PA,0,300,0)],[.2,V(PA,0,430,Da+380),V(PA,0,140,0)],[.34,V(PA,0,0,Da),V(PA,0,0,0)],[.42,V(PA,12,30,Da-140),V(PA,40,120,0)],
-    [.58,V(PK,0,0,Dk),V(PK,0,0,0)],[.68,V(PK,4,110,Dk-240),V(PK,8,200,0)],[.82,V(PO,0,0,Do),V(PO,0,0,0)],[1,V(PO,-70,15,Do-150),V(PO,-150,30,0)]];})();
-const CPOS=new THREE.CatmullRomCurve3(CK.map(k=>k[1]),false,'centripetal'),CLOOK=new THREE.CatmullRomCurve3(CK.map(k=>k[2]),false,'centripetal');
-function keyT(u){for(let i=0;i<CK.length-1;i++){const a=CK[i][0],b=CK[i+1][0];if(u<=b){const s=(u-a)/(b-a),e=s*s*(3-2*s);return(i+(.35*s+.65*e))/(CK.length-1);}}return 1;}
-const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+{const tx=Math.tan(OF.hfov*D2R/2),ty=tx/OF.aspect,d=new THREE.Vector3((.324*2-1)*tx,(1-.40*2)*ty,-1).normalize();offW.position.copy(d.multiplyScalar(10.3));}
+const OWS=.3;offW.scale.setScalar(OWS);offW.visible=false;officeG.add(offW);
+officeG.add(new THREE.AmbientLight(0xffffff,.6));{const l=new THREE.PointLight(C.teal,30,20,2);l.position.copy(offW.position).add(new THREE.Vector3(0,1.5,3));officeG.add(l);}
+// camera moves, in each stage's own space: [u, position, look target, field of view]
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z),lookA=rot(V3(0,0,-1),AE.pitch).multiplyScalar(1500);
+const STG=[
+  {g:aerialG,m:aerialM,a:0,b:.48,fov:38,keys:[[0,V3(0,60,90),lookA.clone().add(V3(0,-30,0))],[.5,V3(0,30,-80),lookA.clone().add(V3(40,-90,0))],[1,V3(40,-60,-380),lookA.clone().add(V3(110,-200,0))]]},
+  {g:streetG,m:streetM,a:.5,b:.76,fov:mobile?55:28,keys:[[0,V3(0,1.6,8),V3(0,40,-190)],[.6,V3(0,2.2,-22),V3(0,95,-190)],[1,V3(0,3,-40),V3(0,150,-185)]]},
+  {g:officeG,m:officeM,a:.78,b:1,fov:40,keys:[[0,V3(0,.2,1.6),V3(0,0,-10)],[1,V3(-1.4,.25,-3.2),offW.position.clone().add(V3(0,-.4,0))]]}];
+function stageCam(st,s,out){const k=st.keys;let i=0;while(i<k.length-2&&s>k[i+1][0])i++;const a=k[i],b=k[i+1],t=ss(a[0],b[0],s)*.7+Math.min(1,Math.max(0,(s-a[0])/(b[0]-a[0])))*.3;
+  out.position.lerpVectors(a[1],b[1],t).add(st.g.position);_cl.lerpVectors(a[2],b[2],t).add(st.g.position);out.lookAt(_cl);}
 let inCity=false,rCut=2,rOffice=3;const _cl=new THREE.Vector3();
 const ccap=document.getElementById('cityCap'),ccap2=document.getElementById('cityCap2');
 function cityFrame(rr,dt,T){const u=Math.min(1,Math.max(0,(rr-rCut)/Math.max(.001,rOffice-rCut)));const now=rr>=rCut;
-  if(now!==inCity){inCity=now;RP.scene=now?cityScene:scene;(now?cityScene:scene).add(sky);gals.forEach(g=>g.visible=!now);sky.traverse(o=>{if(o.userData.breath)o.visible=!now;});camera.far=now?6000:600;}
-  film.uniforms.uMist.value=rr<rCut?ss(rCut-.02,rCut,rr):1-ss(.2,.36,u);film.uniforms.uFly.value=rr*900;film.uniforms.uDown.value=now?-u*60:0;
-
-  if(ccap)ccap.style.opacity=now?ss(.3,.36,u)*(1-ss(.44,.5,u)):0;
-  if(ccap2)ccap2.style.opacity=now?ss(.6,.64,u)*(1-ss(.7,.74,u)):0;
+  if(now!==inCity){inCity=now;RP.scene=now?cityScene:scene;(now?cityScene:scene).add(sky);gals.forEach(g=>g.visible=!now);sky.traverse(o=>{if(o.userData.breath)o.visible=!now;});camera.far=now?9000:600;}
+  film.uniforms.uMist.value=rr<rCut?ss(rCut-.02,rCut,rr):1-ss(.1,.26,u);film.uniforms.uFly.value=rr*900;film.uniforms.uDown.value=now?-u*70:0;film.uniforms.uDip.value=0;
+  if(ccap)ccap.style.opacity=now?ss(.24,.3,u)*(1-ss(.42,.47,u)):0;
+  if(ccap2)ccap2.style.opacity=now?ss(.56,.6,u)*(1-ss(.7,.74,u)):0;
   if(!now)return;
-  const kt=keyT(u);CPOS.getPoint(kt,camera.position);CLOOK.getPoint(kt,_cl);camera.lookAt(_cl);
-  camera.fov=PH_FOV;camera.updateProjectionMatrix();sky.position.copy(camera.position);cityDome.position.copy(camera.position);
-  aerial.material.uniforms.uP.value=ss(.1,.32,u);aerial.material.uniforms.uQ.value=ss(.44,.6,u);aerial.visible=u<.62;
-  kingdom.material.uniforms.uP.value=ss(.46,.6,u);kingdom.material.uniforms.uQ.value=ss(.7,.82,u);kingdom.visible=u>.44&&u<.84;
-  office.material.uniforms.uP.value=ss(.72,.86,u);office.visible=u>.7;
-  const wk=ss(.84,.94,u);offW.visible=wk>0;offW.scale.setScalar(OWS*(.6+.4*wk));offW.rotation.y=(1-wk)*1.2+Math.sin(T*.5)*.06;
-  offW.traverse(o=>{if(o.isMesh){o.material.transparent=wk<1;o.material.opacity=wk;}});
-}
+  let si=0;STG.forEach((s,i)=>{if(u>=s.a)si=i;});const st=STG[si],s=Math.min(1,Math.max(0,(u-st.a)/(st.b-st.a)));
+  STG.forEach((x,i)=>x.g.visible=i===si);stageCam(st,s,camera);camera.fov=st.fov;camera.updateProjectionMatrix();
+  // a quick dark whip between stages hides each cut, with motion blur
+  const dip=Math.max(si>0?1-ss(st.a,st.a+.025,u):0,si<STG.length-1?ss(st.b-.025,st.b,u)*(STG[si+1].a>st.b?1:1):0,si<STG.length-1&&u>st.b?1:0);
+  film.uniforms.uDip.value=dip;film.uniforms.uAmt.value=Math.max(film.uniforms.uAmt.value,dip*1.3);
+  sky.position.copy(camera.position);cityDome.position.copy(camera.position);
+  const wk=ss(.86,.95,u);offW.visible=wk>0;offW.scale.setScalar(OWS*(.6+.4*wk));offW.rotation.y=(1-wk)*1.2+Math.sin(T*.5)*.06;
+  offW.traverse(o=>{if(o.isMesh){o.material.transparent=wk<1;o.material.opacity=wk;}});}
 
 /* ---------- colour per section, like the profile's divisions ---------- */
 const SECCOL={story:C.mag,face:C.teal,stairs:C.vio,brain:C.mag,identity:C.teal,growth:C.mag,experience:C.org,visual:C.vio,domination:C.gold,pillars:C.teal,lion:C.org,orbit:C.blue,finale:C.teal};
