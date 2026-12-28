@@ -926,6 +926,16 @@ const cityDome=new THREE.Mesh(new THREE.SphereGeometry(4200,48,24),new THREE.Sha
   fragmentShader:`varying vec3 vD;void main(){float y=vD.y;vec3 top=vec3(.012,.012,.035),mid=vec3(.06,.03,.08),hor=vec3(.42,.16,.2);
     vec3 c=mix(hor,mid,smoothstep(-.02,.12,y));c=mix(c,top,smoothstep(.12,.6,y));c+=vec3(.25,.12,.06)*exp(-abs(y)*28.);gl_FragColor=vec4(c,1.);}`}));
 cityDome.renderOrder=-2;cityScene.add(cityDome);
+// a deck of night clouds the camera falls through before Riyadh opens up below
+const CLOUDTX=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,r=Math.pow(Math.random(),.6)*80,px=128+Math.cos(a)*r*1.25,py=136+Math.sin(a)*r*.6,R=26+Math.random()*44;
+    const g=x.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,'rgba(255,255,255,.34)');g.addColorStop(.6,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,Math.PI*2);x.fill();}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+const clouds=[];
+{const N=mobile?120:240,top=new THREE.Color(0x8d94b8),bot=new THREE.Color(0x4a2f45);
+  for(let i=0;i<N;i++){const y=640+Math.random()*420,k=(y-640)/420;const m=new THREE.SpriteMaterial({map:CLOUDTX,color:bot.clone().lerp(top,k),transparent:true,opacity:.42+Math.random()*.3,depthWrite:false,fog:false});
+    const sp=new THREE.Sprite(m);const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*1900;sp.position.set(500+Math.cos(a)*r,y,1400+Math.sin(a)*r*1.1);
+    const sz=260+Math.random()*420;sp.scale.set(sz*1.6,sz,1);sp.material.rotation=(Math.random()-.5)*.4;sp.userData.o=sp.material.opacity;sp.userData.dx=(Math.random()-.5)*6;cityScene.add(sp);clouds.push(sp);}}
 // ground: dark desert with Riyadh's street grid glowing orange
 const cityGround=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000).rotateX(-Math.PI/2),new THREE.ShaderMaterial({uniforms:CU,
   vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -1000,8 +1010,8 @@ const HQ={W:64,D:44,LH:18};
   cityScene.add(new THREE.AmbientLight(0xffffff,.35));
   [[0,15,0,C.teal,900],[-20,6,-10,C.vio,500],[20,6,-10,C.mag,420],[0,9,14,0xffffff,500]].forEach(([x,y,z,c,i])=>{const l=new THREE.PointLight(c,i,70,2);l.position.copy(HP).add(new THREE.Vector3(x,y,z));cityScene.add(l);});}
 // camera keyframes: high aerial, line up with the Kingdom Centre arch, fly through, bank to The Way HQ, through the glass, stop at the W wall
-const CPOS=new THREE.CatmullRomCurve3([[900,950,2300],[350,560,1100],[-190,330,280],[-260,258,70],[-260,255,-300],[-228,232,-480],[40,70,-560],[78,9.5,-700],[80,8.6,-748],[80,8.2,-757]].map(a=>new THREE.Vector3(...a)),false,'centripetal');
-const CLOOK=new THREE.CatmullRomCurve3([[-150,150,-400],[-260,240,-300],[-260,262,-300],[-260,257,-400],[-250,248,-560],[60,90,-760],[80,20,-770],[80,9,-780],[80,9.4,-782],[80,9.6,-782]].map(a=>new THREE.Vector3(...a)),false,'centripetal');
+const CPOS=new THREE.CatmullRomCurve3([[760,1400,2350],[560,880,1650],[300,520,1050],[-190,330,280],[-260,258,70],[-260,255,-300],[-228,232,-480],[40,70,-560],[78,9.5,-700],[80,8.6,-748],[80,8.2,-757]].map(a=>new THREE.Vector3(...a)),false,'centripetal');
+const CLOOK=new THREE.CatmullRomCurve3([[420,700,1100],[-120,300,-200],[-260,240,-300],[-260,262,-300],[-260,257,-400],[-250,248,-560],[60,90,-760],[80,20,-770],[80,9,-780],[80,9.4,-782],[80,9.6,-782]].map(a=>new THREE.Vector3(...a)),false,'centripetal');
 let inCity=false,cityRoll=0,rCut=2,rOffice=3;const _cl=new THREE.Vector3(),_ct=new THREE.Vector3();
 const ccap=document.getElementById('cityCap'),ccap2=document.getElementById('cityCap2');
 function cityFrame(rr,dt,T){const u=Math.min(1,Math.max(0,(rr-rCut)/Math.max(.001,rOffice-rCut)));const now=rr>=rCut;
@@ -1014,7 +1024,8 @@ function cityFrame(rr,dt,T){const u=Math.min(1,Math.max(0,(rr-rCut)/Math.max(.00
   CPOS.getPoint(uu,camera.position);CLOOK.getPoint(uu,_cl);camera.lookAt(_cl);
   CPOS.getPoint(Math.min(1,uu+.01),_ct);const yaw=(_ct.x-camera.position.x)*.002;cityRoll+=(Math.max(-.08,Math.min(.08,-yaw))-cityRoll)*Math.min(1,dt*2);camera.rotateZ(cityRoll*(1-u));
   camera.fov=55+Math.max(0,(u-.82)/.18)*9;camera.updateProjectionMatrix();sky.position.copy(camera.position);cityDome.position.copy(camera.position);
-  if(HQ.wall)HQ.wall.rotation.y=Math.sin(T*.5)*.12;}
+  if(HQ.wall)HQ.wall.rotation.y=Math.sin(T*.5)*.12;
+  for(const c of clouds){c.position.x+=c.userData.dx*dt;const d=c.position.distanceTo(camera.position);c.material.opacity=c.userData.o*Math.min(1,Math.max(0,(d-25)/160));}}
 
 /* ---------- colour per section, like the profile's divisions ---------- */
 const SECCOL={story:C.mag,face:C.teal,stairs:C.vio,brain:C.mag,identity:C.teal,growth:C.mag,experience:C.org,visual:C.vio,domination:C.gold,pillars:C.teal,lion:C.org,orbit:C.blue,finale:C.teal};
