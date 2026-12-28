@@ -672,38 +672,66 @@ function card(f,{w=1,glowC=C.teal}={}){
   const fr=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({color:glowC,alphaMap:EDGE,transparent:true,opacity:.95,toneMapped:false,side:THREE.DoubleSide}));fr.scale.set(1.08,1.065,1);fr.position.z=-.01;m.add(fr);
   const halo=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({color:glowC,map:HALO,transparent:true,opacity:.32,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));halo.scale.set(1.9,1.7,1);halo.position.z=-.06;m.add(halo);
   m.scale.setScalar(w);m.userData.ph=Math.random()*6.28;floaters.push(m);return m;}
-// premotio-style showcase: a swirl of work that locks into a rolodex ring, then lays out as a tilted wall, all driven by scroll.
+// premotio-style showcases: every section moves its work in a different way, all driven by scroll.
 // Cards bend a little and split their colours while they move, like a camera on a fast pan.
 const MG=new THREE.PlaneGeometry(1,1.3,16,1);
 const MV=`uniform float uBend;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;p.z+=uBend*(p.x*p.x-.25);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
-const MF=`uniform sampler2D map,uRnd;uniform vec2 uRep,uOff,uCA;uniform float uO,uB;varying vec2 vUv;void main(){float a=texture2D(uRnd,vUv).r;if(a<.5)discard;vec2 t=vUv*uRep+uOff;
-  vec3 c=vec3(texture2D(map,t+uCA).r,texture2D(map,t).g,texture2D(map,t-uCA).b);c*=uB;gl_FragColor=vec4(c,uO);}`;
-function cardM(f){const u={map:{value:null},uRnd:{value:RND},uRep:{value:new THREE.Vector2(1,1)},uOff:{value:new THREE.Vector2()},uCA:{value:new THREE.Vector2()},uO:{value:1},uB:{value:1},uBend:{value:0}};
+const MF=`uniform sampler2D map,uRnd;uniform vec2 uRep,uOff,uCA;uniform float uO,uB,uHas;varying vec2 vUv;void main(){float a=texture2D(uRnd,vUv).r;if(a<.5||uO<.01)discard;vec2 t=vUv*uRep+uOff;
+  vec3 c=vec3(texture2D(map,t+uCA).r,texture2D(map,t).g,texture2D(map,t-uCA).b)*uHas+vec3(.08)*(1.-uHas);c*=uB;gl_FragColor=vec4(c,uO);}`;
+const TEX={};
+function tex(f,cb){let e=TEX[f];if(!e){e=TEX[f]={t:null,w:[]};TL.load('img/work/'+f+'.webp',tx=>{tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;e.t=tx;e.w.forEach(fn=>fn(tx));e.w=[]});}if(e.t)cb(e.t);else e.w.push(cb);}
+function cardM(f){const u={map:{value:null},uRnd:{value:RND},uRep:{value:new THREE.Vector2(1,1)},uOff:{value:new THREE.Vector2()},uCA:{value:new THREE.Vector2()},uO:{value:1},uB:{value:1},uBend:{value:0},uHas:{value:0}};
   const m=new THREE.Mesh(MG,new THREE.ShaderMaterial({uniforms:u,vertexShader:MV,fragmentShader:MF,transparent:true,side:THREE.DoubleSide}));
-  TL.load('img/work/'+f+'.webp',tx=>{tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;const r=tx.image.width/tx.image.height,a=1/1.3;if(r>a){u.uRep.value.set(a/r,1);u.uOff.value.set((1-a/r)/2,0)}else{u.uRep.value.set(1,r/a);u.uOff.value.set(0,(1-r/a)/2)}u.map.value=tx;});
+  tex(f,tx=>{const r=tx.image.width/tx.image.height,a=1/1.3;if(r>a){u.uRep.value.set(a/r,1);u.uOff.value.set((1-a/r)/2,0)}else{u.uRep.value.set(1,r/a);u.uOff.value.set(0,(1-r/a)/2)}u.map.value=tx;u.uHas.value=1;});
   m.userData.prev=new THREE.Vector3();m.userData.v=0;return m;}
-function flow(g,list,{w=1}={}){const pool=[...list];while(pool.length<24)pool.push(list[pool.length%list.length]);
-  const cards=pool.slice(0,24).map((f,i)=>{const m=cardM(f);m.scale.setScalar(w*.78);m.userData.i=i;g.add(m);return m});
-  g.userData.flow={cards,n:cards.length,w};g.userData.face=true;g.userData.wob=.04;}
-const sm=t=>t*t*(3-2*t),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const FXN={vortex:24,rings:22,marquee:20,carousel:16,roll:14,distort:24,trails:20,fields:18,fan:12,ring07:18};
+function fx(g,list,type,{w=1}={}){let n=FXN[type];if(mobile)n=Math.max(8,Math.round(n*.65));
+  const cards=[...Array(n)].map((_,i)=>{const m=cardM(list[(type=='trails'?(i/4|0):i)%list.length]);m.scale.setScalar(w*.78);m.userData.i=i;m.userData.r=Math.random();g.add(m);return m});
+  g.userData.flow={cards,n,w,type};g.userData.face=true;g.userData.wob=.04;}
+const sm=t=>t*t*(3-2*t),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),wrap=(x,m)=>((x%m)+m)%m;
 const _e=new THREE.Euler(),_q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_p=new THREE.Vector3(),_p2=new THREE.Vector3(),_w=new THREE.Vector3();
-const QT=new THREE.Quaternion().setFromEuler(new THREE.Euler(.38,0,0)),QG=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.75,.35,.55));
-const _hp=new THREE.Vector3(),_qx=new THREE.Quaternion(),_ax=new THREE.Vector3(1,0,0);
+const QT=new THREE.Quaternion().setFromEuler(new THREE.Euler(.38,0,0)),QG=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.75,.35,.55)),
+  QM=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.3,.45,.12)),QR7=new THREE.Quaternion().setFromEuler(new THREE.Euler(1.05,.2,.45));
+const _qx=new THREE.Quaternion(),_ax=new THREE.Vector3(1,0,0);
 function form(k,i,n,T,P,Q,u=1){ // 0 tornado, 1 rolodex ring, 2 carpet (u = how far it has unrolled)
   if(k==0){const h=i/n,a=h*15+T*1.7,r=.35+h*2.5,y=(h-.5)*4.6+Math.sin(T*1.3+i)*.08;P.set(Math.cos(a)*r,y,Math.sin(a)*r);
     _e.set(.35+Math.sin(T*2+i)*.25,-a,.5+h*.4);Q.setFromEuler(_e);}
   else if(k==1){const a=i/n*Math.PI*2+T*.18,R=2.3;P.set(Math.cos(a)*R,0,Math.sin(a)*R).applyQuaternion(QT);_e.set(0,-a,0);Q.setFromEuler(_e).premultiply(QT);}
   else{const cols=6,rows=Math.ceil(n/cols),c=i%cols,r=i/cols|0,H=.66,x=(c-(cols-1)/2)*1.02,top=(rows/2-r)*1.32;
-    const rp=cl(u*(rows+.6)-r-c*.08),th=(1-sm(rp))*Math.PI;   // each row swings down from its top edge, one after another
+    const rp=cl(u*(rows+.6)-r-c*.08),th=(1-sm(rp))*Math.PI;
     P.set(x+Math.sin(T*.5+c)*.02,top-H*Math.cos(th),H*Math.sin(th)).applyQuaternion(QG);_qx.setFromAxisAngle(_ax,-th);Q.copy(QG).multiply(_qx);}}
-function flowTick(g,T,t){const F=g.userData.flow,n=F.n,d=t-(g.userData.t??0);if(Math.abs(d)>.12)return;
-  const p=cl((d+.055)/.11);
-  F.cards.forEach((c,i)=>{const st=(i%7)/7*.2,q=cl((p-st*.4)/(1-.2*.4));let k0,k1,b,uu=1;
+const LAY={
+  vortex(c,i,n,T,p,o){const st=(i%7)/7*.2,q=cl((p-st*.4)/(1-.2*.4));let k0,k1,b,uu=1;
     if(q<.45){k0=0;k1=1;b=sm(cl((q-.12)/.3))}else{k0=1;k1=2;b=sm(cl((q-.5)/.12));uu=cl((q-.58)/.4)}
-    form(k0,i,n,T,_p,_q,uu);form(k1,i,n,T,_p2,_q2,uu);c.position.copy(_p).lerp(_p2,b);c.quaternion.copy(_q).slerp(_q2,b);
-    c.getWorldPosition(_w);const u=c.userData,v=_w.distanceTo(u.prev)/Math.max(1/120,_dt);u.prev.copy(_w);u.v+=(v-u.v)*.25;
+    form(k0,i,n,T,_p,_q,uu);form(k1,i,n,T,_p2,_q2,uu);c.position.copy(_p).lerp(_p2,b);c.quaternion.copy(_q).slerp(_q2,b);},
+  rings(c,i,n,T,p,o){const n1=Math.round(n*.42),inner=i<n1,k=inner?i:i-n1,m=inner?n1:n-n1,R=inner?1.25:2.45,dir=inner?1:-1;
+    const a=k/m*Math.PI*2+dir*(T*.22+p*2.2);const open=sm(cl(p*2.2));c.position.set(Math.cos(a)*R*open,Math.sin(a)*R*open,(inner?.3:0)+(1-open)*-1.5);
+    _e.set(0,0,a-Math.PI/2);c.quaternion.setFromEuler(_e);o.s=inner?.8:1;},
+  marquee(c,i,n,T,p,o){const lanes=4,l=i%lanes,k=i/lanes|0,m=Math.ceil(n/lanes),H=1.38,dir=l%2?1:-1;
+    const y=wrap(k*H+dir*(T*.35+p*4.5)+l*.6,m*H)-m*H/2;c.position.set((l-(lanes-1)/2)*1.08,y,0).applyQuaternion(QM);c.quaternion.copy(QM);o.f=cl((m*H/2-Math.abs(y))/.9);},
+  carousel(c,i,n,T,p,o){const a=i/n*Math.PI*2+T*.2+p*3.2,R=3.1;c.position.set(Math.sin(a)*R,Math.sin(a*2+T)*.06,Math.cos(a)*R-R*.35).applyQuaternion(QT.clone().slerp(new THREE.Quaternion(),.75));
+    _e.set(.08,a,0);c.quaternion.setFromEuler(_e);o.d=Math.cos(a);},
+  roll(c,i,n,T,p,o){const cols=2,col=i%cols,j=i/cols|0,m=Math.ceil(n/cols),R=1.75,a=j/m*Math.PI*2+T*.3+p*4.5+col*Math.PI/m;
+    c.position.set((col-.5)*1.06,Math.sin(a)*R,Math.cos(a)*R-R);_e.set(-a,0,0);c.quaternion.setFromEuler(_e);o.d=Math.cos(a);},
+  distort(c,i,n,T,p,o){const cols=6,col=i%cols,r=i/cols|0,rows=Math.ceil(n/cols),H=1.36,x=(col-(cols-1)/2)*1.04,y=wrap(r*H+T*.3*(col%2?1:-1)+p*3,rows*H)-rows*H/2;
+    const k=.13;c.position.set(x,y,1.1-k*(x*x+y*y)*1.6);_e.set(y*k*1.6,-x*k*1.6,0);c.quaternion.setFromEuler(_e);o.f=cl((rows*H/2-Math.abs(y))/.8);},
+  trails(c,i,n,T,p,o){const lead=i/4|0,e=i%4,leads=Math.ceil(n/4),s=wrap(lead/leads+T*.07+p*.9-e*.022,1);
+    const a=s*Math.PI*2;c.position.set(Math.cos(a)*2.3,Math.sin(a*2)*.9,Math.sin(a)*1.1-.4-e*.05);_e.set(0,-Math.cos(a)*.6,Math.sin(a)*.35);c.quaternion.setFromEuler(_e);o.f=[1,.45,.22,.1][e];o.s=1-e*.04;},
+  fields(c,i,n,T,p,o){const r=c.userData.r,z=wrap(r+T*.06+p*.9,1)*16-13,ang=r*40,rad=1.2+((r*7.3)%1)*3.4;
+    c.position.set(Math.cos(ang)*rad,Math.sin(ang)*rad*.65,z);_e.set(Math.sin(r*9+T*.4)*.25,Math.cos(r*5+T*.3)*.35,(r-.5)*.5);c.quaternion.setFromEuler(_e);o.f=cl((z+13)/3)*cl((2.5-z)/2);o.s=.85;},
+  fan(c,i,n,T,p,o){const spread=.06+.12*sm(cl(p*1.8))+Math.sin(T*.8)*.015,rz=(i-(n-1)/2)*spread,L=.95;
+    c.position.set(-Math.sin(rz)*L,-L+Math.cos(rz)*L-.2,i*.012);_e.set(0,Math.sin(T*.5+i)*.05,rz);c.quaternion.setFromEuler(_e);},
+  ring07(c,i,n,T,p,o){const a=i/n*Math.PI*2+T*.25+p*2.6,R=2.5;c.position.set(Math.cos(a)*R,0,Math.sin(a)*R).applyQuaternion(QR7);
+    _e.set(0,-a+Math.PI/2,0);c.quaternion.setFromEuler(_e).premultiply(QR7);o.s=.82;}
+};
+const _o={};
+function flowTick(g,T,t){const F=g.userData.flow,n=F.n,d=t-(g.userData.t??0);if(Math.abs(d)>.12)return;
+  const p=cl((d+.055)/.11),L=LAY[F.type];
+  F.cards.forEach((c,i)=>{_o.f=1;_o.s=1;_o.d=null;L(c,i,n,T,p,_o);c.scale.setScalar(F.w*.78*_o.s);
+    c.getWorldPosition(_w);const u=c.userData,v=_w.distanceTo(u.prev)/Math.max(1/120,_dt);u.prev.copy(_w);u.v+=(Math.min(v,60)-u.v)*.25;
     const m=c.material.uniforms,ca=cl(u.v*.0009,0,.018);m.uCA.value.set(ca,ca*.35);m.uBend.value=cl(u.v*.012,0,.28)*(i%2?1:-1);
-    const depth=c.position.z;m.uB.value=cl(.62+depth*.12,.35,1.05);m.uO.value=1;c.renderOrder=Math.round(depth*10)+50;});}
+    const depth=_o.d!=null?_o.d:c.position.z*.4;m.uB.value=cl(.62+depth*.3,.3,1.05);m.uO.value=_o.f;c.renderOrder=Math.round(c.position.z*10)+50;});}
+
 
 const put=(m,x,y,z,ry=0,rz=0)=>{m.position.set(x,y,z);m.rotation.set(0,ry,rz);m.userData.y0=y;m.userData.home=m.position.clone();m.userData.r0=m.rotation.clone();
   m.userData.off=new THREE.Vector3((Math.random()-.5)*5+Math.sign(x||Math.random()-.5)*2,(Math.random()-.5)*3.5,-3-Math.random()*4);m.userData.spin=(Math.random()-.5)*2.4;m.userData.st=Math.random()*.35;m.userData.e=1;return m};
@@ -718,18 +746,18 @@ function art(url,h=2.4,op=1){const mat=new THREE.MeshBasicMaterial({transparent:
   TL.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true;m.scale.set(h*t.image.width/t.image.height,h,1)});return m;}
 const heroArt=art('img/pf/splash.jpg',14,.95);heroArt.position.set(0,4.4,-16);scene.add(heroArt);
 
-mk('story',g=>flow(g,[...WK.id,...WK.booth,...WK.social,...WK.food,...WK.jewel.slice(0,4)],{w:1}));
+mk('story',g=>fx(g,[...WK.id,...WK.booth,...WK.social,...WK.food,...WK.jewel.slice(0,4)],'vortex'));
 mk('face',g=>{g.add(put(art('img/pf/face.jpg',3.3),0,0,-.3));g.userData.face=true;g.userData.k=mobile?1.5:1.6;});
-mk('stairs',g=>{[WK.id[4],WK.social[2],WK.booth[2],WK.jewel[4]].forEach((f,i)=>g.add(put(card(f,{w:.95,glowC:[C.teal,C.mag,C.org,C.gold][i]}),-1.65+i*1.1,-1.3+i*.75,-i*.25,0,0)));g.userData.face=true;});
-mk('brain',g=>{g.add(put(art('img/pf/brain.jpg',2.9),0,.15,-.4));[WK.jewel[1],WK.social[0],WK.food[2],WK.booth[1],WK.id[2],WK.mock[3]].forEach((f,i)=>{const a=i/6*Math.PI*2+.5;g.add(put(card(f,{w:.48,glowC:[C.teal,C.mag,C.org,C.gold,C.vio,C.blue][i]}),Math.cos(a)*2.55,Math.sin(a)*1.75,.2))});g.userData.face=true;});
-mk('identity',g=>flow(g,[...WK.id,...WK.mock,...WK.social,...WK.id,...WK.mock],{w:1}));
-mk('growth',g=>{WK.social.slice(0,4).forEach((f,i)=>g.add(put(card(f,{w:.92+i*.06,glowC:C.mag}),(i-1.5)*1.05,-.9+i*.45,i*.05,0,0)));g.userData.face=true;});
-mk('experience',g=>ring(g,WK.booth,{r:2.2,w:1,glowC:C.org}));
-mk('visual',g=>flow(g,[...WK.food,...WK.jewel,...WK.food,...WK.booth],{w:1}));
-mk('domination',g=>{[[0,1.05],[-1.05,-.35],[1.05,-.35],[-2.1,-1.75],[0,-1.75],[2.1,-1.75]].forEach(([x,y],i)=>g.add(put(card([WK.mock[1],WK.mock[3],WK.mock[4],WK.id[2],WK.social[4],WK.booth[3]][i],{w:.9,glowC:C.gold}),x,y+.4,-Math.abs(x)*.12)));g.userData.face=true;});
-mk('pillars',g=>{g.add(put(art('img/pf/splash2.jpg',3.4,.8),0,.1,-.8));[WK.food[2],WK.social[5],WK.id[0]].forEach((f,i)=>g.add(put(card(f,{w:1.15,glowC:[C.teal,C.mag,C.org][i]}),(i-1)*1.35,(i-1)*-.12+(i==1?.25:0),i==1?.3:0,(i-1)*-.15)));g.userData.face=true;});
+mk('stairs',g=>fx(g,[WK.id[4],WK.social[2],WK.booth[2],WK.jewel[4],WK.food[0]],'trails'));
+mk('brain',g=>{g.add(put(art('img/pf/brain.jpg',2.9),0,.15,-.4));fx(g,[...WK.jewel,...WK.social,...WK.food],'fields',{w:.8});});
+mk('identity',g=>fx(g,[...WK.id,...WK.mock,...WK.social],'rings'));
+mk('growth',g=>fx(g,[...WK.social,...WK.food,...WK.mock],'marquee'));
+mk('experience',g=>fx(g,[...WK.booth,...WK.id,...WK.booth],'carousel'));
+mk('visual',g=>fx(g,[...WK.food,...WK.jewel],'roll'));
+mk('domination',g=>fx(g,[...WK.mock,...WK.id,...WK.social,...WK.booth,...WK.jewel],'distort',{w:.9}));
+mk('pillars',g=>{g.add(put(art('img/pf/splash2.jpg',3.4,.8),0,.1,-.8));fx(g,[WK.food[2],WK.social[5],WK.id[0],WK.booth[1],WK.jewel[3],WK.mock[2]],'fan',{w:1.1});});
 mk('lion',g=>{g.add(put(art('img/pf/lion.jpg',3.4),0,0,-.3));g.userData.face=true;g.userData.k=mobile?1.5:1.6;});
-mk('orbit',g=>{const hub=new THREE.Mesh(new THREE.SphereGeometry(.45,40,40),glossy(C.teal,{metalness:.4}));g.add(hub);const o=new THREE.Group();[WK.food[0],WK.mock[0],WK.booth[4],WK.social[3],WK.id[1],WK.jewel[2]].forEach((f,i)=>{const a=i/6*Math.PI*2;const m=put(card(f,{w:.7,glowC:[C.teal,C.mag,C.org,C.gold,C.vio,C.teal][i]}),Math.sin(a)*2,Math.sin(a*2)*.25,Math.cos(a)*2,a);o.add(m)});g.add(o);g.userData.spin=.25;g.rotation.x=.15;});
+mk('orbit',g=>fx(g,[...WK.food,...WK.mock,...WK.booth,...WK.social,...WK.id],'ring07'));
 mk('finale',g=>{const l=logo.clone();l.scale.setScalar(.4);l.position.set(0,1.2,-3);g.add(l);
   const step=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.12,80),glossy(0x1a1a1e,{metalness:.5}));step.position.y=-1.5;g.add(step);
   const halo=new THREE.Mesh(new THREE.TorusGeometry(2.25,.05,10,160),glow(C.mint));halo.rotation.x=Math.PI/2;halo.position.y=-1.43;g.add(halo);g.userData.spin=.2;});
