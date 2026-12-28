@@ -789,7 +789,7 @@ function ring(g,list,{r=2.1,w=.95,tilt=.12,glowC=C.teal}={}){const n=list.length
 function art(url,h=2.4,op=1){const mat=new THREE.MeshBasicMaterial({transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,color:0xd8d8d8,side:THREE.DoubleSide});
   const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);m.scale.set(h*.75,h,1);
   TL.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true;m.scale.set(h*t.image.width/t.image.height,h,1)});return m;}
-const heroArt=art('img/pf/splash.jpg',14,.95);heroArt.position.set(0,4.4,-16);scene.add(heroArt);
+const heroArt=art('img/pf/splash-now.jpg',14,.95);heroArt.position.set(0,4.4,-16);scene.add(heroArt);
 
 mk('story',g=>fx(g,[...WK.id,...WK.booth,...WK.social,...WK.food,...WK.jewel.slice(0,4)],'vortex'));
 mk('face',g=>{g.add(put(art('img/pf/face.jpg',3.3),0,0,-.3));g.userData.face=true;g.userData.k=mobile?1.5:1.6;});
