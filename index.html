@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Way — A 3D journey into brand growth</title>
+<title>The Way — We don't follow trends. We create them.</title>
+<meta name="claude:search" content="A dark, scroll-driven 3D website preview for The Way, a marketing agency. You scroll along a glowing road past floating cards of real work, colour-splash artwork and panels for the method, neuromarketing, divisions, results and client logos. Similar to an immersive agency landing page.">
 <meta name="description" content="The Way engineers brand behavior, builds emotional connections, and drives real growth through data, creativity, and neuromarketing science.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#06100E;--txt:#ECF6F2;--mut:#8EA7A1;--line:rgba(190,240,228,.14);
@@ -139,6 +140,127 @@ footer li{list-style:none;margin:7px 0;font-weight:500}
 @media(max-width:900px) and (max-height:780px){#top .eyebrow{display:none}#top .q{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.hint i{animation:none}}
 </style>
+<style>
+/* ===== The Way profile look: black + light grey, solid accent words, bold uppercase type ===== */
+:root{
+  --ink:#0E0E10;--txt:#F4F3F1;--mut:#A3A2A8;--line:rgba(255,255,255,.12);
+  --teal:#3CC08F;--teal2:#1E8F66;--mint:#3CC08F;--vio:#8E3BD8;--mag:#EC1F5E;--org:#F26522;--gold:#F7B521;--blue:#3E6DF0;--lt:#E9E7E4;
+  --grad:linear-gradient(100deg,#3CC08F,#3E6DF0 30%,#8E3BD8 55%,#EC1F5E 78%,#F26522);
+  --fd:"Archivo",system-ui,sans-serif;--fb:"Archivo",system-ui,sans-serif;--fm:"Archivo",system-ui,sans-serif;
+}
+body{font-size:16px}
+.g{color:var(--teal)}.p{color:var(--mag)}.o{color:var(--org)}.v{color:var(--vio)}.y{color:var(--gold)}.w{color:#fff}
+.c-g{--ac:var(--teal)}.c-p{--ac:var(--mag)}.c-o{--ac:var(--org)}.c-v{--ac:var(--vio)}.c-y{--ac:var(--gold)}
+.vignette{background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(5,5,6,.8))}
+#loader .lw{font-weight:900;text-transform:uppercase}
+#loader .mono,.mono{font-family:var(--fb);font-weight:600}
+/* nav */
+nav{background:rgba(14,14,16,.55);border-color:rgba(255,255,255,.1)}
+.logo b{font-weight:800;color:var(--teal);letter-spacing:.01em}
+.logo small{font-family:var(--fb);font-weight:600;letter-spacing:.28em}
+.links a{font-weight:600;text-transform:uppercase;font-size:12.5px;letter-spacing:.06em}
+.btn{font-family:var(--fb);text-transform:uppercase;letter-spacing:.04em;font-weight:700;font-size:13px}
+.btn i{font-style:normal;font-size:17px;line-height:1;transition:transform .25s}.btn:hover i{transform:translateX(4px)}
+.btn.pri{background:var(--teal);color:#08130f}
+.btn.ol{border:2px solid currentColor;padding:12px 24px;background:transparent}.btn.ol:hover{background:rgba(255,255,255,.06);transform:translateY(-2px)}
+.btn.ol.sm{padding:8px 16px;font-size:11.5px;margin-top:22px;color:var(--ac)}
+.panel .btn.ol{margin-top:24px}
+.hud li{font-family:var(--fb);font-weight:600}
+.hud li.on{color:var(--teal)}
+.hud .track i{background:var(--grad)}
+.coords{font-family:var(--fb);font-weight:600}.coords b{color:var(--teal)}
+/* panels */
+.panel{background:linear-gradient(160deg,rgba(22,22,25,.82),rgba(12,12,14,.66));border-color:rgba(255,255,255,.1);border-radius:26px}
+.panel h2{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;font-size:clamp(30px,3.2vw,48px)}
+.panel h2.xl{font-size:clamp(46px,5.4vw,80px);margin-top:4px}
+.panel p{color:#c9c8cd}
+.sn{display:inline-block;font-weight:900;font-size:44px;line-height:1;letter-spacing:-.02em;color:#fff;padding-bottom:6px;border-bottom:5px solid currentColor}
+.sn.p{border-color:var(--mag)}.sn.g{border-color:var(--teal)}.sn.w{border-color:#fff}.sn{color:#fff}
+.sn.c{display:block;width:max-content;margin:0 auto}
+.kick{font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--mut);margin-top:10px}
+.panel h2+.kick{margin:-6px 0 6px}
+.lead{font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:15.5px;color:#e7e6ea!important;margin:4px 0 10px}
+ul.xs{list-style:none;margin:16px 0 0;display:grid;gap:9px}
+ul.xs li{display:flex;gap:12px;align-items:center;font-size:15px}
+ul.xs li:before{content:"×";flex:0 0 18px;height:18px;border-radius:50%;border:1.5px solid var(--mag);color:var(--mag);font-size:13px;line-height:15px;text-align:center;font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:18px 0;margin-top:22px}.kpis div:nth-child(3){border:0;padding-left:0}
+#looks{position:fixed;left:var(--pad);bottom:18px;z-index:16;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(14,14,16,.7);backdrop-filter:blur(10px);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+#looks button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 12px;cursor:pointer}#looks button.on{background:var(--teal);border-color:var(--teal);color:#08130f}
+.kpis div{padding:0 16px;border-left:1px solid rgba(60,192,143,.5)}.kpis div:first-child{padding-left:0;border:0}
+.kpis strong{display:block;color:var(--teal);font-weight:800;font-size:clamp(20px,2vw,30px);line-height:1.1;white-space:nowrap}
+.kpis span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:6px;color:#e2e1e5}
+/* light panels like the profile's grey pages */
+.panel.lt{background:rgba(233,231,228,.95);border-color:transparent;color:#151517;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.panel.lt h2,.panel.lt .sn{color:#111}.panel.lt p,.panel.lt li{color:#3b3b40}.panel.lt .lead{color:#222!important}.panel.lt .kick{color:#55545a}
+/* method + neuro */
+.steps{gap:0}
+.st{border-top:1px solid var(--line)}
+.st .n{font-family:var(--fb);font-weight:800;font-size:22px;color:var(--ac);padding-top:0}
+.st h4{font-family:var(--fb);font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em;color:var(--ac)}
+.ico5{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ico5 span{border:1.5px solid var(--ac);color:#fff;border-radius:999px;padding:9px 15px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.ico5 span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+/* divisions: dark cards with one accent each, like the profile */
+.ch.dv{min-height:112vh}
+.dvp{border-color:color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.02)}
+.dvp h2 span{display:block;color:var(--ac)}
+.dvp .kick{margin-bottom:8px}
+.dvp .sn{margin-bottom:6px}
+ul.dots li{color:#e4e3e7;font-size:14.5px}
+ul.dots li:before{background:var(--ac,var(--teal));box-shadow:0 0 10px var(--ac,var(--teal))}
+/* results */
+.rcs4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.rc{background:rgba(14,14,16,.5);border-color:rgba(255,255,255,.1)}
+.rc .m{color:var(--ac);font-family:var(--fb);font-weight:800;font-size:clamp(38px,3.6vw,56px)}
+.rc .l{font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#e5e4e8;font-size:12px;margin:10px 0 0}
+/* partners */
+.four{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px}
+.four div{padding:4px 18px;border-left:1px solid rgba(0,0,0,.25)}.four div:first-child{border:0;padding-left:0}
+.four b{display:block;font-weight:800;text-transform:uppercase;font-size:17px;color:#111}
+.four span{display:block;font-size:13.5px;color:#4a4a50;margin-top:4px}
+/* testimonials + customers */
+.ch.cw{min-height:120vh}
+.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.tst figure{border:1.5px solid var(--ac);border-radius:22px;padding:22px 22px 20px;background:color-mix(in srgb,var(--ac) 10%,rgba(14,14,16,.7))}
+.tst figure>b{display:block;font-size:64px;line-height:.6;height:30px;color:var(--ac);font-weight:900}
+.tst blockquote{font-size:15px;line-height:1.5;color:#efeef2}
+.tst figcaption{margin-top:14px;font-size:12.5px;color:var(--mut);font-weight:600}
+h3.cust{font-weight:800;font-size:clamp(24px,2.4vw,34px);margin:34px 0 16px}
+.walls{overflow:hidden;border-radius:18px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wtrack{display:flex;gap:16px;width:max-content;animation:wall 60s linear infinite}
+.wtrack img{height:clamp(150px,17vw,250px);width:auto;border-radius:18px;display:block}
+.walls:hover .wtrack{animation-play-state:paused}
+@keyframes wall{to{transform:translateX(calc(-50% - 8px))}}
+/* hero */
+#top .eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#e8e7eb}
+#top .eyebrow:before,#top .eyebrow:after{content:"";width:34px;height:2px;background:var(--teal)}
+h1.hero{font-weight:900;text-transform:uppercase;font-size:clamp(38px,5vw,84px);line-height:.98;letter-spacing:-.02em;margin-top:16px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hint{font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:var(--mut)}
+.hint i{background:linear-gradient(var(--teal),transparent)}
+/* contact */
+#contact .big{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;text-shadow:0 6px 50px rgba(0,0,0,.85);font-size:clamp(34px,5.4vw,86px)}
+#contact .meta{font-weight:600;color:#d6d5da}
+footer{background:linear-gradient(transparent,var(--ink) 18%)}
+footer h5{font-family:var(--fb);font-weight:700}
+@media(max-width:1180px) and (min-width:901px){.rcs4{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr;gap:14px 0}.kpis div:nth-child(3){border:0;padding-left:0}}
+@media(max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr;gap:16px 0}.kpis div:nth-child(3){border:0;padding-left:0}
+  .rcs4{grid-template-columns:1fr 1fr;gap:10px}.rc{padding:16px}
+  .four{grid-template-columns:1fr 1fr;gap:14px 0}.four div:nth-child(3){border:0;padding-left:0}
+  .tst{grid-template-columns:1fr}
+  .sn{font-size:34px}
+  .panel h2{font-size:clamp(26px,7.4vw,38px)}
+  .panel h2.xl{font-size:clamp(40px,12vw,60px)}
+  h1.hero{font-size:clamp(30px,9.4vw,54px)}
+  #top .eyebrow{font-size:10.5px;letter-spacing:.1em}
+  #top .cta .btn{padding:11px 18px;font-size:12px}
+  .ch.dv{min-height:105vh}
+  nav .btn .hm{display:none}
+  .wtrack img{height:150px}
+}
+@media(max-width:900px) and (max-height:780px){#top .eyebrow{display:flex}}
+</style>
+
 <script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
 <style>
 /* shot mode: canvas only, for capturing the still backgrounds */
@@ -157,7 +279,7 @@ html.nogl .cycle span.on{opacity:1;transform:none}
 <body>
 <canvas id="gl"></canvas>
 <div class="vignette"></div>
-<div id="loader"><div class="lw">THE<span class="gt">WAY</span></div><div class="bar"><i id="lbar"></i></div><div class="mono" id="lpc">Building the way · 0%</div></div>
+<div id="loader"><div class="lw">THE<span class="g">WAY</span></div><div class="bar"><i id="lbar"></i></div><div class="mono" id="lpc">Entering the experience · 0%</div></div>
 <pre id="err"></pre>
 
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -170,151 +292,178 @@ html.nogl .cycle span.on{opacity:1;transform:none}
 
 <nav>
   <a href="#top" class="logo" aria-label="The Way home"><svg><use href="#mark"/></svg><span><b>THEWAY</b><small>MARKETING SOLUTIONS</small></span></a>
-  <div class="links"><a href="#services">Services</a><a href="#method">Method</a><a href="#neuro">Neuro</a><a href="#work">Results</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div>
-  <a href="#contact" class="btn pri">Get a Quote →</a>
+  <div class="links"><a href="#why">Why</a><a href="#method">Method</a><a href="#neuro">Neuro</a><a href="#services">Divisions</a><a href="#work">Results</a><a href="#clients">Clients</a></div>
+  <a href="#contact" class="btn pri">Book a<span class="hm"> strategy</span> session →</a>
 </nav>
 
-<div class="hud" aria-hidden="true"><ol id="hudl"><li>Start</li><li>Story</li><li>Divisions</li><li>Method</li><li>Neuro</li><li>Results</li><li>Industries</li><li>First step</li></ol><div class="track"><i id="hudf"></i></div></div>
+<div class="hud" aria-hidden="true"><ol id="hudl"><li>Start</li><li>Why</li><li>The Way</li><li>Method</li><li>Neuro</li><li>Divisions</li><li>Results</li><li>Partners</li><li>Clients</li><li>Let's</li></ol><div class="track"><i id="hudf"></i></div></div>
 <div class="coords" aria-hidden="true">THE WAY · <b id="km">0.00</b> KM TRAVELLED</div>
 
 <main>
   <section id="top" data-ch="0">
-    <div class="mono eyebrow">Full-funnel marketing &amp; brand experience partner</div>
-    <div class="q">What do you want <b>your brand</b> to become?</div>
-    <h1 class="cycle" aria-label="More visual, more trusted, more premium, more profitable, impossible to ignore">
-      <span class="gt">More visual</span><span class="gt">More trusted</span><span class="gt">More premium</span><span class="gt">More profitable</span><span class="gt">Impossible to ignore</span>
-    </h1>
-    <div class="cta"><a href="#services" class="btn pri">Enter The Way →</a><a href="#contact" class="btn gh">Talk to our team</a></div>
-    <div class="mono hint">Scroll to travel<i></i></div>
+    <div class="eyebrow">Brand behavior. Engineered for growth.</div>
+    <h1 class="hero">We don't follow trends.<br><span class="g">We create them.</span></h1>
+    <div class="cta"><a href="#why" class="btn ol g">Enter the experience <i>→</i></a><a href="#contact" class="btn ol w">Book a strategy session <i>→</i></a></div>
+    <div class="hint">Scroll to enter<i></i></div>
   </section>
 
-  <section class="ch" id="about" data-ch="1" data-obj="story">
-    <div class="panel">
-      <div class="mono">( 01 ) — Our story</div>
-      <h2>We don't follow trends. <span class="gt">We create them.</span></h2>
-      <p>The way to success begins with a single step. We use neuromarketing — psychology, and the science of colors and shapes — to understand how your audience thinks, feels and decides. AI analyzes the data; people craft the feeling.</p>
-      <div class="stats"><div><strong class="gt">10</strong><span>Years of experience</span></div><div><strong class="gt">2.5X</strong><span>Avg. growth in leads</span></div><div><strong class="gt">5</strong><span>Specialist divisions</span></div></div>
-      <div class="clients">Trusted by <b>Ministry of Defence</b> · <b>British Council</b> · <b>Burger King</b> · <b>King Saud University</b> · <b>Domino's</b> · <b>Dunkin'</b> · <b>Sadafko</b> · <b>Smart Ex</b> · <b>Lords of the Wings</b> · <b>Narcissus</b> · <b>SMI</b> · <b>Sky</b> · <b>Top Snap</b></div>
+  <section class="ch" id="why" data-ch="1" data-obj="story">
+    <div class="panel lt">
+      <div class="sn p">02</div>
+      <h2>Why most <span class="p">brands fail</span></h2>
+      <p class="lead">It's not the market. It's the approach.</p>
+      <ul class="xs"><li>People remember feelings, not ads.</li><li>Most campaigns have no psychology.</li><li>Agencies sell posts, not growth systems.</li><li>Exhibitions are designed, not experienced.</li><li>Content is everywhere, impact is rare.</li></ul>
+      <a href="#method" class="btn ol p">See how we fix that <i>→</i></a>
     </div>
   </section>
 
-  <section class="ch r" id="services" data-ch="2" data-obj="identity">
+  <section class="ch r" id="about" data-ch="2" data-obj="face">
     <div class="panel">
-      <div class="mono">( 02 ) — Division 01 of 05</div>
-      <h2>The Identity Lab</h2>
-      <p>Your brand's DNA, engineered. Strategy, identity and voice built on how people actually perceive.</p>
-      <ul class="dots"><li>Brand Strategy</li><li>Visual Identity</li><li>Brand Voice</li><li>Profile Design</li></ul>
-      <span class="tagl">Neuro Branding →</span>
-    </div>
-  </section>
-  <section class="ch" data-ch="2" data-obj="growth">
-    <div class="panel">
-      <div class="mono">Division 02 of 05</div>
-      <h2>The Growth Engine</h2>
-      <p>Always-on demand. Content, social and performance media tuned to move the numbers that matter.</p>
-      <ul class="dots"><li>Digital Marketing</li><li>Social Media</li><li>Performance Ads</li><li>SEO</li></ul>
-      <span class="tagl">Digital Marketing →</span>
-    </div>
-  </section>
-  <section class="ch r" data-ch="2" data-obj="experience">
-    <div class="panel">
-      <div class="mono">Division 03 of 05</div>
-      <h2>The Experience Division</h2>
-      <p>Spaces people walk into and remember. Booths, exhibitions, activations and gifts that carry your brand in the real world.</p>
-      <ul class="dots"><li>Booths &amp; Exhibitions</li><li>Event Marketing</li><li>Activations</li><li>Brand Spaces</li></ul>
-      <span class="tagl">Booths, Exhibitions &amp; Gifts →</span>
-    </div>
-  </section>
-  <section class="ch" data-ch="2" data-obj="visual">
-    <div class="panel">
-      <div class="mono">Division 04 of 05</div>
-      <h2>The Visual Impact Studio</h2>
-      <p>Stop-the-scroll visuals. Film, photography and motion that make people feel before they think.</p>
-      <ul class="dots"><li>Video Production</li><li>Photography</li><li>Motion Graphics</li><li>2D/3D &amp; More</li></ul>
-      <span class="tagl">Video &amp; Photography →</span>
-    </div>
-  </section>
-  <section class="ch r" data-ch="2" data-obj="domination">
-    <div class="panel">
-      <div class="mono">Division 05 of 05</div>
-      <h2>The Domination Unit</h2>
-      <p>Digital products that convert. Websites, stores, UI/UX and AI solutions built to lead the market.</p>
-      <ul class="dots"><li>Web Development</li><li>E-commerce</li><li>UI/UX Design</li><li>AI Solutions</li></ul>
-      <span class="tagl">Web &amp; Software →</span>
+      <div class="sn g">03</div>
+      <div class="kick">Introducing</div>
+      <h2 class="xl">The <span class="g">Way</span></h2>
+      <p class="lead">We don't follow trends. We create them.</p>
+      <p>The Way is a full-funnel marketing and exhibition partner for brands built to grow.</p>
+      <div class="kpis"><div><strong data-c="13" data-f="{}+">13+</strong><span>Years of experience</span></div><div><strong data-c="250" data-f="{}+">250+</strong><span>Brands trust us</span></div><div><strong>Saudi &amp; GCC</strong><span>Market expertise</span></div><div><strong data-c="100" data-f="{}%">100%</strong><span>Result-driven focus</span></div></div>
+      <a href="#method" class="btn ol g">Explore our method <i>→</i></a>
     </div>
   </section>
 
   <section class="ch" id="method" data-ch="3" data-obj="stairs">
     <div class="panel w2">
-      <div class="mono">( 03 ) — The Way Method™</div>
-      <h2>Four steps from strategy to <span class="gt">domination</span></h2>
+      <div class="sn w">04</div>
+      <h2>The Way <span class="v">Method™</span></h2>
+      <p class="kick">Our proven 4-phase framework</p>
       <div class="steps">
-        <div class="st"><span class="n">01</span><div><h4>Attention Engineering</h4><p>We stop the scroll and capture attention with science and creativity.</p></div></div>
-        <div class="st"><span class="n">02</span><div><h4>Emotional Positioning</h4><p>We place your brand in the right spot in the customer's mind.</p></div></div>
-        <div class="st"><span class="n">03</span><div><h4>Conversion Architecture</h4><p>We turn interest into action with strategic funnels and persuasive touchpoints.</p></div></div>
-        <div class="st"><span class="n">04</span><div><h4>Market Authority</h4><p>We scale your brand into an authority that leads the market, not follows it.</p></div></div>
+        <div class="st c-g"><span class="n">01</span><div><h4>Attention Engineering</h4><p>We stop the scroll and capture attention with science and creativity.</p></div></div>
+        <div class="st c-p"><span class="n">02</span><div><h4>Emotional Positioning</h4><p>We build deep connections by positioning your brand in the right place in the customer's mind.</p></div></div>
+        <div class="st c-o"><span class="n">03</span><div><h4>Conversion Architecture</h4><p>We turn interest into action with strategic funnels and persuasive touchpoints.</p></div></div>
+        <div class="st c-y"><span class="n">04</span><div><h4>Market Domination</h4><p>We scale your brand into an authority that leads the market, not follows it.</p></div></div>
       </div>
     </div>
   </section>
 
   <section class="ch r" id="neuro" data-ch="4" data-obj="brain">
-    <div class="panel w2">
-      <div class="mono">( 04 ) — Neuromarketing</div>
-      <h2>We understand how people <span class="gt">think, feel, and decide.</span></h2>
-      <div class="steps">
-        <div class="st"><span class="n">N-01</span><div><h4>Attention Triggers</h4><p>We design to capture attention instantly.</p></div></div>
-        <div class="st"><span class="n">N-02</span><div><h4>Emotional Imprinting</h4><p>We create emotions that build loyalty and trust.</p></div></div>
-        <div class="st"><span class="n">N-03</span><div><h4>Memory Association</h4><p>Easy to remember, impossible to forget.</p></div></div>
-        <div class="st"><span class="n">N-04</span><div><h4>Buying Psychology</h4><p>We influence decisions with proven psychological principles.</p></div></div>
-        <div class="st"><span class="n">N-05</span><div><h4>Behavioral Insights</h4><p>We use data and behavior to predict and drive action.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch" id="work" data-ch="5" data-obj="pillars" style="align-items:flex-end;padding-bottom:12vh">
-    <div class="panel wide">
-      <div class="mono">( 05 ) — Results</div>
-      <h2>Real brands. <span class="gt">Real impact.</span></h2>
-      <div class="rcs">
-        <div class="rc"><div class="m gt" data-c="150" data-f="+{}%">+0%</div><div class="l">Appointments</div><q>Professionalism, creativity, and measurable results.</q><div class="who"><b>Dr. Mohamed Al-Harthi</b>Head of Marketing</div></div>
-        <div class="rc"><div class="m gt" data-c="2.4" data-f="+{}X">+0X</div><div class="l">Leads</div><q>From a local brand to a multi-location success.</q><div class="who"><b>BURGERIZZR</b>CEO</div></div>
-        <div class="rc"><div class="m gt" data-c="320" data-f="+{}%">+0%</div><div class="l">In sales</div><q>The Way didn't just run ads. They built our growth engine.</q><div class="who"><b>KUUDU</b>Managing Director</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ch r" id="industries" data-ch="6" data-obj="orbit">
     <div class="panel">
-      <div class="mono">( 06 ) — Industries</div>
-      <h2>Where we play <span class="gt">to win</span></h2>
-      <div class="inds">
-        <div class="in"><h4>Hospitality</h4><p>Elevating guest experiences and direct bookings.</p></div>
-        <div class="in"><h4>Medical</h4><p>Building trust, visibility, and patient conversion.</p></div>
-        <div class="in"><h4>Construction</h4><p>Creating authority and high-value leads.</p></div>
-        <div class="in"><h4>Technology</h4><p>Positioning innovators as market leaders.</p></div>
-        <div class="in"><h4>Government</h4><p>Strategic communication and public engagement.</p></div>
-        <div class="in"><h4>Education</h4><p>Attracting students, strengthening reputation.</p></div>
-      </div>
+      <div class="sn p">05</div>
+      <h2>Neuromarketing <span class="g">is our DNA</span></h2>
+      <p class="lead">We understand how people think, feel and decide.</p>
+      <div class="ico5"><span class="c-g">Attention triggers</span><span class="c-p">Emotional imprinting</span><span class="c-o">Memory association</span><span class="c-y">Buying psychology</span><span class="c-g">Behavioral insights</span></div>
+      <a href="#services" class="btn ol g">Experience the science <i>→</i></a>
     </div>
   </section>
 
-  <section class="ch" id="contact" data-ch="7" data-obj="finale">
+  <section class="ch dv" id="services" data-ch="5" data-obj="identity">
+    <div class="panel dvp c-g">
+      <div class="sn p">06</div>
+      <div class="kick">Our core divisions · An integrated ecosystem under one roof</div>
+      <h2>The Identity <span>Lab</span></h2>
+      <ul class="dots"><li>Branding</li><li>Strategy</li><li>Visual Identity</li><li>Rebranding</li><li>Gift Items</li></ul>
+      <span class="btn ol sm">Explore Identity <i>→</i></span>
+    </div>
+  </section>
+  <section class="ch r dv" data-ch="5" data-obj="growth">
+    <div class="panel dvp c-p">
+      <div class="kick">Division 02 / 05</div>
+      <h2>The Growth <span>Engine</span></h2>
+      <ul class="dots"><li>Digital Marketing</li><li>Performance Marketing</li><li>Social Media</li><li>Growth Strategy</li></ul>
+      <span class="btn ol sm">Explore Growth <i>→</i></span>
+    </div>
+  </section>
+  <section class="ch dv" data-ch="5" data-obj="experience">
+    <div class="panel dvp c-o">
+      <div class="kick">Division 03 / 05</div>
+      <h2>The Experience <span>Division</span></h2>
+      <ul class="dots"><li>Exhibitions &amp; Booth Design</li><li>Event Marketing</li><li>Activations</li><li>Brand Experiences</li></ul>
+      <span class="btn ol sm">Explore Experiences <i>→</i></span>
+    </div>
+  </section>
+  <section class="ch r dv" data-ch="5" data-obj="visual">
+    <div class="panel dvp c-v">
+      <div class="kick">Division 04 / 05</div>
+      <h2>The Visual <span>Impact Studio</span></h2>
+      <ul class="dots"><li>Video Production</li><li>Motion Graphics 2D &amp; 3D</li><li>Video Presentations</li><li>Voice Over</li><li>Photography</li><li>Creative Content</li></ul>
+      <span class="btn ol sm">Explore Visuals <i>→</i></span>
+    </div>
+  </section>
+  <section class="ch dv" data-ch="5" data-obj="domination">
+    <div class="panel dvp c-y">
+      <div class="kick">Division 05 / 05</div>
+      <h2>The Digital <span>Growth Unit</span></h2>
+      <ul class="dots"><li>Web Development</li><li>E-commerce</li><li>UI/UX Design</li><li>AI Solutions</li></ul>
+      <span class="btn ol sm">Explore Digital Solutions <i>→</i></span>
+    </div>
+  </section>
+
+  <section class="ch" id="work" data-ch="6" data-obj="pillars" style="align-items:flex-end;padding-bottom:12vh">
+    <div class="panel wide">
+      <div class="sn g">07</div>
+      <h2>Real impact. <span class="g">Real results.</span></h2>
+      <div class="rcs4">
+        <div class="rc c-g"><div class="m" data-c="300" data-f="+{}%">+300%</div><div class="l">Average increase in engagement</div></div>
+        <div class="rc c-g"><div class="m" data-c="2.5" data-f="{}×">2.5×</div><div class="l">Average growth in leads</div></div>
+        <div class="rc c-g"><div class="m" data-c="150" data-f="{}+">150+</div><div class="l">Successful exhibition projects</div></div>
+        <div class="rc c-g"><div class="m" data-c="95" data-f="{}%">95%</div><div class="l">Client retention rate</div></div>
+      </div>
+      <a href="#clients" class="btn ol g">View before &amp; after results <i>→</i></a>
+    </div>
+  </section>
+
+  <section class="ch r" id="refuse" data-ch="7" data-obj="lion">
+    <div class="panel">
+      <div class="sn p">08</div>
+      <h2>We <span class="p">refuse</span> to work like traditional agencies.</h2>
+      <ul class="xs"><li>No templates.</li><li>No random posting.</li><li>No fake engagement.</li><li>No vanity metrics.</li><li>No weak strategies.</li></ul>
+      <p class="lead">We <span class="o">build brands that lead.</span> Not follow.</p>
+      <a href="#contact" class="btn ol p">Let's build what leads <i>→</i></a>
+    </div>
+  </section>
+
+  <section class="ch" id="partners" data-ch="7" data-obj="orbit">
+    <div class="panel lt w2">
+      <div class="sn p">09</div>
+      <h2>Who we partner with</h2>
+      <p class="kick">We partner with brands that are...</p>
+      <div class="four"><div><b>Bold</b><span>Enough to stand out</span></div><div><b>Ambitious</b><span>Enough to scale</span></div><div><b>Visionary</b><span>Enough to lead</span></div><div><b>Serious</b><span>About real results</span></div></div>
+      <a href="#contact" class="btn ol p">Book a strategy session <i>→</i></a>
+    </div>
+  </section>
+
+  <section class="ch cw" id="clients" data-ch="8">
+    <div class="panel wide">
+      <div class="sn g">10</div>
+      <h2>What <span class="g">our clients</span> say</h2>
+      <div class="tst">
+        <figure class="c-g"><b>“</b><blockquote>The Way didn't just deliver a booth. They delivered an experience that brought our brand to life.</blockquote><figcaption>— Marketing Director<br>Real Estate Company</figcaption></figure>
+        <figure class="c-p"><b>“</b><blockquote>Their strategic approach to our campaign increased our leads by 250%. A true game-changer.</blockquote><figcaption>— CEO<br>E-commerce Brand</figcaption></figure>
+        <figure class="c-o"><b>“</b><blockquote>Creative, committed, and results-driven. The Way is now our extended marketing team.</blockquote><figcaption>— Brand Manager<br>Retail Brand</figcaption></figure>
+      </div>
+      <h3 class="cust">Our <span class="g">customers</span></h3>
+      <div class="walls"><div class="wtrack">
+        <img src="img/pf/clients-1.jpg" alt="Client logos"><img src="img/pf/clients-2.jpg" alt="Client logos"><img src="img/pf/clients-3.jpg" alt="Client logos"><img src="img/pf/clients-4.jpg" alt="Client logos"><img src="img/pf/clients-5.jpg" alt="Client logos"><img src="img/pf/clients-6.jpg" alt="Client logos"><img src="img/pf/clients-7.jpg" alt="Client logos"><img src="img/pf/clients-8.jpg" alt="Client logos">
+        <img src="img/pf/clients-1.jpg" alt="" aria-hidden="true"><img src="img/pf/clients-2.jpg" alt="" aria-hidden="true"><img src="img/pf/clients-3.jpg" alt="" aria-hidden="true"><img src="img/pf/clients-4.jpg" alt="" aria-hidden="true">
+      </div></div>
+      <a href="#contact" class="btn ol g">View success stories <i>→</i></a>
+    </div>
+  </section>
+
+  <section class="ch" id="contact" data-ch="9" data-obj="finale">
     <div>
-      <div class="mono">( 07 ) — Start here</div>
-      <h2 class="big">The way to success begins with a <span class="gt">single step.</span></h2>
-      <div class="cta"><a class="btn pri" href="https://wa.me/966570896180">Take the first step on WhatsApp →</a><a class="btn gh" href="mailto:info@theway.sa">info@theway.sa</a></div>
-      <div class="meta"><a href="tel:+966570896180">+966 57 089 6180</a><span>Kingdom of Saudi Arabia</span></div>
+      <div class="sn p c">11</div>
+      <h2 class="big">Let's create a brand people <span class="p">can't ignore.</span></h2>
+      <div class="cta"><a class="btn pri" href="https://wa.me/966570896180">Let's talk on WhatsApp →</a><a class="btn ol w" href="mailto:hello@theway.sa">hello@theway.sa</a></div>
+      <div class="meta"><span>Riyadh, Saudi Arabia</span><a href="tel:+966570896180">+966 57 089 6180</a><a href="https://theway.sa">www.theway.sa</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="fgrid">
-    <div><a href="#top" class="logo"><svg><use href="#mark"/></svg><span><b>THEWAY</b><small>MARKETING SOLUTIONS</small></span></a><p style="color:var(--mut);margin-top:16px;max-width:340px">We engineer brands for growth through strategy, creativity, and data intelligence.</p></div>
+    <div><a href="#top" class="logo"><svg><use href="#mark"/></svg><span><b>THEWAY</b><small>MARKETING SOLUTIONS</small></span></a><p style="color:var(--mut);margin-top:16px;max-width:340px">Brand behavior. Engineered for growth.</p></div>
     <div><h5>QUICK LINKS</h5><ul><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></div>
     <div><h5>FOLLOW</h5><ul><li><a href="https://www.instagram.com/thewayconnect">Instagram</a></li><li><a href="https://x.com/thewayconnect">X</a></li><li><a href="https://www.tiktok.com/@thewayconnect">TikTok</a></li><li><a href="https://www.linkedin.com/company/the-way-event-management-marketing-solutions/">LinkedIn</a></li></ul></div>
   </div>
-  <div class="fbot"><span>Copyright © 2026 theway.sa</span><span>The way to success begins with a single step.</span></div>
+  <div class="fbot"><span>Copyright © 2026 theway.sa</span><span>We don't follow trends. We create them.</span></div>
 </footer>
 
 <script>
@@ -352,13 +501,14 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 if(window.NOGL||!(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})()||new URLSearchParams(location.search).has('nogl')){window.toNoGL&&window.toNoGL();await new Promise(()=>{});}
 gsap.registerPlugin(ScrollTrigger);
 const Q=new URLSearchParams(location.search);
 const mobile=matchMedia('(max-width:900px)').matches;
-const C={ink:0x06100E,teal:0x17B3A0,teal2:0x0C7E73,mint:0xA6EBDC,vio:0x7B5CFF,mag:0xFF4FA3,white:0xE7FBF5};
+const C={ink:0x0E0E10,teal:0x3CC08F,teal2:0x1E8F66,mint:0x7FE0B8,vio:0x8E3BD8,mag:0xEC1F5E,org:0xF26522,gold:0xF7B521,blue:0x3E6DF0,white:0xF4F3F1};
 
 /* ---------- renderer / scene ---------- */
 const canvas=document.getElementById('gl');
@@ -366,9 +516,9 @@ let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powe
 renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;
-const scene=new THREE.Scene();scene.background=new THREE.Color(C.ink);scene.fog=new THREE.FogExp2(C.ink,0.028);
+const scene=new THREE.Scene();scene.background=new THREE.Color(C.ink);scene.fog=new THREE.FogExp2(C.ink,0.017);
 const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-const camera=new THREE.PerspectiveCamera(mobile?62:50,innerWidth/innerHeight,0.1,260);
+const BASEFOV=mobile?62:50;const camera=new THREE.PerspectiveCamera(BASEFOV,innerWidth/innerHeight,0.1,600);
 scene.add(new THREE.AmbientLight(0xffffff,.25));
 const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(5,8,6);scene.add(key);
 const rim=new THREE.PointLight(C.vio,40,40,1.6);scene.add(rim);
@@ -377,6 +527,17 @@ const rim2=new THREE.PointLight(C.teal,40,40,1.6);scene.add(rim2);
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
 const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),mobile?.45:.55,.4,.62);composer.addPass(bloom);
+const film=new ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:0},uT:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float uAmt,uT;varying vec2 vUv;
+    float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    void main(){vec2 c=vUv-.5;float r=length(c);vec2 dir=c*(.06*uAmt*smoothstep(.05,.6,r));
+      vec3 acc=vec3(0.);for(int i=0;i<10;i++){float t=float(i)/9.;acc+=texture2D(tDiffuse,vUv-dir*t).rgb;}acc/=10.;
+      float ca=(.0018+.008*uAmt)*r;acc.r=mix(acc.r,texture2D(tDiffuse,vUv+c*ca*2.).r,.85);acc.b=mix(acc.b,texture2D(tDiffuse,vUv-c*ca*2.).b,.85);
+      acc*=1.-smoothstep(.45,1.05,r)*(.35+.25*uAmt);
+      acc+=(h(vUv*vec2(1920.,1080.)+fract(uT*7.))-.5)*.045;
+      gl_FragColor=vec4(acc,1.);}`});
+composer.addPass(film);
 composer.addPass(new OutputPass());
 
 /* ---------- the way (path) ---------- */
@@ -390,7 +551,7 @@ const frame=t=>{const p=curve.getPointAt(t),tg=curve.getTangentAt(t),side=new TH
 // ribbon road
 {
   const N=1600,W=1.15,DROP=1.05,pos=[],uv=[],col=[],idx=[];
-  const stops=[new THREE.Color(C.mint),new THREE.Color(C.teal),new THREE.Color(C.vio),new THREE.Color(C.mag),new THREE.Color(C.teal)];
+  const stops=[C.teal,C.blue,C.vio,C.mag,C.org,C.gold,C.teal].map(c=>new THREE.Color(c));
   const cAt=u=>{const f=u*(stops.length-1),i=Math.min(Math.floor(f),stops.length-2);return stops[i].clone().lerp(stops[i+1],f-i)};
   for(let i=0;i<=N;i++){const u=i/N,{p,side}=frame(u);const b=p.clone().addScaledVector(UP,-DROP);
     const a=b.clone().addScaledVector(side,-W),c=b.clone().addScaledVector(side,W);
@@ -401,25 +562,79 @@ const frame=t=>{const p=curve.getPointAt(t),tg=curve.getTangentAt(t),side=new TH
     vertexShader:`varying vec2 vUv;varying vec3 vC;varying float vD;void main(){vUv=uv;vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
     fragmentShader:`uniform float uTime;varying vec2 vUv;varying vec3 vC;varying float vD;void main(){float x=abs(vUv.x-.5)*2.;float edge=smoothstep(.82,.98,x)*(1.-smoothstep(.98,1.,x));
       float dash=step(.55,fract(vUv.y*.35-uTime*.9))*(1.-smoothstep(.03,.08,x));float grid=smoothstep(.96,1.,fract(vUv.y*.5))*.35;
-      float fade=smoothstep(1.5,7.,vD)*(1.-smoothstep(45.,95.,vD));float a=(.05+edge*.85+dash*.55+grid*.7)*fade;gl_FragColor=vec4(vC*(.8+edge+dash*1.4),a);}`});
+      float fade=smoothstep(1.5,7.,vD)*(1.-smoothstep(70.,150.,vD));float a=(.07+edge*.95+dash*.6+grid*.75)*fade;gl_FragColor=vec4(vC*(.95+edge*1.3+dash*1.5),a);}`});
   scene.add(new THREE.Mesh(g,roadMat));
 }
 
 // milestone rings
 const rings=[];
-for(let i=0;i<14;i++){const t=.05+i*.067;if(t>.97)break;const{p,tg}=frame(t);
-  const m=new THREE.Mesh(new THREE.TorusGeometry(3.4,.025,8,120),new THREE.MeshBasicMaterial({color:[C.mint,C.teal,C.vio,C.mag][i%4],transparent:true,opacity:.6}));
-  m.position.copy(p);m.lookAt(p.clone().add(tg));scene.add(m);rings.push(m);
-  const tick=new THREE.Mesh(new THREE.TorusGeometry(3.75,.012,6,120,Math.PI*.35),m.material);tick.position.copy(p);tick.lookAt(p.clone().add(tg));scene.add(tick);rings.push(tick);}
+const GC=[C.teal,C.blue,C.vio,C.mag,C.org,C.gold],ARC=new THREE.TorusGeometry(3.6,.07,12,48,Math.PI/3*.82),ARC2=new THREE.TorusGeometry(4.05,.022,8,48,Math.PI/3*.5);
+for(let i=0;i<8;i++){const t=.07+i*.118;if(t>.96)break;const{p,tg}=frame(t);const g=new THREE.Group();
+  for(let k=0;k<6;k++){const c=GC[(k+i)%6],a=new THREE.Mesh(ARC,new THREE.MeshBasicMaterial({color:c,toneMapped:false}));a.rotation.z=k*Math.PI/3;g.add(a);
+    const b=new THREE.Mesh(ARC2,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.7,toneMapped:false}));b.rotation.z=k*Math.PI/3+.5;g.add(b);}
+  g.position.copy(p);g.lookAt(p.clone().add(tg));scene.add(g);rings.push(g);}
 
 // dust particles along the way
 const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const roadStars=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:{value:0},uS:{value:Math.min(devicePixelRatio,1.5)}},
+  vertexShader:`attribute vec3 aCol;attribute float aPh;varying vec3 vC;varying float vA;uniform float uT,uS;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=-mv.z;
+    float tw=pow(.5+.5*sin(uT*(.8+fract(aPh*7.3)*3.)+aPh*6.28),2.);vC=aCol;vA=(.25+tw*.95)*smoothstep(.5,4.,d)*(1.-smoothstep(70.,150.,d));
+    gl_PointSize=uS*(1.2+fract(aPh*3.7)*2.6)*(.7+tw*.7)*clamp(30./d,.8,4.);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);float a=smoothstep(.5,0.,r);a=a*a+smoothstep(.05,0.,abs(d.x))*smoothstep(.5,.15,r)*.45+smoothstep(.05,0.,abs(d.y))*smoothstep(.5,.15,r)*.45;gl_FragColor=vec4(vC*1.25,a*vA);}`});
 {
-  const n=mobile?1800:3600,pos=new Float32Array(n*3),col=new Float32Array(n*3),pal=[C.mint,C.teal,C.vio,C.mag,C.white].map(c=>new THREE.Color(c));
-  for(let i=0;i<n;i++){const p=curve.getPointAt(Math.random());const r=3+Math.random()*16,a=Math.random()*Math.PI*2;
-    pos.set([p.x+Math.cos(a)*r,p.y+Math.sin(a)*r*.7,p.z+(Math.random()-.5)*10],i*3);const k=pal[i%5];col.set([k.r,k.g,k.b],i*3);}
+  const n=mobile?5000:12000,pos=new Float32Array(n*3),col=new Float32Array(n*3),ph=new Float32Array(n),pal=[0xffffff,0xffffff,0xe6ecff,0xfff1e0,C.teal,C.blue,C.vio,C.mag,C.org,C.gold].map(c=>new THREE.Color(c));
+  for(let i=0;i<n;i++){const p=curve.getPointAt(Math.random());const r=2.6+Math.pow(Math.random(),.7)*26,a=Math.random()*Math.PI*2;
+    pos.set([p.x+Math.cos(a)*r,p.y+Math.sin(a)*r*.75,p.z+(Math.random()-.5)*12],i*3);const k=pal[Math.random()<.6?(Math.random()*4|0):4+(Math.random()*6|0)];col.set([k.r,k.g,k.b],i*3);ph[i]=Math.random();}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('aCol',new THREE.BufferAttribute(col,3));g.setAttribute('aPh',new THREE.BufferAttribute(ph,1));
+  const pts=new THREE.Points(g,roadStars);pts.frustumCulled=false;scene.add(pts);
+}
+
+/* ---------- deep space: stars all round + spiral galaxies far away (follow the camera, never get closer) ---------- */
+const sky=new THREE.Group();scene.add(sky);const gals=[];
+{
+  const n=mobile?2600:6000,pos=new Float32Array(n*3),col=new Float32Array(n*3),pal=[0xffffff,0xdfe8ff,0xffe9d6,C.teal,C.vio,C.mag].map(c=>new THREE.Color(c));
+  for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=150+Math.random()*80,q=Math.sqrt(1-u*u);
+    pos.set([Math.cos(a)*q*r,u*r,Math.sin(a)*q*r],i*3);const k=pal[Math.random()<.8?(Math.random()*3|0):3+(Math.random()*3|0)],b=.35+Math.random()*.65;col.set([k.r*b,k.g*b,k.b*b],i*3);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:.14,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+  sky.add(new THREE.Points(g,new THREE.PointsMaterial({size:mobile?1.6:1.9,sizeAttenuation:false,map:dot,vertexColors:true,transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending})));
+}
+const SKYTL=new THREE.TextureLoader();
+function skyArt(url,w,h,x,y,z,tilt,spin,op){const hold=new THREE.Group();hold.position.set(x,y,z);hold.lookAt(0,0,0);hold.rotateX(tilt);hold.rotateZ(spin);
+  const mat=new THREE.MeshBasicMaterial({transparent:true,opacity:op,depthWrite:false,fog:false,blending:THREE.AdditiveBlending});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);SKYTL.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true});hold.add(m);sky.add(hold);hold.userData.spinner=m;m.userData.neb=op;return hold;}
+{
+  gals.push(skyArt('img/pf/galaxy1.jpg',110,110,-60,28,-165,.95,.4,1));
+  gals.push(skyArt('img/pf/galaxy2.jpg',70,70,85,-20,-175,1.1,-.6,.9));
+  gals.push(skyArt('img/pf/galaxy2.jpg',55,55,30,55,150,.8,.2,.8));
+  [['nebula1.jpg',-85,12,-150,190,.75],['nebula2.jpg',75,-35,-150,170,.7],['nebula3.jpg',40,58,-185,170,.55],['nebula2.jpg',-40,-55,-170,150,.5],['nebula1.jpg',10,-10,175,200,.6],['nebula3.jpg',-120,20,40,160,.5]]
+    .forEach(([u,x,y,z,w,o])=>{const n=skyArt('img/pf/'+u,w,w*.62,x,y,z,0,Math.random()*6.28,o);n.userData.spinner.userData.breath=1;});
+}
+
+/* ---------- life: twinkling stars, shooting stars, warp streaks when you scroll ---------- */
+const twMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:{value:0},uS:{value:(mobile?2.2:2.8)*Math.min(devicePixelRatio,1.5)}},
+  vertexShader:`attribute vec3 aCol;attribute float aPh;varying vec3 vC;varying float vA;uniform float uT,uS;void main(){float tw=.55+.45*sin(uT*(.6+fract(aPh*7.3)*2.4)+aPh*6.28);vC=aCol;vA=tw;gl_PointSize=uS*(.6+tw*.8)*(.7+fract(aPh*3.1));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);float a=smoothstep(.5,.0,r);a+=smoothstep(.06,0.,abs(d.x))*smoothstep(.5,.1,r)*.5+smoothstep(.06,0.,abs(d.y))*smoothstep(.5,.1,r)*.5;gl_FragColor=vec4(vC*vA*1.4,a*vA);}`});
+{
+  const n=mobile?700:1600,pos=new Float32Array(n*3),col=new Float32Array(n*3),ph=new Float32Array(n),pal=[0xffffff,0xffffff,0xdfe8ff,C.teal,C.mag,C.gold,C.vio].map(c=>new THREE.Color(c));
+  for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=120+Math.random()*90,q=Math.sqrt(1-u*u);pos.set([Math.cos(a)*q*r,u*r,Math.sin(a)*q*r],i*3);const k=pal[Math.random()*pal.length|0];col.set([k.r,k.g,k.b],i*3);ph[i]=Math.random();}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('aCol',new THREE.BufferAttribute(col,3));g.setAttribute('aPh',new THREE.BufferAttribute(ph,1));
+  const tw=new THREE.Points(g,twMat);tw.frustumCulled=false;sky.add(tw);
+}
+// shooting stars
+const shoot=(()=>{const c=document.createElement('canvas');c.width=256;c.height=8;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.85,'rgba(255,255,255,.9)');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(0,2,256,4);return new THREE.CanvasTexture(c)})();
+const meteors=[...Array(mobile?3:5)].map(()=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shoot,transparent:true,opacity:0,depthWrite:false,fog:false,blending:THREE.AdditiveBlending,toneMapped:false,side:THREE.DoubleSide}));m.scale.set(26,.35,1);m.userData={life:0,next:Math.random()*4};sky.add(m);return m});
+function fireMeteor(m){const v=new THREE.Vector3(),fw=new THREE.Vector3();camera.getWorldDirection(fw);
+  v.copy(fw).multiplyScalar(140).add(new THREE.Vector3((Math.random()-.5)*160,30+Math.random()*50,(Math.random()-.5)*60));m.position.copy(v);
+  const dir=new THREE.Vector3((Math.random()<.5?-1:1),-.35-Math.random()*.4,(Math.random()-.5)*.4).normalize();m.userData.dir=dir;m.userData.life=1;
+  m.material.color.set([0xffffff,C.teal,C.mag,C.gold][Math.random()*4|0]);m.quaternion.copy(camera.quaternion);m.rotateZ(Math.atan2(dir.y,dir.x));}
+let warpV=0;
+function lifeTick(dt,T){
+  twMat.uniforms.uT.value=T;roadStars.uniforms.uT.value=T;
+  sky.traverse(o=>{if(o.userData.breath)o.material.opacity=o.userData.neb*(.8+.2*Math.sin(T*.35+o.parent.position.x))});
+  for(const m of meteors){const u=m.userData;if(u.life>0){u.life-=dt*.9;m.position.addScaledVector(u.dir,dt*90);m.material.opacity=Math.sin(Math.max(0,u.life)*Math.PI)*.95;if(u.life<=0)m.material.opacity=0;}
+    else if((u.next-=dt)<=0){fireMeteor(m);u.next=2+Math.random()*5;}}
+  const sp=Math.min(1,Math.abs(target-cur)*220);warpV+=(sp-warpV)*Math.min(1,dt*4);
+  film.uniforms.uAmt.value=warpV;film.uniforms.uT.value=T;camera.fov=BASEFOV+warpV*7;camera.updateProjectionMatrix();
 }
 
 /* ---------- materials ---------- */
@@ -428,50 +643,92 @@ const glow=c=>new THREE.MeshBasicMaterial({color:c});
 const wire=c=>new THREE.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:.35});
 
 /* ---------- hero logo: extruded W ---------- */
-const logo=new THREE.Group();
+const logo=new THREE.Group();const LY=mobile?4.6:3.1;
 {
   const bands=[[[8,10],[44,10],[82,94],[46,94]],[[46,94],[82,94],[118,10],[82,10]],[[82,10],[118,10],[154,94],[118,94]],[[118,94],[154,94],[192,10],[156,10]]];
-  const cols=[0xA9E6D8,0x0E8C7F,0x17B3A0,0xC4EEE4],s=.06;
+  const cols=[0xA8EBD0,0x1F9A70,0x3CC08F,0xC2F2DE],s=.06;
   bands.forEach((b,i)=>{const sh=new THREE.Shape();b.forEach(([x,y],k)=>{const X=(x-100)*s,Y=(52-y)*s;k?sh.lineTo(X,Y):sh.moveTo(X,Y)});sh.closePath();
     const g=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:4});g.translate(0,0,-.45+(i%2?-.06:0));
     const m=new THREE.Mesh(g,glossy(cols[i],{metalness:i%2?.35:.2,roughness:i%2?.3:.28,envMapIntensity:.7}));m.userData.i=i;logo.add(m);});
-  const edge=new THREE.Mesh(new THREE.TorusGeometry(6.4,.02,8,160),glow(C.teal));edge.rotation.x=Math.PI/2;edge.position.y=-2.7;logo.add(edge);
-  logo.position.set(0,4.6,-11);scene.add(logo);
+  
+  logo.position.set(0,LY,-11);if(!mobile)logo.scale.setScalar(.9);scene.add(logo);
 }
 
 /* ---------- chapter objects ---------- */
 const objs={};
-function mk(name,build){const g=new THREE.Group();build(g);scene.add(g);objs[name]=g;g.userData.spin=g.userData.spin||.25;if(name!='finale')g.userData.k=mobile?1.7:1.55;return g;}
+function mk(name,build){const g=new THREE.Group();build(g);scene.add(g);objs[name]=g;g.userData.spin=g.userData.spin||.25;if(name!='finale'&&!g.userData.k)g.userData.k=mobile?1.7:1.55;return g;}
 /* real work as 3D cards (the agency's own projects) */
 const WK={id:['00','03','05','06','07'],mock:['01','02','04','08','09'],social:['10','14','15','17','18','19'],food:['20','22','24'],jewel:['30','31','32','33','34','35','36','37','39'],booth:['40','41','42','43','44','45']};
 const TL=new THREE.TextureLoader();
 const RND=(()=>{const c=document.createElement('canvas');c.width=160;c.height=200;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,160,200);x.fillStyle='#fff';x.beginPath();x.roundRect(3,3,154,194,16);x.fill();return new THREE.CanvasTexture(c)})();
 const CARD=new THREE.PlaneGeometry(1,1.25),floaters=[];
+const EDGE=(()=>{const c=document.createElement('canvas');c.width=160;c.height=200;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.roundRect(2,2,156,196,17);x.fill();x.globalCompositeOperation='destination-out';x.beginPath();x.roundRect(7,7,146,186,13);x.fill();return new THREE.CanvasTexture(c)})();
+const HALO=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.45,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 function card(f,{w=1,glowC=C.teal}={}){
   const t=TL.load('img/work/'+f+'.webp',tx=>{const r=tx.image.width/tx.image.height,a=.8;if(r>a){tx.repeat.set(a/r,1);tx.offset.set((1-a/r)/2,0)}else{tx.repeat.set(1,r/a);tx.offset.set(0,(1-r/a)/2)}tx.needsUpdate=true});
-  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
-  const m=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({map:t,alphaMap:RND,transparent:true,toneMapped:false,color:0xc4c4c4,side:THREE.DoubleSide}));
-  const fr=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({color:glowC,alphaMap:RND,transparent:true,opacity:.55,side:THREE.DoubleSide}));fr.scale.set(1.045,1.04,1);fr.position.z=-.012;m.add(fr);
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  const m=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({map:t,alphaMap:RND,transparent:true,toneMapped:false,color:0xd6d6d6,side:THREE.DoubleSide}));
+  const back=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({color:0x101013,alphaMap:RND,transparent:true,side:THREE.DoubleSide}));back.scale.set(1.08,1.065,1);back.position.z=-.02;m.add(back);
+  const fr=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({color:glowC,alphaMap:EDGE,transparent:true,opacity:.95,toneMapped:false,side:THREE.DoubleSide}));fr.scale.set(1.08,1.065,1);fr.position.z=-.01;m.add(fr);
+  const halo=new THREE.Mesh(CARD,new THREE.MeshBasicMaterial({color:glowC,map:HALO,transparent:true,opacity:.32,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));halo.scale.set(1.9,1.7,1);halo.position.z=-.06;m.add(halo);
   m.scale.setScalar(w);m.userData.ph=Math.random()*6.28;floaters.push(m);return m;}
-const put=(m,x,y,z,ry=0,rz=0)=>{m.position.set(x,y,z);m.rotation.set(0,ry,rz);m.userData.y0=y;return m};
-// a hand of cards, fanned around a point below
-function fan(g,list,{r=3.2,step=.2,w=1.05,y=-.4}={}){const n=list.length;list.forEach((f,i)=>{const a=(i-(n-1)/2)*step;g.add(put(card(f,{w}),Math.sin(a)*r,y+Math.cos(a)*r-r,i*.04,0,-a))});g.userData.face=true;}
-// cards standing on a ring, the group spins
-function ring(g,list,{r=2.1,w=.95,tilt=.12}={}){const n=list.length;list.forEach((f,i)=>{const a=i/n*Math.PI*2;const m=put(card(f,{w}),Math.sin(a)*r,0,Math.cos(a)*r,a);g.add(m)});g.rotation.x=tilt;g.userData.spin=.35;}
+// premotio-style showcase: a swirl of work that locks into a rolodex ring, then lays out as a tilted wall, all driven by scroll.
+// Cards bend a little and split their colours while they move, like a camera on a fast pan.
+const MG=new THREE.PlaneGeometry(1,1.3,16,1);
+const MV=`uniform float uBend;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;p.z+=uBend*(p.x*p.x-.25);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+const MF=`uniform sampler2D map,uRnd;uniform vec2 uRep,uOff,uCA;uniform float uO,uB;varying vec2 vUv;void main(){float a=texture2D(uRnd,vUv).r;if(a<.5)discard;vec2 t=vUv*uRep+uOff;
+  vec3 c=vec3(texture2D(map,t+uCA).r,texture2D(map,t).g,texture2D(map,t-uCA).b);c*=uB;gl_FragColor=vec4(c,uO);}`;
+function cardM(f){const u={map:{value:null},uRnd:{value:RND},uRep:{value:new THREE.Vector2(1,1)},uOff:{value:new THREE.Vector2()},uCA:{value:new THREE.Vector2()},uO:{value:1},uB:{value:1},uBend:{value:0}};
+  const m=new THREE.Mesh(MG,new THREE.ShaderMaterial({uniforms:u,vertexShader:MV,fragmentShader:MF,transparent:true,side:THREE.DoubleSide}));
+  TL.load('img/work/'+f+'.webp',tx=>{tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;const r=tx.image.width/tx.image.height,a=1/1.3;if(r>a){u.uRep.value.set(a/r,1);u.uOff.value.set((1-a/r)/2,0)}else{u.uRep.value.set(1,r/a);u.uOff.value.set(0,(1-r/a)/2)}u.map.value=tx;});
+  m.userData.prev=new THREE.Vector3();m.userData.v=0;return m;}
+function flow(g,list,{w=1}={}){const pool=[...list];while(pool.length<24)pool.push(list[pool.length%list.length]);
+  const cards=pool.slice(0,24).map((f,i)=>{const m=cardM(f);m.scale.setScalar(w*.78);m.userData.i=i;g.add(m);return m});
+  g.userData.flow={cards,n:cards.length,w};g.userData.face=true;g.userData.wob=.04;}
+const sm=t=>t*t*(3-2*t),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const _e=new THREE.Euler(),_q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_p=new THREE.Vector3(),_p2=new THREE.Vector3(),_w=new THREE.Vector3();
+const QT=new THREE.Quaternion().setFromEuler(new THREE.Euler(.38,0,0)),QG=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.75,.35,.55));
+function form(k,i,n,T,P,Q){ // 0 swirl, 1 ring, 2 wall
+  if(k==0){const a=i*2.399+T*.45,r=1.3+(i%5)*.42,y=(i/n-.5)*3.6+Math.sin(T*.8+i)*.15;P.set(Math.cos(a)*r,y,Math.sin(a)*r);
+    _e.set(Math.sin(i*1.7+T*.6)*.9,-a+Math.PI/2+Math.sin(T*.5+i)*.5,Math.cos(i*2.3+T*.4)*.7);Q.setFromEuler(_e);}
+  else if(k==1){const a=i/n*Math.PI*2+T*.18,R=2.3;P.set(Math.cos(a)*R,0,Math.sin(a)*R).applyQuaternion(QT);_e.set(0,-a,0);Q.setFromEuler(_e).premultiply(QT);}
+  else{const cols=6,c=i%cols,r=i/cols|0;P.set((c-(cols-1)/2)*1.02,(r-1.5)*1.3,0).applyQuaternion(QG);P.x+=Math.sin(T*.5+c)*.03;Q.copy(QG);}}
+function flowTick(g,T,t){const F=g.userData.flow,n=F.n,d=t-(g.userData.t??0);if(Math.abs(d)>.12)return;
+  const p=cl((d+.05)/.1);
+  F.cards.forEach((c,i)=>{const st=(i%7)/7*.25,q=cl((p-st*.5)/(1-.25*.5));let k0,k1,b;
+    if(q<.42){k0=0;k1=1;b=sm(cl(q/.32))}else{k0=1;k1=2;b=sm(cl((q-.55)/.4))}
+    form(k0,i,n,T,_p,_q);form(k1,i,n,T,_p2,_q2);c.position.copy(_p).lerp(_p2,b);c.quaternion.copy(_q).slerp(_q2,b);
+    c.getWorldPosition(_w);const u=c.userData,v=_w.distanceTo(u.prev)/Math.max(1/120,_dt);u.prev.copy(_w);u.v+=(v-u.v)*.25;
+    const m=c.material.uniforms,ca=cl(u.v*.0009,0,.018);m.uCA.value.set(ca,ca*.35);m.uBend.value=cl(u.v*.012,0,.28)*(i%2?1:-1);
+    const depth=c.position.z;m.uB.value=cl(.62+depth*.12,.35,1.05);m.uO.value=1;c.renderOrder=Math.round(depth*10)+50;});}
 
-mk('story',g=>fan(g,[WK.id[1],WK.booth[0],WK.social[1],WK.jewel[6],WK.food[1],WK.mock[2],WK.id[3]],{r:3.4,step:.19,w:1.02}));
-mk('identity',g=>fan(g,[...WK.id,WK.mock[0]],{step:.21,w:1.08}));
-mk('growth',g=>{WK.social.slice(0,4).forEach((f,i)=>g.add(put(card(f,{w:.92+i*.06}),(i-1.5)*1.05,-.9+i*.45,i*.05,0,0)));
-  g.userData.face=true;});
-mk('experience',g=>ring(g,WK.booth,{r:2.2,w:1}));
-mk('visual',g=>fan(g,[WK.food[0],WK.jewel[0],WK.food[1],WK.jewel[3],WK.food[2],WK.jewel[7]],{step:.2,w:1.06}));
-mk('domination',g=>{[[0,1.05],[-1.05,-.35],[1.05,-.35],[-2.1,-1.75],[0,-1.75],[2.1,-1.75]].forEach(([x,y],i)=>g.add(put(card([WK.mock[1],WK.mock[3],WK.mock[4],WK.id[2],WK.social[4],WK.booth[3]][i],{w:.9}),x,y+.4,-Math.abs(x)*.12)));g.userData.face=true;});
-mk('stairs',g=>{[WK.id[4],WK.social[2],WK.booth[2],WK.jewel[4]].forEach((f,i)=>g.add(put(card(f,{w:.95,glowC:i==3?C.mag:C.teal}),-1.65+i*1.1,-1.3+i*.75,-i*.25,0,0)));g.userData.face=true;});
-mk('brain',g=>{const L=[...WK.jewel,...WK.social,...WK.food].slice(0,14),n=L.length;L.forEach((f,i)=>{const y=1-2*(i+.5)/n,rr=Math.sqrt(1-y*y),a=i*2.39996;const m=put(card(f,{w:.58,glowC:i%3?C.teal:C.vio}),Math.cos(a)*rr*1.9,y*1.7,Math.sin(a)*rr*1.9);m.lookAt(m.position.clone().multiplyScalar(2));g.add(m)});g.userData.spin=.3;});
-mk('pillars',g=>{[WK.food[2],WK.social[5],WK.id[0]].forEach((f,i)=>g.add(put(card(f,{w:1.15,glowC:[C.teal,C.vio,C.mag][i]}),(i-1)*1.35,(i-1)*-.12+(i==1?.25:0),i==1?.3:0,(i-1)*-.15)));g.userData.face=true;});
-mk('orbit',g=>{const hub=new THREE.Mesh(new THREE.SphereGeometry(.45,40,40),glossy(C.teal,{metalness:.4}));g.add(hub);const o=new THREE.Group();[WK.food[0],WK.mock[0],WK.booth[4],WK.social[3],WK.id[1],WK.jewel[2]].forEach((f,i)=>{const a=i/6*Math.PI*2;const m=put(card(f,{w:.7}),Math.sin(a)*2,Math.sin(a*2)*.25,Math.cos(a)*2,a);o.add(m)});g.add(o);g.userData.spin=.25;g.rotation.x=.15;});
+const put=(m,x,y,z,ry=0,rz=0)=>{m.position.set(x,y,z);m.rotation.set(0,ry,rz);m.userData.y0=y;m.userData.home=m.position.clone();m.userData.r0=m.rotation.clone();
+  m.userData.off=new THREE.Vector3((Math.random()-.5)*5+Math.sign(x||Math.random()-.5)*2,(Math.random()-.5)*3.5,-3-Math.random()*4);m.userData.spin=(Math.random()-.5)*2.4;m.userData.st=Math.random()*.35;m.userData.e=1;return m};
+// a hand of cards, fanned around a point below
+function fan(g,list,{r=3.2,step=.2,w=1.05,y=-.4,glowC=C.teal}={}){const n=list.length;list.forEach((f,i)=>{const a=(i-(n-1)/2)*step;g.add(put(card(f,{w,glowC}),Math.sin(a)*r,y+Math.cos(a)*r-r,i*.04,0,-a))});g.userData.face=true;}
+// cards standing on a ring, the group spins
+function ring(g,list,{r=2.1,w=.95,tilt=.12,glowC=C.teal}={}){const n=list.length;list.forEach((f,i)=>{const a=i/n*Math.PI*2;const m=put(card(f,{w,glowC}),Math.sin(a)*r,0,Math.cos(a)*r,a);g.add(m)});g.rotation.x=tilt;g.userData.spin=.35;}
+
+/* profile art (from the company profile) as glowing planes: black drops out with additive blending */
+function art(url,h=2.4,op=1){const mat=new THREE.MeshBasicMaterial({transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,color:0xd8d8d8,side:THREE.DoubleSide});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);m.scale.set(h*.75,h,1);
+  TL.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;mat.map=t;mat.needsUpdate=true;m.scale.set(h*t.image.width/t.image.height,h,1)});return m;}
+const heroArt=art('img/pf/splash.jpg',14,.95);heroArt.position.set(0,4.4,-16);scene.add(heroArt);
+
+mk('story',g=>flow(g,[...WK.id,...WK.booth,...WK.social,...WK.food,...WK.jewel.slice(0,4)],{w:1}));
+mk('face',g=>{g.add(put(art('img/pf/face.jpg',3.3),0,0,-.3));g.userData.face=true;g.userData.k=mobile?1.5:1.6;});
+mk('stairs',g=>{[WK.id[4],WK.social[2],WK.booth[2],WK.jewel[4]].forEach((f,i)=>g.add(put(card(f,{w:.95,glowC:[C.teal,C.mag,C.org,C.gold][i]}),-1.65+i*1.1,-1.3+i*.75,-i*.25,0,0)));g.userData.face=true;});
+mk('brain',g=>{g.add(put(art('img/pf/brain.jpg',2.9),0,.15,-.4));[WK.jewel[1],WK.social[0],WK.food[2],WK.booth[1],WK.id[2],WK.mock[3]].forEach((f,i)=>{const a=i/6*Math.PI*2+.5;g.add(put(card(f,{w:.48,glowC:[C.teal,C.mag,C.org,C.gold,C.vio,C.blue][i]}),Math.cos(a)*2.55,Math.sin(a)*1.75,.2))});g.userData.face=true;});
+mk('identity',g=>flow(g,[...WK.id,...WK.mock,...WK.social,...WK.id,...WK.mock],{w:1}));
+mk('growth',g=>{WK.social.slice(0,4).forEach((f,i)=>g.add(put(card(f,{w:.92+i*.06,glowC:C.mag}),(i-1.5)*1.05,-.9+i*.45,i*.05,0,0)));g.userData.face=true;});
+mk('experience',g=>ring(g,WK.booth,{r:2.2,w:1,glowC:C.org}));
+mk('visual',g=>flow(g,[...WK.food,...WK.jewel,...WK.food,...WK.booth],{w:1}));
+mk('domination',g=>{[[0,1.05],[-1.05,-.35],[1.05,-.35],[-2.1,-1.75],[0,-1.75],[2.1,-1.75]].forEach(([x,y],i)=>g.add(put(card([WK.mock[1],WK.mock[3],WK.mock[4],WK.id[2],WK.social[4],WK.booth[3]][i],{w:.9,glowC:C.gold}),x,y+.4,-Math.abs(x)*.12)));g.userData.face=true;});
+mk('pillars',g=>{g.add(put(art('img/pf/splash2.jpg',3.4,.8),0,.1,-.8));[WK.food[2],WK.social[5],WK.id[0]].forEach((f,i)=>g.add(put(card(f,{w:1.15,glowC:[C.teal,C.mag,C.org][i]}),(i-1)*1.35,(i-1)*-.12+(i==1?.25:0),i==1?.3:0,(i-1)*-.15)));g.userData.face=true;});
+mk('lion',g=>{g.add(put(art('img/pf/lion.jpg',3.4),0,0,-.3));g.userData.face=true;g.userData.k=mobile?1.5:1.6;});
+mk('orbit',g=>{const hub=new THREE.Mesh(new THREE.SphereGeometry(.45,40,40),glossy(C.teal,{metalness:.4}));g.add(hub);const o=new THREE.Group();[WK.food[0],WK.mock[0],WK.booth[4],WK.social[3],WK.id[1],WK.jewel[2]].forEach((f,i)=>{const a=i/6*Math.PI*2;const m=put(card(f,{w:.7,glowC:[C.teal,C.mag,C.org,C.gold,C.vio,C.teal][i]}),Math.sin(a)*2,Math.sin(a*2)*.25,Math.cos(a)*2,a);o.add(m)});g.add(o);g.userData.spin=.25;g.rotation.x=.15;});
 mk('finale',g=>{const l=logo.clone();l.scale.setScalar(.4);l.position.set(0,1.2,-3);g.add(l);
-  const step=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.12,80),glossy(0x0e2a27,{metalness:.5}));step.position.y=-1.5;g.add(step);
+  const step=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.12,80),glossy(0x1a1a1e,{metalness:.5}));step.position.y=-1.5;g.add(step);
   const halo=new THREE.Mesh(new THREE.TorusGeometry(2.25,.05,10,160),glow(C.mint));halo.rotation.x=Math.PI/2;halo.position.y=-1.43;g.add(halo);g.userData.spin=.2;});
 
 /* ---------- layout: map sections to positions on the way ---------- */
@@ -481,7 +738,7 @@ function layout(){
   maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   secs.forEach(s=>{const name=s.dataset.obj;if(!name)return;const o=objs[name];
     const mid=s.offsetTop+s.offsetHeight/2-innerHeight/2;const t=Math.min(.985,Math.max(0,mid/maxScroll)+AHEAD);
-    const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?1:-1)*(s.querySelector('.w2')?4.6:3.5));
+    const{p,side}=frame(t);const isR=!s.classList.contains('r');const off=mobile?0:(name=='finale'||name=='pillars'?0:(isR?1:-1)*(s.querySelector('.w2')?4.6:(name=='face'||name=='lion'||name=='brain')?3.9:3.5));
     o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?(name=='finale'?1.3:2.0):(name=='pillars'?3.3:.25));o.userData.t=t;
     if(name=='finale')o.position.addScaledVector(UP,1.4);
     if(mobile)o.scale.setScalar(.72);});
@@ -495,9 +752,9 @@ addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);layout();readScroll();ScrollTrigger.refresh()});
 
 const hudLis=[...document.querySelectorAll('#hudl li')],hudf=document.getElementById('hudf'),km=document.getElementById('km');
-const clock=new THREE.Clock();const look=new THREE.Vector3(),tmp=new THREE.Vector3();
+const clock=new THREE.Clock();let _dt=1/60;const look=new THREE.Vector3(),tmp=new THREE.Vector3();
 function tick(){
-  const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;
+  const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;_dt=dt;
   cur+=(target-cur)*(1-Math.pow(.0009,dt));const t=Math.min(Math.max(cur,0),.995);
   pt.x+=(ptr.x-pt.x)*.05;pt.y+=(ptr.y-pt.y)*.05;
   const{p,side}=frame(t);camera.position.copy(p).addScaledVector(side,pt.x*.9).addScaledVector(UP,-pt.y*.6);
@@ -507,13 +764,17 @@ function tick(){
   rim2.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,4).addScaledVector(UP,-1);
   roadMat.uniforms.uTime.value=T;
   // hero logo
-  const h=Math.min(t/.035,1);logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=4.6+Math.sin(T*.8)*.08+h*2.2;
+  const h=Math.min(t/.035,1);heroArt.position.y=logo.position.y-.2;heroArt.material.opacity=.95*(1-h);heroArt.visible=h<1;heroArt.rotation.z=Math.sin(T*.15)*.04;logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=LY+Math.sin(T*.8)*.08+h*2.2;
   for(const k in objs){const o=objs[k];o.rotation.y+=dt*o.userData.spin;if(o.userData.orb)o.userData.orb.rotation.y-=dt*.5;
-    if(o.userData.face){o.lookAt(camera.position);o.rotateY(Math.sin(T*.7)*.35)}
-    const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1.3)*(.55+.45*Math.max(0,1-d/.06))*(o.userData.k||1);o.scale.setScalar(s);o.visible=d<.12;}
+    if(o.userData.face){o.lookAt(camera.position);o.rotateY(Math.sin(T*.7)*(o.userData.wob??.35))}if(o.userData.flow)flowTick(o,T,t);
+    const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1.3)*(.55+.45*Math.max(0,1-d/.06))*(o.userData.k||1);o.scale.setScalar(s);o.visible=d<.12;
+    const rv=Math.min(1,Math.max(0,(.085-d)/.06));o.traverse(c=>{if(c.userData.home){const st=c.userData.st,x=Math.min(1,Math.max(0,(rv-st)/(1-st)));c.userData.e=1-Math.pow(1-x,3);}});}
   rings.forEach((r,i)=>r.rotation.z+=dt*(i%2?.2:-.15));
-  for(const c of floaters)c.position.y=c.userData.y0+Math.sin(T*1.2+c.userData.ph)*.06;
+  for(const c of floaters){const u=c.userData;if(!u.home)continue;const e=u.e,q=1-e;c.position.copy(u.home).addScaledVector(u.off,q);c.position.y+=Math.sin(T*1.2+u.ph)*.06;
+    c.rotation.set(u.r0.x+q*.6,u.r0.y+u.spin*q+Math.sin(T*.6+u.ph)*.05,u.r0.z+u.spin*q*.5);c.visible=e>.01;
+    const fd=e*(u.fade??1);c.material.opacity=fd;c.children.forEach((h,i)=>h.material.opacity=fd*[1,.8,.16][i]);}
   hudf.style.transform=`scaleY(${t})`;km.textContent=(t*LEN/100).toFixed(2);
+  sky.position.copy(camera.position);gals.forEach((g,i)=>g.userData.spinner.rotation.z+=dt*(.012+i*.004));lifeTick(dt,T);
   composer.render();requestAnimationFrame(tick);
 }
 
@@ -529,7 +790,7 @@ gsap.from('#contact .big',{y:60,opacity:0,duration:1.2,ease:'expo.out',scrollTri
 /* ---------- boot ---------- */
 const lbar=document.getElementById('lbar'),lpc=document.getElementById('lpc');const L={v:0};
 renderer.compile(scene,camera);layout();readScroll();
-gsap.to(L,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>{lbar.style.width=L.v+'%';lpc.textContent='Building the way · '+Math.round(L.v)+'%'},onComplete:()=>{
+gsap.to(L,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>{lbar.style.width=L.v+'%';lpc.textContent='Entering the experience · '+Math.round(L.v)+'%'},onComplete:()=>{
   gsap.to('#loader',{opacity:0,duration:.7,onComplete:()=>document.getElementById('loader').remove()});
   logo.children.forEach((m,i)=>{if(m.userData.i===undefined)return;gsap.from(m.position,{x:(i-1.5)*6,y:i%2?-5:5,z:-8,duration:1.8,ease:'expo.out',delay:.1*i});gsap.from(m.rotation,{z:(i%2?1:-1)*1.2,y:1.5,duration:1.8,ease:'expo.out',delay:.1*i});});
   gsap.from('#top>*',{y:40,opacity:0,stagger:.1,duration:1,ease:'expo.out',delay:.5});}});
