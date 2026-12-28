@@ -619,7 +619,7 @@ const GC=[C.teal,C.blue,C.vio,C.mag,C.org,C.gold],ARC=new THREE.TorusGeometry(3.
 for(let i=1;i<8;i++){const t=.07+i*.118;if(t>.96)break;const{p,tg}=frame(t);const g=new THREE.Group();
   for(let k=0;k<6;k++){const c=GC[(k+i)%6],a=new THREE.Mesh(ARC,new THREE.MeshBasicMaterial({color:c,toneMapped:false}));a.rotation.z=k*Math.PI/3;g.add(a);
     const b=new THREE.Mesh(ARC2,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.7,toneMapped:false}));b.rotation.z=k*Math.PI/3+.5;g.add(b);}
-  g.position.copy(p);g.lookAt(p.clone().add(tg));scene.add(g);rings.push(g);}
+  g.position.copy(p);g.lookAt(p.clone().add(tg));rings.push(g);}
 
 // dust particles along the way
 const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
@@ -961,12 +961,12 @@ const D2R=Math.PI/180,ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));r
 function rot(d,p){const c=Math.cos(p*D2R),s=Math.sin(p*D2R),y=d.y*c-d.z*s,z=d.y*s+d.z*c;d.y=y;d.z=z;return d;}
 function camMap(url,{hfov,aspect,pitch=0,cols=150,rows=96,depth}){const tx=Math.tan(hfov*D2R/2),ty=tx/aspect;
   const pos=new Float32Array((cols+1)*(rows+1)*3),uvs=new Float32Array((cols+1)*(rows+1)*2),idx=[];
-  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const u=i/cols,v=j/rows,k=j*(cols+1)+i;
+  const M=.32;for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const u=-M+(1+2*M)*i/cols,v=-M+(1+2*M)*j/rows,k=j*(cols+1)+i;
     const d=rot(new THREE.Vector3((u*2-1)*tx,(1-v*2)*ty,-1).normalize(),pitch),r=depth(u,v,d);pos.set([d.x*r,d.y*r,d.z*r],k*3);uvs.set([u,1-v],k*2);
     if(i<cols&&j<rows){const a=k,b=k+1,c=k+cols+1,e=c+1;idx.push(a,c,b,b,c,e);}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uvs,2));g.setIndex(idx);
   const m=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:1,toneMapped:false,side:THREE.DoubleSide});
-  TL.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;m.map=t;m.needsUpdate=true;},undefined,()=>{});
+  TL.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;m.map=t;m.needsUpdate=true;},undefined,()=>{});
   const mesh=new THREE.Mesh(g,m);mesh.frustumCulled=false;return mesh;}
 // 1. Riyadh from above: the ground below the horizon, the far skyline and the sky
 const AE={hfov:70,aspect:5824/3264,pitch:-12,H:320};
@@ -999,9 +999,9 @@ officeG.add(new THREE.AmbientLight(0xffffff,.6));{const l=new THREE.PointLight(C
 // camera moves, in each stage's own space: [u, position, look target, field of view]
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z),lookA=rot(V3(0,0,-1),AE.pitch).multiplyScalar(1500);
 const STG=[
-  {g:aerialG,m:aerialM,a:0,b:.48,fov:38,keys:[[0,V3(0,60,90),lookA.clone().add(V3(0,-30,0))],[.5,V3(0,30,-80),lookA.clone().add(V3(40,-90,0))],[1,V3(40,-60,-380),lookA.clone().add(V3(110,-200,0))]]},
-  {g:streetG,m:streetM,a:.5,b:.76,fov:mobile?55:28,keys:[[0,V3(0,1.6,8),V3(0,40,-190)],[.6,V3(0,2.2,-22),V3(0,95,-190)],[1,V3(0,3,-40),V3(0,150,-185)]]},
-  {g:officeG,m:officeM,a:.78,b:1,fov:40,keys:[[0,V3(0,.2,1.6),V3(0,0,-10)],[1,V3(-1.4,.25,-3.2),offW.position.clone().add(V3(0,-.4,0))]]}];
+  {g:aerialG,m:aerialM,a:0,b:.48,fov:34,keys:[[0,V3(0,60,90),lookA.clone().add(V3(0,-30,0))],[.5,V3(0,30,-80),lookA.clone().add(V3(40,-90,0))],[1,V3(40,-60,-380),lookA.clone().add(V3(110,-200,0))]]},
+  {g:streetG,m:streetM,a:.5,b:.76,fov:mobile?50:25,keys:[[0,V3(0,1.6,8),V3(0,40,-190)],[.6,V3(0,2.2,-22),V3(0,95,-190)],[1,V3(0,3,-40),V3(0,150,-185)]]},
+  {g:officeG,m:officeM,a:.78,b:1,fov:34,keys:[[0,V3(0,.2,1.6),V3(0,0,-10)],[1,V3(-1.4,.25,-3.2),offW.position.clone().add(V3(0,-.4,0))]]}];
 function stageCam(st,s,out){const k=st.keys;let i=0;while(i<k.length-2&&s>k[i+1][0])i++;const a=k[i],b=k[i+1],t=ss(a[0],b[0],s)*.7+Math.min(1,Math.max(0,(s-a[0])/(b[0]-a[0])))*.3;
   out.position.lerpVectors(a[1],b[1],t).add(st.g.position);_cl.lerpVectors(a[2],b[2],t).add(st.g.position);out.lookAt(_cl);}
 let inCity=false,rCut=2,rOffice=3;const _cl=new THREE.Vector3();
