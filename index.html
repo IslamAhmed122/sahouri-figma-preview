@@ -666,7 +666,7 @@ const glow=c=>new THREE.MeshBasicMaterial({color:c});
 const wire=c=>new THREE.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:.35});
 
 /* ---------- hero logo: extruded W ---------- */
-const logo=new THREE.Group();const LY=mobile?4.6:3.55;
+const logo=new THREE.Group();let LY=mobile?4.6:3.55,LS=mobile?1:.72;const LZ=mobile?-20:-24;
 {
   const bands=[[[8,10],[44,10],[82,94],[46,94]],[[46,94],[82,94],[118,10],[82,10]],[[82,10],[118,10],[154,94],[118,94]],[[118,94],[154,94],[192,10],[156,10]]];
   const cols=[0xA8EBD0,0x1F9A70,0x3CC08F,0xC2F2DE],s=.06;
@@ -674,8 +674,17 @@ const logo=new THREE.Group();const LY=mobile?4.6:3.55;
     const g=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:4});g.translate(0,0,-.45+(i%2?-.06:0));
     const m=new THREE.Mesh(g,glossy(cols[i],{metalness:i%2?.35:.2,roughness:i%2?.3:.28,envMapIntensity:.7}));m.userData.i=i;logo.add(m);});
   
-  logo.position.set(0,LY,-11);if(!mobile)logo.scale.setScalar(.72);scene.add(logo);
+  logo.position.set(0,LY,LZ);logo.scale.setScalar(LS);scene.add(logo);
 }
+// big W sitting behind the headline: place it where the headline is on screen, at a set share of the screen width
+const _hc=new THREE.PerspectiveCamera();
+function heroFit(){_hc.fov=BASEFOV;_hc.aspect=innerWidth/innerHeight;_hc.near=.1;_hc.far=600;_hc.updateProjectionMatrix();
+  _hc.position.copy(curve.getPointAt(0));_hc.lookAt(curve.getPointAt(.018).add(UP.clone().multiplyScalar(.15)));_hc.updateMatrixWorld();
+  const ndcY=mobile?-.02:-.1,dir=new THREE.Vector3(0,ndcY,.5).unproject(_hc).sub(_hc.position).normalize();
+  const k=(LZ-_hc.position.z)/dir.z,pos=_hc.position.clone().addScaledVector(dir,k);
+  const D=_hc.position.distanceTo(pos),visW=2*D*Math.tan(BASEFOV*Math.PI/360)*_hc.aspect;
+  LY=pos.y;LS=(mobile?.9:.56)*visW/11;logo.position.x=pos.x;logo.position.y=LY;logo.scale.setScalar(LS);}
+heroFit();
 
 /* ---------- opening: a splash of the profile's colours gathers into the W ---------- */
 const OB={p:0};
@@ -867,7 +876,7 @@ let target=0,cur=Q.has('p')?+Q.get('p'):0;const ptr={x:0,y:0},pt={x:0,y:0};
 const readScroll=()=>{target=Q.has('p')?+Q.get('p'):scrollY/maxScroll};
 addEventListener('scroll',readScroll,{passive:true});
 addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY/innerHeight-.5});
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);layout();readScroll();ScrollTrigger.refresh()});
+addEventListener('resize',()=>{heroFit();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);layout();readScroll();ScrollTrigger.refresh()});
 
 const hudLis=[...document.querySelectorAll('#hudl li')],hudf=document.getElementById('hudf'),km=document.getElementById('km');
 const clock=new THREE.Clock();let _dt=1/60,camRoll=0,lookInit=false;const look=new THREE.Vector3(),tmp=new THREE.Vector3(),lookSm=new THREE.Vector3(),camSm=new THREE.Vector3();
@@ -888,7 +897,7 @@ function tick(){
   rim2.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,4).addScaledVector(UP,-1);
   roadMat.uniforms.uTime.value=T;
   // hero logo
-  const h=Math.min(t/.035,1);heroArt.position.y=logo.position.y-.2;heroArt.material.opacity=.95*(1-h);heroArt.visible=h<1;heroArt.rotation.z=Math.sin(T*.15)*.04;logo.rotation.y=Math.sin(T*.4)*.25+pt.x*.4-h*.6;logo.rotation.x=pt.y*.2+h*.5;logo.position.y=LY+Math.sin(T*.8)*.08+h*2.2;
+  const h=Math.min(t/.035,1);heroArt.position.y=logo.position.y-.2*LS;heroArt.position.x=logo.position.x;heroArt.position.z=LZ-5;heroArt.scale.setScalar(LS/.72*.85);heroArt.material.opacity=.95*(1-h);heroArt.visible=h<1;heroArt.rotation.z=Math.sin(T*.15)*.04;logo.rotation.y=Math.sin(T*.4)*.12+pt.x*.18-h*.6;logo.rotation.x=pt.y*.1+h*.5;logo.position.y=LY+Math.sin(T*.8)*.06+h*2.2*LS;
   for(const k in objs){const o=objs[k];o.rotation.y+=dt*o.userData.spin;if(o.userData.orb)o.userData.orb.rotation.y-=dt*.5;
     if(o.userData.face){o.lookAt(camera.position);o.rotateY(Math.sin(T*.7)*(o.userData.wob??.35))}if(o.userData.flow)flowTick(o,T,t);
     const d=Math.abs(t-(o.userData.t??0));const s=(mobile?.72:1.3)*(.55+.45*Math.max(0,1-d/.06))*(o.userData.k||1);o.scale.setScalar(s);o.visible=d<.12&&t>.012;
