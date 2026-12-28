@@ -571,15 +571,20 @@ const frame=t=>{const p=curve.getPointAt(t),tg=curve.getTangentAt(t),side=new TH
 
 // light trails: streaks of light running along the road like traffic at night
 const ROADPTS=[...Array(2401)].map((_,i)=>frame(i/2400));
-const trails=(()=>{const n=mobile?120:260,pos=new Float32Array(n*6),col=new Float32Array(n*6),data=[];
+const TSEG=8;const trails=(()=>{const n=mobile?110:220,pos=new Float32Array(n*TSEG*6),col=new Float32Array(n*TSEG*6),data=[];
   for(let i=0;i<n;i++)data.push({u:Math.random(),v:.0015+Math.random()*.004,lane:(Math.random()<.5?-1:1)*(.25+Math.random()*.75),h:-.9+Math.random()*.25,c:Math.random()});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
   const mat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});const ls=new THREE.LineSegments(g,mat);ls.frustumCulled=false;scene.add(ls);return{g,data,n};})();
 const _tc=new THREE.Color(),_wh=new THREE.Color(0xffffff);
 function trailTick(dt,boost,tint){const P=trails.g.attributes.position.array,Cc=trails.g.attributes.color.array;
-  trails.data.forEach((d,i)=>{d.u=(d.u+d.v*dt*(1+boost*6))%1;const len=.004+boost*.01,a=ROADPTS[Math.round(d.u*2400)],b=ROADPTS[Math.round(Math.max(0,d.u-len)*2400)];
-    const pa=a.p.clone().addScaledVector(a.side,d.lane).addScaledVector(UP,d.h),pb=b.p.clone().addScaledVector(b.side,d.lane).addScaledVector(UP,d.h);
-    P.set([pa.x,pa.y,pa.z,pb.x,pb.y,pb.z],i*6);_tc.copy(tint).lerp(_wh,d.c*.6);Cc.set([_tc.r*1.6,_tc.g*1.6,_tc.b*1.6,0,0,0],i*6);});
+  const len=.003+Math.min(boost,1)*.004;
+  trails.data.forEach((d,i)=>{d.u=(d.u+d.v*dt*(1+Math.min(boost,1)*4))%1;_tc.copy(tint).lerp(_wh,d.c*.6);
+    // the streak follows the road in short steps, so it bends with the curve instead of cutting across it
+    for(let k=0;k<TSEG;k++){const ua=Math.max(0,d.u-len*k/TSEG),ub=Math.max(0,d.u-len*(k+1)/TSEG),a=ROADPTS[Math.round(ua*2400)],b=ROADPTS[Math.round(ub*2400)];
+      const o=(i*TSEG+k)*6,fa=1.6*(1-k/TSEG),fb=1.6*(1-(k+1)/TSEG);
+      P[o]=a.p.x+a.side.x*d.lane;P[o+1]=a.p.y+a.side.y*d.lane+d.h;P[o+2]=a.p.z+a.side.z*d.lane;
+      P[o+3]=b.p.x+b.side.x*d.lane;P[o+4]=b.p.y+b.side.y*d.lane+d.h;P[o+5]=b.p.z+b.side.z*d.lane;
+      Cc[o]=_tc.r*fa;Cc[o+1]=_tc.g*fa;Cc[o+2]=_tc.b*fa;Cc[o+3]=_tc.r*fb;Cc[o+4]=_tc.g*fb;Cc[o+5]=_tc.b*fb;}});
   trails.g.attributes.position.needsUpdate=true;trails.g.attributes.color.needsUpdate=true;}
 
 // milestone rings
@@ -804,7 +809,7 @@ mk('finale',g=>{const l=logo.clone();l.scale.setScalar(.4);l.position.set(0,1.2,
 const secs=[...document.querySelectorAll('section[data-ch]')];
 const AHEAD=.026;let maxScroll=1,STOPS=[0,1];
 const ease5=u=>u*u*u*(u*(u*6-15)+10);
-function filmT(r){for(let k=0;k<STOPS.length-1;k++){const a=STOPS[k],b=STOPS[k+1];if(r>=a&&r<=b&&b>a)return a+(b-a)*(.35*u5(r,a,b)+.65*ease5((r-a)/(b-a)));}return r;}
+function filmT(r){for(let k=0;k<STOPS.length-1;k++){const a=STOPS[k],b=STOPS[k+1];if(r>=a&&r<=b&&b>a)return a+(b-a)*(.6*u5(r,a,b)+.4*ease5((r-a)/(b-a)));}return r;}
 const u5=(r,a,b)=>(r-a)/(b-a);
 function layout(){
   maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
@@ -863,14 +868,19 @@ addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);layout();readScroll();ScrollTrigger.refresh()});
 
 const hudLis=[...document.querySelectorAll('#hudl li')],hudf=document.getElementById('hudf'),km=document.getElementById('km');
-const clock=new THREE.Clock();let _dt=1/60,camRoll=0;const look=new THREE.Vector3(),tmp=new THREE.Vector3();
+const clock=new THREE.Clock();let _dt=1/60,camRoll=0,lookInit=false;const look=new THREE.Vector3(),tmp=new THREE.Vector3(),lookSm=new THREE.Vector3(),camSm=new THREE.Vector3();
 function tick(){
   const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;_dt=dt;
   cur+=(target-cur)*(1-Math.pow(.0009,dt));const t=Math.min(Math.max(filmT(Math.min(Math.max(cur,0),1)),0),.995);
   pt.x+=(ptr.x-pt.x)*.05;pt.y+=(ptr.y-pt.y)*.05;
-  const{p,side}=frame(t);camera.position.copy(p).addScaledVector(side,pt.x*.9).addScaledVector(UP,-pt.y*.6);
-  look.copy(curve.getPointAt(Math.min(t+.018,1))).addScaledVector(UP,.15);camera.lookAt(look);
-  {const t1=curve.getTangentAt(t),t2=curve.getTangentAt(Math.min(t+.012,1));camRoll+=((t2.x-t1.x)*-9-t1.x*.1-camRoll)*Math.min(1,dt*2.5);camera.rotateZ(camRoll);}
+  const{p,side}=frame(t);tmp.copy(p).addScaledVector(side,pt.x*.9).addScaledVector(UP,-pt.y*.6);
+  look.copy(curve.getPointAt(Math.min(t+.018,1))).addScaledVector(UP,.15);
+  // smooth both the camera and where it looks, so curves turn like a camera on a crane, not a snap
+  if(!lookInit){camSm.copy(tmp);lookSm.copy(look);lookInit=true;}
+  camSm.lerp(tmp,1-Math.exp(-dt*9));lookSm.lerp(look,1-Math.exp(-dt*4.5));camera.position.copy(camSm);camera.lookAt(lookSm);
+  // gentle bank into the turn, from how fast the road changes direction, capped so it never tips
+  {const t1=curve.getTangentAt(t),t2=curve.getTangentAt(Math.min(t+.02,1));const yaw=t1.x*t2.z-t1.z*t2.x;const want=Math.max(-.06,Math.min(.06,yaw*.9));
+   camRoll+=(want-camRoll)*(1-Math.exp(-dt*2));camera.rotateZ(camRoll);}
   sectionTint(t,dt);trailTick(dt,warpV,TINT);
   rim.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,-4).addScaledVector(UP,3);
   rim2.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,4).addScaledVector(UP,-1);
