@@ -324,7 +324,6 @@ html.nogl .cycle span.on{opacity:1;transform:none}
 </nav>
 
 <div id="cityCap" class="ccap"><b>Riyadh</b><span>Saudi Arabia</span></div><div id="cityCap2" class="ccap c2"><span>Brand behavior. Engineered for growth.</span></div>
-<div id="looks" dir="rtl"><span>طريقة الدخول</span><button data-m="0" class="on">1 عبور من قلب الـ W</button><button data-m="1">2 طبقات</button><button data-m="2">3 ومضة نور</button><button data-m="3">4 باب</button></div>
 <div class="hud" aria-hidden="true"><ol id="hudl"><li>Start</li><li>Why</li><li>The Way</li><li>Method</li><li>Neuro</li><li>Divisions</li><li>Results</li><li>Partners</li><li>Clients</li><li>Let's</li></ol><div class="track"><i id="hudf"></i></div></div>
 <div class="coords" aria-hidden="true">THE WAY · <b id="km">0.00</b> KM TRAVELLED</div>
 
@@ -554,7 +553,7 @@ const film=new ShaderPass({uniforms:{tDiffuse:{value:null},uAmt:{value:0},uT:{va
   fragmentShader:`uniform sampler2D tDiffuse;uniform float uAmt,uT,uFlash,uMist,uFly,uDown,uSteps,uDip;uniform vec2 uRes;uniform vec3 uTint;varying vec2 vUv;
     float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
     float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-    float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+    float h3(vec3 p){vec3 q=fract(p*.1031);q+=dot(q,q.zyx+31.32);return fract((q.x+q.y)*q.z);}
     float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
       return mix(mix(mix(h3(i),h3(i+vec3(1.,0.,0.)),f.x),mix(h3(i+vec3(0.,1.,0.)),h3(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(h3(i+vec3(0.,0.,1.)),h3(i+vec3(1.,0.,1.)),f.x),mix(h3(i+vec3(0.,1.,1.)),h3(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}
     float fb3(vec3 p,int o){float s=0.,a=.5;for(int i=0;i<5;i++){if(i>=o)break;s+=a*n3(p);p=p*2.03+vec3(1.7,-.3,.9);a*=.5;}return s;}
@@ -873,7 +872,7 @@ function burstTick(){const p=OB.p;if(p>=1){burst.visible=false;if(ENTRY!=2)shock
   const q=Math.min(1,p/.45);shock.position.copy(logo.position);shock.scale.setScalar(.5+q*14);shock.material.opacity=(1-q)*(1-q)*.9;shock.lookAt(camera.position);}
 
 /* ---------- four ways to go into the W, picked from the switcher on the hero ---------- */
-let ENTRY=0;const _ed=new THREE.Vector3(),_ep=new THREE.Vector3(),_et=new THREE.Vector3(),_eb=new THREE.Vector3();
+let ENTRY=3;const _ed=new THREE.Vector3(),_ep=new THREE.Vector3(),_et=new THREE.Vector3(),_eb=new THREE.Vector3();
 document.querySelectorAll('#looks button').forEach(b=>b.addEventListener('click',()=>{ENTRY=+b.dataset.m;document.querySelectorAll('#looks button').forEach(x=>x.classList.toggle('on',x==b));
   const y0=scrollY;if(y0>innerHeight*.15)scrollTo({top:0,behavior:'smooth'});}));
 function entryTick(h,T){const e=h*h*(3-2*h),lk=document.getElementById('looks');if(lk)lk.classList.toggle('off',h>.9);
@@ -1190,7 +1189,7 @@ let inCity=false,rCut=2,rOffice=3;const _cl=new THREE.Vector3();
 const ccap=document.getElementById('cityCap'),ccap2=document.getElementById('cityCap2');
 function cityFrame(rr,dt,T){const u=Math.min(1,Math.max(0,(rr-rCut)/Math.max(.001,rOffice-rCut)));const now=rr>=rCut;
   if(now!==inCity){inCity=now;RP.scene=now?cityScene:scene;(now?cityScene:scene).add(sky);gals.forEach(g=>g.visible=!now);sky.traverse(o=>{if(o.userData.breath)o.visible=!now;});camera.far=now?9000:600;}
-  film.uniforms.uMist.value=rr<rCut?ss(rCut-.02,rCut,rr):1-ss(.1,.26,u);film.uniforms.uFly.value=rr*900;film.uniforms.uDown.value=now?-u*70:0;film.uniforms.uDip.value=0;
+  film.uniforms.uMist.value=rr<rCut?ss(rCut-.01,rCut,rr):1-ss(.1,.26,u);film.uniforms.uFly.value=(rr-rCut+.05)*900;film.uniforms.uDown.value=now?-u*70:0;film.uniforms.uDip.value=0;
   if(ccap)ccap.style.opacity=now?ss(.24,.3,u)*(1-ss(.42,.47,u)):0;
   if(ccap2)ccap2.style.opacity=now?ss(.56,.6,u)*(1-ss(.7,.74,u)):0;
   if(!now)return;
