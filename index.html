@@ -590,10 +590,10 @@ const frame=t=>{const p=curve.getPointAt(t),tg=curve.getTangentAt(t),side=new TH
   var roadMat=new THREE.ShaderMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uTime:{value:0},uRun:{value:0},uSpd:{value:0},uTint:{value:new THREE.Color(C.teal)},uMix:{value:.55}},
     vertexShader:`uniform vec3 uTint;uniform float uMix;varying vec2 vUv;varying vec3 vC;varying float vD;void main(){vUv=uv;vC=mix(color,uTint,uMix);vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
     fragmentShader:`uniform float uTime,uRun,uSpd;varying vec2 vUv;varying vec3 vC;varying float vD;float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){float x=abs(vUv.x-.5)*2.;float edge=smoothstep(.82,.98,x)*(1.-smoothstep(.98,1.,x));
-      float dash=step(.55-uSpd*.35,fract(vUv.y*.35-uTime*.9-uRun))*(1.-smoothstep(.03,.08,x));float grid=smoothstep(.96-uSpd*.2,1.,fract(vUv.y*.5-uRun*1.3))*(.35+uSpd*.5);
+      float dash=step(.6,fract(vUv.y*.35-uTime*.9-uRun))*(1.-smoothstep(.03,.07,x));float grid=smoothstep(.97,1.,fract(vUv.y*.5-uRun*1.3))*.22;
       float fade=smoothstep(1.5,7.,vD)*(1.-smoothstep(70.,150.,vD));vec2 cv=vUv*vec2(40.,3.);vec2 cell=floor(cv);vec2 cf=fract(cv)-.5;float dotm=smoothstep(.12,.0,length(cf*vec2(1.,2.2)));float gl=step(.9,hh(cell))*dotm*pow(.5+.5*sin(uTime*3.+hh(cell+3.)*40.),6.)*(1.-smoothstep(.75,.9,x))*smoothstep(4.,12.,vD);
       float sheen=smoothstep(.5,0.,abs(fract(vUv.y*.04-uTime*.05)-.5)*2.)*.12;
-      float a=(.07+edge*(.95+uSpd*.6)+dash*.6+grid*.75+gl*.7+sheen)*fade;gl_FragColor=vec4(vC*(.95+edge*1.3+dash*1.5)+vec3(gl*1.1),a);}`});
+      float a=(.16+edge*1.15+dash*.42+grid*.6+gl*.5+sheen)*fade;gl_FragColor=vec4(vC*(.95+edge*1.3+dash*1.5)+vec3(gl*1.1),a);}`});
   scene.add(new THREE.Mesh(g,roadMat));
 }
 
@@ -631,7 +631,7 @@ const roadStars=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blen
     gl_PointSize=uS*(1.2+fract(aPh*3.7)*2.6)*(.7+tw*.7)*clamp(30./d,.8,4.);gl_Position=projectionMatrix*mv;}`,
   fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);float a=smoothstep(.5,0.,r);a=a*a+smoothstep(.05,0.,abs(d.x))*smoothstep(.5,.15,r)*.45+smoothstep(.05,0.,abs(d.y))*smoothstep(.5,.15,r)*.45;gl_FragColor=vec4(vC*1.25,a*vA);}`});
 {
-  const n=mobile?5000:12000,pos=new Float32Array(n*3),col=new Float32Array(n*3),ph=new Float32Array(n),pal=[0xffffff,0xffffff,0xe6ecff,0xfff1e0,0xbfeede,0xcfd8ff,0xdcd2ff,0xf3d6e6,0xf6dcc8,0xf4e6c4].map(c=>new THREE.Color(c));
+  const n=mobile?2600:6000,pos=new Float32Array(n*3),col=new Float32Array(n*3),ph=new Float32Array(n),pal=[0xffffff,0xffffff,0xe6ecff,0xfff1e0,0xbfeede,0xcfd8ff,0xdcd2ff,0xf3d6e6,0xf6dcc8,0xf4e6c4].map(c=>new THREE.Color(c));
   for(let i=0;i<n;i++){const p=curve.getPointAt(Math.random());const r=2.6+Math.pow(Math.random(),.7)*26,a=Math.random()*Math.PI*2;
     pos.set([p.x+Math.cos(a)*r,p.y+Math.sin(a)*r*.75,p.z+(Math.random()-.5)*12],i*3);const k=pal[Math.random()<.9?(Math.random()*4|0):4+(Math.random()*6|0)],b=.55+Math.random()*.45;col.set([k.r*b,k.g*b,k.b*b],i*3);ph[i]=Math.random();}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('aCol',new THREE.BufferAttribute(col,3));g.setAttribute('aPh',new THREE.BufferAttribute(ph,1));
@@ -641,7 +641,7 @@ const roadStars=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blen
 /* ---------- deep space: stars all round + spiral galaxies far away (follow the camera, never get closer) ---------- */
 const sky=new THREE.Group();scene.add(sky);const gals=[];
 {
-  const n=mobile?2600:6000,pos=new Float32Array(n*3),col=new Float32Array(n*3),pal=[0xffffff,0xdfe8ff,0xffe9d6,0xcdeee2,0xdad6ff,0xf0dbe8].map(c=>new THREE.Color(c));
+  const n=mobile?1500:3400,pos=new Float32Array(n*3),col=new Float32Array(n*3),pal=[0xffffff,0xdfe8ff,0xffe9d6,0xcdeee2,0xdad6ff,0xf0dbe8].map(c=>new THREE.Color(c));
   for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=150+Math.random()*80,q=Math.sqrt(1-u*u);
     pos.set([Math.cos(a)*q*r,u*r,Math.sin(a)*q*r],i*3);const k=pal[Math.random()<.8?(Math.random()*3|0):3+(Math.random()*3|0)],b=.35+Math.random()*.65;col.set([k.r*b,k.g*b,k.b*b],i*3);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
@@ -664,7 +664,7 @@ const twMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending
   vertexShader:`attribute vec3 aCol;attribute float aPh;varying vec3 vC;varying float vA;uniform float uT,uS;void main(){float tw=.55+.45*sin(uT*(.6+fract(aPh*7.3)*2.4)+aPh*6.28);vC=aCol;vA=tw;gl_PointSize=uS*(.6+tw*.8)*(.7+fract(aPh*3.1));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);float a=smoothstep(.5,.0,r);a+=smoothstep(.06,0.,abs(d.x))*smoothstep(.5,.1,r)*.5+smoothstep(.06,0.,abs(d.y))*smoothstep(.5,.1,r)*.5;gl_FragColor=vec4(vC*vA*1.4,a*vA);}`});
 {
-  const n=mobile?700:1600,pos=new Float32Array(n*3),col=new Float32Array(n*3),ph=new Float32Array(n),pal=[0xffffff,0xffffff,0xdfe8ff,0xffffff,0xfff1e0,0xe6ecff,0xffffff].map(c=>new THREE.Color(c));
+  const n=mobile?320:700,pos=new Float32Array(n*3),col=new Float32Array(n*3),ph=new Float32Array(n),pal=[0xffffff,0xffffff,0xdfe8ff,0xffffff,0xfff1e0,0xe6ecff,0xffffff].map(c=>new THREE.Color(c));
   for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=120+Math.random()*90,q=Math.sqrt(1-u*u);pos.set([Math.cos(a)*q*r,u*r,Math.sin(a)*q*r],i*3);const k=pal[Math.random()*pal.length|0];col.set([k.r,k.g,k.b],i*3);ph[i]=Math.random();}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('aCol',new THREE.BufferAttribute(col,3));g.setAttribute('aPh',new THREE.BufferAttribute(ph,1));
   const tw=new THREE.Points(g,twMat);tw.frustumCulled=false;sky.add(tw);
@@ -683,7 +683,7 @@ function lifeTick(dt,T){
   for(const m of meteors){const u=m.userData;if(u.life>0){u.life-=dt*.9;m.position.addScaledVector(u.dir,dt*90);m.material.opacity=Math.sin(Math.max(0,u.life)*Math.PI)*.95;if(u.life<=0)m.material.opacity=0;}
     else if((u.next-=dt)<=0){fireMeteor(m);u.next=2+Math.random()*5;}}
   const sp=Math.min(1,Math.abs(target-cur)*120);warpV+=(sp-warpV)*Math.min(1,dt*4);
-  film.uniforms.uAmt.value=warpV;film.uniforms.uT.value=T;camera.fov=BASEFOV+warpV*15;camera.updateProjectionMatrix();
+  film.uniforms.uAmt.value=warpV;film.uniforms.uT.value=T;camera.fov=BASEFOV+warpV*11;camera.updateProjectionMatrix();
 }
 
 /* ---------- materials ---------- */
@@ -973,7 +973,7 @@ function camMap(url,{hfov,aspect,pitch=0,cols=150,rows=96,depth}){const tx=Math.
 // 1. Riyadh from above: the ground below the horizon, the far skyline and the sky
 const AE={hfov:70,aspect:5824/3264,pitch:-12,H:320};
 const aerialG=new THREE.Group();cityScene.add(aerialG);
-const aerialM=camMap('img/riyadh/aerial.jpg',{hfov:AE.hfov,aspect:AE.aspect,pitch:AE.pitch,cols:mobile?100:170,rows:mobile?60:100,depth:(u,v,d)=>{
+const aerialM=camMap('img/riyadh/aerial.jpg',{hfov:AE.hfov,aspect:AE.aspect,pitch:AE.pitch,cols:mobile?100:170,rows:mobile?60:100,depth:AE.depth=(u,v,d)=>{
   // the city stands as a wall of towers about 900 m out, the ground reaches it from below, the sky sits far behind
   const ground=d.y<-.004?AE.H/(-d.y):1e9;let r=Math.min(ground,900);r=mixf(r,5200,ss(.27,.19,v));return Math.max(240,r);}});
 aerialG.add(aerialM);
@@ -1000,6 +1000,46 @@ const OWS=.3;offW.scale.setScalar(OWS);offW.visible=false;officeG.add(offW);
 officeG.add(new THREE.AmbientLight(0xffffff,.6));{const l=new THREE.PointLight(C.teal,9,20,2);l.position.copy(offW.position).add(new THREE.Vector3(0,1.5,3));officeG.add(l);}
 // camera moves, in each stage's own space: [u, position, look target, field of view]
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z),lookA=rot(V3(0,0,-1),AE.pitch).multiplyScalar(1500);
+
+/* ---------- the city is alive: traffic on the real roads of the photo, twinkling windows, tower beacons, a plane ---------- */
+const lifeMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false,uniforms:{uS:{value:Math.min(devicePixelRatio,1.5)}},
+  vertexShader:`attribute vec3 aCol;attribute float aSz,aA;varying vec3 vC;varying float vA;uniform float uS;void main(){vC=aCol;vA=aA;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=uS*aSz;gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,r);a=a*a*.85+smoothstep(.16,0.,r)*.6;gl_FragColor=vec4(vC*1.6,a*vA);}`});
+function lifePts(n,parent){const g=new THREE.BufferGeometry(),P=new Float32Array(n*3),C3=new Float32Array(n*3),S=new Float32Array(n),A=new Float32Array(n);
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aCol',new THREE.BufferAttribute(C3,3));g.setAttribute('aSz',new THREE.BufferAttribute(S,1));g.setAttribute('aA',new THREE.BufferAttribute(A,1));
+  const pts=new THREE.Points(g,lifeMat);pts.frustumCulled=false;pts.renderOrder=5;parent.add(pts);return{g,P,C3,S,A,n,
+    set(i,v,c,sz,a){P[i*3]=v.x;P[i*3+1]=v.y;P[i*3+2]=v.z;C3[i*3]=c.r;C3[i*3+1]=c.g;C3[i*3+2]=c.b;S[i]=sz;A[i]=a;},
+    done(){for(const k of['position','aCol','aSz','aA'])g.attributes[k].needsUpdate=true;}};}
+const HEAD=new THREE.Color(0xfff1d8),TAIL=new THREE.Color(0xff3020),AMB=new THREE.Color(0xffb060),BEAC=new THREE.Color(0xff2a1a),WIN=new THREE.Color(0xfff4dc);
+const _lp=new THREE.Vector3();
+function aeAt(u,v,out){const tx=Math.tan(AE.hfov*D2R/2),ty=tx/AE.aspect;const d=rot(out.set((u*2-1)*tx,(1-v*2)*ty,-1).normalize(),AE.pitch);return d.multiplyScalar(AE.depth(u,v,d)*.97);}
+// roads traced on the aerial photo, in image coordinates; lanes run both ways
+const ROADS=[[[.575,1],[.572,.86],[.566,.74],[.561,.62],[.556,.5],[.552,.38]],[[.075,.99],[.14,.87],[.215,.735]],[[.605,.228],[.64,.256],[.689,.278]],
+  [[.77,.825],[.88,.815],[1.02,.81]],[[.568,.86],[.6,.835],[.645,.82]]].map(pts=>{let L=0;const c=[0];for(let i=1;i<pts.length;i++){L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);c.push(L);}return{pts,c,L};});
+function roadAt(R,f,lane){f=Math.min(1,Math.max(0,f))*R.L;let i=1;while(i<R.c.length-1&&R.c[i]<f)i++;const a=R.pts[i-1],b=R.pts[i],t=(f-R.c[i-1])/(R.c[i]-R.c[i-1]||1);
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[a[0]+dx*t-dy/l*lane,a[1]+dy*t+dx/l*lane];}
+const TRL=4,aeCars=[];ROADS.forEach((R,ri)=>{const n=Math.round(R.L*(mobile?55:95));for(let k=0;k<n;k++){const dir=Math.random()<.5?1:-1;
+  aeCars.push({R,f:Math.random(),dir,lane:dir*(.0035+Math.random()*.0025),v:(.035+Math.random()*.05)/R.L});}});
+const TWK=[553,523,549,473,621,244,481,663,25,318,548,464,145,943,163,913,603,592,143,945,663,437,551,488,165,922,12,256,142,951,556,449,335,235,551,491,932,425,589,589,158,913,153,928,549,485,588,592,296,470,306,271,932,419,631,250,301,470,723,458,308,464,548,485,463,232,553,517,306,467,613,235,373,279,723,437,551,514,18,375,721,580,296,467,691,895,606,592,649,265,896,407,295,470,663,434,310,467,723,431,566,526,553,526,651,265,691,963,481,669,166,919,553,511,909,529,10,256,618,241,598,592,549,479,556,446,143,948,23,318,991,232,636,422,554,446,438,467,563,526,723,428,175,812,300,464,934,425,376,282,721,586,483,669,308,271,371,279,611,235,163,907,653,265,613,238,453,467,308,470,684,526,616,241,658,271,355,229,338,235,549,476,353,229,180,803,145,728,440,464,375,282,573,571,318,268,145,725,666,274,155,925,564,529,340,232,684,309,931,419,3,288,611,232,145,948,956,535,336,232,548,473,325,279,723,419,621,241,549,511,579,491,178,806,643,250,22,321,298,470,551,494,706,384,328,279,799,288,155,928,611,238,648,262,723,461,589,592,25,996,551,511,326,279,624,247,160,916,683,309,225,618,181,800,160,910,586,592,153,931,305,470,661,271,168,919,564,526,619,244,646,262,798,291,255,256,306,470,163,922,639,256,549,494,644,259,301,464,341,232,633,250,163,910,7,256,157,922,418,571,551,497,799,291,8,256,305,467,311,467,609,592,581,586,638,256,295,467,20,375,586,589,553,520,52,291,551,523,723,425,428,571,343,232,554,529,641,259,984,583,636,410,165,919,608,592,13,996,623,244,300,467,723,446,143,951,608,232,158,916,609,232,614,238,548,470,801,291,634,253,20,318,609,235,549,491,549,497,376,279,548,479,145,945,626,247,27,318,346,232,378,279,356,229,723,440,420,571,626,244,689,895,683,285,643,259,601,592,571,553,147,940,641,250,584,592,658,268,336,235,561,491,301,467,162,916,553,514,476,574,796,291,306,464,160,913,624,244,147,722,225,615,145,722,614,229,376,277,162,913,300,470,654,268,551,526,463,235,308,467,162,910,147,945,338,232,581,589,604,592,691,898,684,529,157,919,584,589,636,256,143,725,554,455,176,809,546,473,308,268,43,318,618,238,644,250,305,464,798,288,303,464,551,517,440,467,373,282,157,925,551,520,801,288,75,752,142,948,796,288,656,268,303,467,683,532,591,592,162,907,553,529,608,235,125,247,465,235,723,422,723,452,23,321,375,277,554,526,982,511,554,443,564,508,581,491,158,919,604,589,546,458,723,443,613,229,554,449,145,720,629,247,723,434,683,535,636,413,375,279,931,416,591,589,548,476,298,467,628,247,303,470,147,943,723,455,378,277,5,288,663,431,931,422,465,232,759,303,932,422,5,256,330,279,949,431,293,470,611,592,596,592,22,318,616,238,556,443,143,722,549,488,345,232,619,241,629,250,659,271,571,556,549,482,633,253,723,449,13,360];const aeTw=[];for(let i=0;i<TWK.length;i+=2)aeTw.push({u:TWK[i]/999,v:TWK[i+1]/999,ph:Math.random()*6.28,f:.6+Math.random()*2.5});
+const aeBeacons=[[.42,.155],[.528,.18],[.21,.168],[.506,.3],[.83,.38],[.124,.29]];
+const aeP=lifePts(aeCars.length*TRL+aeTw.length+aeBeacons.length+3,aerialG);
+// street level: cars crossing in front of the Kingdom Centre, a beacon on the arch
+const stCars=[...Array(mobile?10:16)].map((_,i)=>{const dir=i%2?1:-1;return{x:(Math.random()*2-1)*70,dir,z:dir>0?-58:-61.5,v:9+Math.random()*9,gap:Math.random()<.5};});
+const stP=lifePts(stCars.length*2*(TRL+1)+2,streetG);
+function cityLife(si,dt,T){
+  if(si===0){let k=0;for(const c of aeCars){c.f+=c.v*c.dir*dt;if(c.f>1)c.f-=1;if(c.f<0)c.f+=1;
+      const col=c.dir>0?HEAD:TAIL;for(let j=0;j<TRL;j++){const[u,v]=roadAt(c.R,c.f-c.dir*j*.006/c.R.L,c.lane);aeAt(u,v,_lp);aeP.set(k++,_lp,col,(1.6+v*3.2)*(1-j*.2),(1-j/TRL)*.95);}}
+    for(const w of aeTw){aeAt(w.u,w.v,_lp);const tw=.5+.5*Math.sin(T*w.f+w.ph);aeP.set(k++,_lp,WIN,1.2+w.v*2.2,Math.pow(tw,3)*.85);}
+    aeBeacons.forEach(([u,v],i)=>{aeAt(u,v,_lp);const on=((T*.8+i*.37)%1.2)<.18;aeP.set(k++,_lp,BEAC,on?5:2.6,on?1:.12);});
+    // a plane crossing the sky, slow and blinking
+    {const q=(T*.018)%1;aeAt(-.2+q*1.4,.13-q*.05,_lp);const bl=(T%1)<.12;aeP.set(k++,_lp,WIN,bl?3.6:1.6,bl?1:.5);aeAt(-.2+q*1.4-.004,.131-q*.05,_lp);aeP.set(k++,_lp,BEAC,1.6,(T%1.4)<.2?.9:.25);aeP.set(k++,_lp,WIN,0,0);}
+    aeP.done();}
+  if(si===1){let k=0;for(const c of stCars){c.x+=c.v*c.dir*dt;if(c.x>75)c.x=-75;if(c.x<-75)c.x=75;
+      for(const side of[-.75,.75]){const head=_lp.set(c.x+c.dir*1.9,-1.35,c.z+side*.35);stP.set(k++,head,c.dir>0?HEAD:TAIL,(c.dir>0?14:9)*(30/Math.max(8,camera.position.distanceTo(head.clone().add(streetG.position)))),.95);
+        for(let j=1;j<=TRL;j++){_lp.set(c.x-c.dir*j*1.1,-1.35,c.z+side*.35);stP.set(k++,_lp,c.dir>0?AMB:TAIL,6*(1-j/(TRL+1)),(1-j/(TRL+1))*.5);}}}
+    {const tx=Math.tan(KS.hfov*D2R/2),ty=tx/KS.aspect;const d=rot(_lp.set(0,(1-.135*2)*ty,-1).normalize(),KS.pitch).multiplyScalar(185);const on=(T%1.5)<.22;stP.set(k++,d,BEAC,on?7:3,on?1:.15);stP.set(k++,d,BEAC,0,0);}
+    stP.done();}
+}
 const STG=[
   {g:aerialG,m:aerialM,a:0,b:.48,fov:34,keys:[[0,V3(0,60,90),lookA.clone().add(V3(0,-30,0))],[.5,V3(0,30,-80),lookA.clone().add(V3(40,-90,0))],[1,V3(40,-60,-380),lookA.clone().add(V3(110,-200,0))]]},
   {g:streetG,m:streetM,a:.5,b:.76,fov:mobile?50:25,keys:[[0,V3(0,1.6,8),V3(0,40,-190)],[.6,V3(0,2.2,-22),V3(0,95,-190)],[1,V3(0,3,-40),V3(0,150,-185)]]},
@@ -1015,7 +1055,7 @@ function cityFrame(rr,dt,T){const u=Math.min(1,Math.max(0,(rr-rCut)/Math.max(.00
   if(ccap2)ccap2.style.opacity=now?ss(.56,.6,u)*(1-ss(.7,.74,u)):0;
   if(!now)return;
   let si=0;STG.forEach((s,i)=>{if(u>=s.a)si=i;});const st=STG[si],s=Math.min(1,Math.max(0,(u-st.a)/(st.b-st.a)));
-  STG.forEach((x,i)=>x.g.visible=i===si);stageCam(st,s,camera);camera.fov=st.fov;camera.updateProjectionMatrix();
+  STG.forEach((x,i)=>x.g.visible=i===si);stageCam(st,s,camera);cityLife(si,dt,T);camera.fov=st.fov;camera.updateProjectionMatrix();
   // a quick dark whip between stages hides each cut, with motion blur
   const dip=Math.max(si>0?1-ss(st.a,st.a+.025,u):0,si<STG.length-1?ss(st.b-.025,st.b,u)*(STG[si+1].a>st.b?1:1):0,si<STG.length-1&&u>st.b?1:0);
   film.uniforms.uDip.value=dip;film.uniforms.uAmt.value=Math.max(film.uniforms.uAmt.value,dip*1.3);
@@ -1046,8 +1086,8 @@ function tick(){
   const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;_dt=dt;
   cur+=(target-cur)*(1-Math.pow(.012,dt));const t=Math.min(Math.max(filmT(Math.min(Math.max(cur,0),1)),0),.995);
   pt.x+=(ptr.x-pt.x)*.05;pt.y+=(ptr.y-pt.y)*.05;
-  const{p,side}=frame(t);tmp.copy(p).addScaledVector(side,pt.x*.9).addScaledVector(UP,-pt.y*.6-.22*(t>.035?1:t/.035)-warpV*.32);
-  look.copy(curve.getPointAt(Math.min(t+.018+warpV*.012,1))).addScaledVector(UP,.15-warpV*.25);
+  const{p,side}=frame(t);tmp.copy(p).addScaledVector(side,pt.x*.9).addScaledVector(UP,-pt.y*.6-warpV*.12);
+  look.copy(curve.getPointAt(Math.min(t+.018+warpV*.012,1))).addScaledVector(UP,.15-warpV*.08);
   // smooth both the camera and where it looks, so curves turn like a camera on a crane, not a snap
   if(!lookInit){camSm.copy(tmp);lookSm.copy(look);lookInit=true;}
   camSm.lerp(tmp,1-Math.exp(-dt*9));lookSm.lerp(look,1-Math.exp(-dt*4.5));camera.position.copy(camSm);camera.lookAt(lookSm);
