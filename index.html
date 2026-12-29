@@ -992,16 +992,16 @@ function art(url,h=2.4,op=1){const mat=new THREE.MeshBasicMaterial({transparent:
 const heroArt=art('img/pf/splash-now.jpg',14,.95);heroArt.position.set(0,4.4,-16);scene.add(heroArt);
 
 mk('story',g=>fx(g,[...WK.id,...WK.booth,...WK.social,...WK.food,...WK.jewel.slice(0,4)],'vortex'));
-mk('face',g=>{g.add(put(art('img/pf/face.jpg',3.3),0,0,-.3));g.userData.face=true;g.userData.k=mobile?1.5:1.6;});
+mk('face',g=>fx(g,[...WK.booth,...WK.id,...WK.food],'fan',{w:1.05}));
 mk('stairs',g=>fx(g,[WK.id[4],WK.social[2],WK.booth[2],WK.jewel[4],WK.food[0]],'trails'));
-mk('brain',g=>{g.add(put(art('img/pf/brain.jpg',2.9),0,.15,-.4));fx(g,[...WK.jewel,...WK.social,...WK.food],'fields',{w:.8});});
+mk('brain',g=>fx(g,[...WK.jewel,...WK.social,...WK.food],'fields',{w:.8}));
 mk('identity',g=>fx(g,[...WK.id,...WK.mock,...WK.social],'helix'));
 mk('growth',g=>fx(g,[...WK.social,...WK.food,...WK.mock],'marquee'));
 mk('experience',g=>fx(g,[...WK.booth,...WK.id,...WK.booth],'carousel'));
 mk('visual',g=>fx(g,[...WK.food,...WK.jewel],'roll'));
 mk('domination',g=>fx(g,[...WK.mock,...WK.id,...WK.social,...WK.booth,...WK.jewel],'distort',{w:.9}));
-mk('pillars',g=>{g.add(put(art('img/pf/splash2.jpg',3.4,.8),0,.1,-.8));fx(g,[WK.food[2],WK.social[5],WK.id[0],WK.booth[1],WK.jewel[3],WK.mock[2]],'fan',{w:1.1});});
-mk('lion',g=>{g.add(put(art('img/pf/lion.jpg',3.4),0,0,-.3));g.userData.face=true;g.userData.k=mobile?1.5:1.6;});
+mk('pillars',g=>{fx(g,[WK.food[2],WK.social[5],WK.id[0],WK.booth[1],WK.jewel[3],WK.mock[2]],'fan',{w:1.1});});
+mk('lion',g=>fx(g,[...WK.mock,...WK.social,...WK.jewel],'marquee'));
 mk('orbit',g=>fx(g,[...WK.food,...WK.mock,...WK.booth,...WK.social,...WK.id],'ring07'));
 mk('finale',g=>{});
 
