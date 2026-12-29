@@ -198,6 +198,10 @@ ul.xs li:before{content:"×";flex:0 0 18px;height:18px;border-radius:50%;border:
 #looks{position:fixed;left:var(--pad);bottom:18px;z-index:16;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(14,14,16,.7);backdrop-filter:blur(10px);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 #looks button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 12px;cursor:pointer}#looks{transition:opacity .4s}#looks.off{opacity:0;pointer-events:none}
 #looks button.on{background:var(--teal);border-color:var(--teal);color:#08130f}
+#lifebox{position:fixed;left:var(--pad);bottom:64px;z-index:16;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(14,14,16,.7);backdrop-filter:blur(10px);font-size:11px;font-weight:700;color:#fff}
+#lifebox button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 12px;cursor:pointer}
+#lifebox button.on{background:var(--teal);border-color:var(--teal);color:#08130f}
+@media(max-width:760px){#lifebox{bottom:60px;left:8px;right:8px;flex-wrap:wrap;border-radius:18px}}
 .kpis div{padding:0 16px;border-left:1px solid rgba(60,192,143,.5)}.kpis div:first-child{padding-left:0;border:0}
 .kpis strong{display:block;color:var(--teal);font-weight:800;font-size:clamp(20px,2vw,30px);line-height:1.1;white-space:nowrap}
 .kpis span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:6px;color:#e2e1e5}
@@ -587,13 +591,14 @@ const frame=t=>{const p=curve.getPointAt(t),tg=curve.getTangentAt(t),side=new TH
     pos.push(a.x,a.y,a.z,c.x,c.y,c.z);uv.push(0,u*LEN,1,u*LEN);const k=cAt(u);col.push(k.r,k.g,k.b,k.r,k.g,k.b);
     if(i<N){const j=i*2;idx.push(j,j+1,j+2,j+1,j+3,j+2);}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);
-  var roadMat=new THREE.ShaderMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uTime:{value:0},uRun:{value:0},uSpd:{value:0},uTint:{value:new THREE.Color(C.teal)},uMix:{value:.55}},
-    vertexShader:`uniform vec3 uTint;uniform float uMix;varying vec2 vUv;varying vec3 vC;varying float vD;void main(){vUv=uv;vC=mix(color,uTint,uMix);vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
-    fragmentShader:`uniform float uTime,uRun,uSpd;varying vec2 vUv;varying vec3 vC;varying float vD;float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){float x=abs(vUv.x-.5)*2.;float edge=smoothstep(.82,.98,x)*(1.-smoothstep(.98,1.,x));
+  var roadMat=new THREE.ShaderMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uTime:{value:0},uRun:{value:0},uSpd:{value:0},uCam:{value:0},uF:{value:46},uBuild:{value:1},uUnder:{value:1},uTint:{value:new THREE.Color(C.teal)},uMix:{value:.55}},
+    vertexShader:`uniform vec3 uTint;uniform float uMix,uCam,uF,uBuild;varying vec2 vUv;varying vec3 vC;varying float vD,vAh,vK;void main(){vUv=uv;vC=mix(color,uTint,uMix);float ah=uv.y-uCam;vAh=ah;float k=1.-smoothstep(uF-9.,uF,ah)*uBuild;vK=k;vec3 P=position;P.y-=(1.-k)*(1.-k)*3.2;P.y+=sin(uv.y*1.7+uv.x*3.)*(1.-k)*.6*uBuild;vec4 mv=modelViewMatrix*vec4(P,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform float uTime,uRun,uSpd,uF,uBuild,uUnder;varying vec2 vUv;varying vec3 vC;varying float vD,vAh,vK;float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){float x=abs(vUv.x-.5)*2.;float edge=smoothstep(.82,.98,x)*(1.-smoothstep(.98,1.,x));
       float dash=step(.6,fract(vUv.y*.35-uTime*.9-uRun))*(1.-smoothstep(.03,.07,x));float grid=smoothstep(.97,1.,fract(vUv.y*.5-uRun*1.3))*.22;
       float fade=smoothstep(1.5,7.,vD)*(1.-smoothstep(70.,150.,vD));vec2 cv=vUv*vec2(40.,3.);vec2 cell=floor(cv);vec2 cf=fract(cv)-.5;float dotm=smoothstep(.12,.0,length(cf*vec2(1.,2.2)));float gl=step(.9,hh(cell))*dotm*pow(.5+.5*sin(uTime*3.+hh(cell+3.)*40.),6.)*(1.-smoothstep(.75,.9,x))*smoothstep(4.,12.,vD);
       float sheen=smoothstep(.5,0.,abs(fract(vUv.y*.04-uTime*.05)-.5)*2.)*.12;
-      float a=(.16+edge*1.15+dash*.42+grid*.6+gl*.5+sheen)*fade;gl_FragColor=vec4(vC*(.95+edge*1.3+dash*1.5)+vec3(gl*1.1),a);}`});
+      float under=exp(-pow((vAh-3.)/5.,2.))*1.4+(vAh<3.?exp((vAh-3.)/9.)*.55:0.);float run=pow(fract(vUv.y*.5),8.)*smoothstep(.86,.96,x)*(.4+.6*pow(.5+.5*sin(vUv.y*.4-uTime*7.),4.));under=(under*edge*1.6+run*1.8*(.3+under))*uUnder;
+      float front=exp(-pow((vAh-uF+5.)/1.6,2.))*uBuild;float a=((.16+edge*1.15+dash*.42+grid*.6+gl*.5+sheen)*smoothstep(.05,.5,vK)+under+front*(.6+edge*1.5))*fade;gl_FragColor=vec4(vC*(.95+edge*1.3+dash*1.5+under*1.4)+vec3(gl*1.1+front*.9+under*.35),a);}`});
   scene.add(new THREE.Mesh(g,roadMat));
 }
 
@@ -609,7 +614,7 @@ function trailTick(dt,boost,tint,ct){const hero=Math.min(1,Math.max(0,(ct-.012)/
   trails.data.forEach((d,i)=>{d.u=(d.u+d.v*dt*(1+Math.min(boost,1)*4))%1;_tc.copy(tint).lerp(_wh,d.c*.6);
     // the streak follows the road in short steps, so it bends with the curve instead of cutting across it
     for(let k=0;k<TSEG;k++){const ua=Math.max(0,d.u-len*k/TSEG),ub=Math.max(0,d.u-len*(k+1)/TSEG),a=ROADPTS[Math.round(ua*2400)],b=ROADPTS[Math.round(ub*2400)];
-      const ahead=d.u-ct,vis=hero*Math.min(1,Math.max(0,(ahead-.006)/.02))*(ahead<0?0:1),o=(i*TSEG+k)*6,fa=1.6*(1-k/TSEG)*vis,fb=1.6*(1-(k+1)/TSEG)*vis;
+      const ahead=d.u-ct,vis=hero*Math.min(1,Math.max(0,(ahead-.006)/.02))*(ahead<0?0:1)*(LIFE.build?1-Math.min(1,Math.max(0,(ahead*LEN-(roadMat.uniforms.uF.value-14))/8)):1),o=(i*TSEG+k)*6,fa=1.6*(1-k/TSEG)*vis,fb=1.6*(1-(k+1)/TSEG)*vis;
       P[o]=a.p.x+a.side.x*d.lane;P[o+1]=a.p.y+a.side.y*d.lane+d.h;P[o+2]=a.p.z+a.side.z*d.lane;
       P[o+3]=b.p.x+b.side.x*d.lane;P[o+4]=b.p.y+b.side.y*d.lane+d.h;P[o+5]=b.p.z+b.side.z*d.lane;
       Cc[o]=_tc.r*fa;Cc[o+1]=_tc.g*fa;Cc[o+2]=_tc.b*fa;Cc[o+3]=_tc.r*fb;Cc[o+4]=_tc.g*fb;Cc[o+5]=_tc.b*fb;}});
@@ -685,6 +690,50 @@ function lifeTick(dt,T){
   const sp=Math.min(1,Math.abs(target-cur)*120);warpV+=(sp-warpV)*Math.min(1,dt*4);
   film.uniforms.uAmt.value=warpV;film.uniforms.uT.value=T;camera.fov=BASEFOV+warpV*11;camera.updateProjectionMatrix();
 }
+
+
+/* ---------- road life: light posts beside the road, signs with the company's numbers, switches to compare ---------- */
+var LIFE={build:1,under:1,posts:1,signs:1};
+const RW=1.15,RDROP=1.05,PSTEP=3.2,PN=mobile?40:64;
+const postStops=[C.teal,C.blue,C.vio,C.mag,C.org,C.gold,C.teal].map(c=>new THREE.Color(c));
+const pcAt=u=>{const f=u*(postStops.length-1),i=Math.min(Math.floor(f),postStops.length-2);return postStops[i].clone().lerp(postStops[i+1],f-i)};
+const poleM=new THREE.InstancedMesh(new THREE.CylinderGeometry(.022,.03,1.9,6).translate(0,.95,0),new THREE.MeshBasicMaterial({color:0x2a2d36}),PN*2);
+const headM=new THREE.InstancedMesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),PN*2);
+const haloM=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:dot,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),PN*2);
+const poolM=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:dot,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),PN*2);
+[poleM,headM,haloM,poolM].forEach(m=>{m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);});
+const _pm=new THREE.Matrix4(),_pq=new THREE.Quaternion(),_ps=new THREE.Vector3(),_pp=new THREE.Vector3(),_pc=new THREE.Color();
+function postsTick(t,T){const on=LIFE.posts&&t<(typeof rCut=='number'?filmT(Math.min(1,rCut)):1)-.004;[poleM,headM,haloM,poolM].forEach(m=>m.visible=on);if(!on)return;
+  const cam=t*LEN,first=Math.floor((cam-6)/PSTEP);let n=0;
+  for(let k=0;k<PN;k++){const sAt=(first+k)*PSTEP,u=sAt/LEN;if(u<.02||u>.995)continue;const ah=sAt-cam;
+    const grow=Math.min(1,Math.max(0,(LIFE.build?roadMat.uniforms.uF.value-8-ah:80-ah)/10));if(grow<=0)continue;
+    const{p,side}=frame(u);const col=pcAt(u);
+    for(const sd of[-1,1]){_pp.copy(p).addScaledVector(UP,-RDROP).addScaledVector(side,sd*(RW+.55));
+      _pq.identity();_ps.set(1,grow,1);_pm.compose(_pp,_pq,_ps);poleM.setMatrixAt(n,_pm);
+      const hp=_pp.clone().addScaledVector(UP,1.9*grow).addScaledVector(side,-sd*.18);
+      _ps.setScalar(grow);_pm.compose(hp,_pq,_ps);headM.setMatrixAt(n,_pm);
+      const pulse=.75+.25*Math.sin(T*3+sAt*.6);_pc.copy(col).multiplyScalar(1.6*pulse);headM.setColorAt(n,_pc);
+      _pq.copy(camera.quaternion);_ps.setScalar(.9*grow*pulse);_pm.compose(hp,_pq,_ps);haloM.setMatrixAt(n,_pm);_pc.copy(col).multiplyScalar(.9);haloM.setColorAt(n,_pc);
+      _pq.identity();_ps.set(1.9*grow,1,1.9*grow);_pm.compose(_pp.clone().addScaledVector(UP,.02).addScaledVector(side,-sd*.35),_pq,_ps);poolM.setMatrixAt(n,_pm);poolM.setColorAt(n,col);
+      n++;}}
+  [poleM,headM,haloM,poolM].forEach(m=>{m.count=n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;});}
+// signs: the company's own figures from the profile, standing beside the road
+function signTex(big,small,col){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
+  x.fillStyle='rgba(8,14,13,.88)';x.strokeStyle=col;x.lineWidth=6;x.beginPath();x.roundRect(6,6,500,244,26);x.fill();x.stroke();
+  x.fillStyle=col;x.font='900 112px "Archivo Black",Archivo,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(big,256,108);
+  x.fillStyle='#fff';x.font='700 30px Archivo,Arial,sans-serif';x.fillText(small.toUpperCase(),256,200);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+var SIGNS=[['13+','Years of experience',C.teal,'stairs',1],['250+','Brands trust us',C.gold,'brain',-1],['Saudi & GCC','Market expertise',C.vio,'identity',1],['100%','Result-driven focus',C.mag,'pillars',-1]].map(([b,sm,c,at,sd])=>{
+  const g=new THREE.Group();const col='#'+new THREE.Color(c).getHexString();
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.2),new THREE.MeshBasicMaterial({map:signTex(b,sm,col),transparent:true,side:THREE.DoubleSide,toneMapped:false}));pl.position.y=2.25;g.add(pl);
+  [-.85,.85].forEach(x=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.7,6),new THREE.MeshBasicMaterial({color:0x30333c}));m.position.set(x,.85,0);g.add(m);});
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.9),new THREE.MeshBasicMaterial({map:dot,color:c,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));gl.position.set(0,2.25,-.05);g.add(gl);
+  g.visible=false;scene.add(g);return{g,at,sd,t:null};});
+function placeSigns(){if(!SIGNS)return;SIGNS.forEach(S=>{const o=objs[S.at];if(!o||o.userData.t==null)return;const t=Math.max(.03,o.userData.t-.022);S.t=t;const{p,tg,side}=frame(t);
+  S.g.position.copy(p).addScaledVector(UP,-RDROP).addScaledVector(side,S.sd*(RW+(mobile?.9:1.7)));S.g.lookAt(S.g.position.clone().addScaledVector(tg,-10));S.g.rotateY(-S.sd*.35);});}
+function signsTick(t,T){SIGNS.forEach(S=>{if(S.t==null){S.g.visible=false;return;}const ah=(S.t-t)*LEN;const vis=LIFE.signs&&ah>-4&&ah<(LIFE.build?roadMat.uniforms.uF.value-6:70);S.g.visible=vis;if(!vis)return;
+  const k=Math.min(1,Math.max(0,((LIFE.build?roadMat.uniforms.uF.value-6:70)-ah)/12));const e=1-Math.pow(1-k,3);S.g.scale.set(1,e,1);S.g.children[0].material.opacity=e;S.g.children[3].material.opacity=.35*e*(.8+.2*Math.sin(T*2));});}
+{const box=document.createElement('div');box.id='lifebox';box.dir='rtl';box.innerHTML='<span>حياة الطريق</span>'+[['build','بيتبني قدامك'],['under','نور تحتك'],['posts','أعمدة نور'],['signs','لافتات الأرقام']].map(([k,l])=>`<button data-k="${k}" class="on">${l}</button>`).join('');if(document.body)document.body.appendChild(box);
+  if(box.querySelectorAll)box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;LIFE[k]=LIFE[k]?0:1;b.classList.toggle('on',!!LIFE[k]);roadMat.uniforms.uBuild.value=LIFE.build;roadMat.uniforms.uUnder.value=LIFE.under;}));}
 
 /* ---------- materials ---------- */
 const glossy=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,metalness:.15,roughness:.22,clearcoat:1,clearcoatRoughness:.12,...o});
@@ -883,6 +932,7 @@ function layout(){
     o.position.copy(p).addScaledVector(side,off).addScaledVector(UP,mobile?(name=='finale'?1.3:2.0):(name=='pillars'?3.3:.25));o.userData.t=t;
     if(name=='finale')o.position.addScaledVector(UP,1.4);
     if(mobile)o.scale.setScalar(.72);});
+  if(typeof placeSigns=='function'&&typeof SIGNS!='undefined')placeSigns();
   const rs=document.getElementById('riyadh'),cs=document.getElementById('contact');
   if(rs&&cs&&rs.offsetTop>0){rCut=Math.max(0,(rs.offsetTop-innerHeight*.35)/maxScroll);rOffice=Math.min(1,(cs.offsetTop+cs.offsetHeight*.5-innerHeight*.5)/maxScroll);
     const tc=Math.min(.985,filmT(rCut)+.008),o=objs.finale;if(o){o.position.copy(frame(tc).p).addScaledVector(UP,.6);o.userData.t=tc;}if(typeof placeRoadClouds=='function')placeRoadClouds(tc);}
@@ -1097,7 +1147,7 @@ function tick(){
   sectionTint(t,dt);trailTick(dt,warpV,TINT,t);
   rim.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,-4).addScaledVector(UP,3);
   rim2.position.copy(curve.getPointAt(Math.min(t+.03,1))).addScaledVector(side,4).addScaledVector(UP,-1);
-  roadMat.uniforms.uTime.value=T;roadMat.uniforms.uRun.value+=warpV*dt*5.;roadMat.uniforms.uSpd.value=warpV;
+  roadMat.uniforms.uTime.value=T;roadMat.uniforms.uCam.value=t*LEN;postsTick(t,T);signsTick(t,T);roadMat.uniforms.uRun.value+=warpV*dt*5.;roadMat.uniforms.uSpd.value=warpV;
   // hero logo
   const h=Math.min(t/.035,1);heroArt.position.y=logo.position.y-.2*LS;heroArt.position.x=logo.position.x;heroArt.position.z=LZ-5;heroArt.scale.setScalar(LS/.72*.85);heroArt.material.opacity=.95*(1-h);heroArt.visible=h<1;heroArt.rotation.z=Math.sin(T*.15)*.04;logo.rotation.y=(Math.sin(T*.4)*.12+pt.x*.18)*(1-h);logo.rotation.x=pt.y*.1;logo.position.y=LY+Math.sin(T*.8)*.06+(ENTRY==3?h*1.2*LS:0);logo.position.z=LZ;logo.rotation.x=pt.y*.1*(1-h);logo.visible=t<.1&&!(ENTRY==0&&h>=1);
   entryTick(h,T);
