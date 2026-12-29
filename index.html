@@ -246,6 +246,17 @@ h3.cust{font-weight:800;font-size:clamp(24px,2.4vw,34px);margin:34px 0 16px}
 .wtrack{display:flex;gap:16px;width:max-content;animation:wall 60s linear infinite}
 .wtrack img{height:clamp(150px,17vw,250px);width:auto;border-radius:18px;display:block}
 .walls:hover .wtrack{animation-play-state:paused}
+/* clients: no heavy box, glass testimonials, a monochrome logo wall that floats over the road */
+#clients .panel.wide{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:1280px;margin:0 auto;padding-left:0;padding-right:0}
+#clients .panel.wide::before,#clients .panel.wide::after{display:none}
+#clients h2{text-shadow:0 6px 40px rgba(0,0,0,.8)}
+#clients .tst figure{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 16%,rgba(12,12,16,.55)),rgba(10,10,14,.45));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s}
+#clients .tst figure:hover{transform:translateY(-6px);border-color:var(--ac)}
+#clients h3.cust{text-shadow:0 4px 30px rgba(0,0,0,.8)}
+#clients .walls{border-radius:0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#clients .wtrack{gap:56px;animation-duration:90s}
+#clients .wtrack img{border-radius:0;height:clamp(120px,13vw,190px);opacity:.78;filter:drop-shadow(0 0 10px rgba(0,0,0,.6));transition:opacity .4s}
+#clients .walls:hover .wtrack img{opacity:1}
 @keyframes wall{to{transform:translateX(calc(-50% - 8px))}}
 /* hero */
 #top .eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#e8e7eb}
@@ -458,8 +469,8 @@ html.nogl .cycle span.on{opacity:1;transform:none}
       </div>
       <h3 class="cust">Our <span class="g">customers</span></h3>
       <div class="walls"><div class="wtrack">
-        <img src="img/pf/clients-1.jpg" alt="Client logos"><img src="img/pf/clients-2.jpg" alt="Client logos"><img src="img/pf/clients-3.jpg" alt="Client logos"><img src="img/pf/clients-4.jpg" alt="Client logos"><img src="img/pf/clients-5.jpg" alt="Client logos"><img src="img/pf/clients-6.jpg" alt="Client logos"><img src="img/pf/clients-7.jpg" alt="Client logos"><img src="img/pf/clients-8.jpg" alt="Client logos">
-        <img src="img/pf/clients-1.jpg" alt="" aria-hidden="true"><img src="img/pf/clients-2.jpg" alt="" aria-hidden="true"><img src="img/pf/clients-3.jpg" alt="" aria-hidden="true"><img src="img/pf/clients-4.jpg" alt="" aria-hidden="true">
+        <img src="img/pf/clients-w1.webp" alt="Client logos"><img src="img/pf/clients-w2.webp" alt="Client logos"><img src="img/pf/clients-w3.webp" alt="Client logos"><img src="img/pf/clients-w4.webp" alt="Client logos"><img src="img/pf/clients-w5.webp" alt="Client logos"><img src="img/pf/clients-w6.webp" alt="Client logos"><img src="img/pf/clients-w7.webp" alt="Client logos"><img src="img/pf/clients-w8.webp" alt="Client logos">
+        <img src="img/pf/clients-w1.webp" alt="" aria-hidden="true"><img src="img/pf/clients-w2.webp" alt="" aria-hidden="true"><img src="img/pf/clients-w3.webp" alt="" aria-hidden="true"><img src="img/pf/clients-w4.webp" alt="" aria-hidden="true">
       </div></div>
       <a href="#contact" class="btn ol g">View success stories <i>→</i></a>
     </div>
