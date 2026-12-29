@@ -900,7 +900,7 @@ const portal=new THREE.Mesh(new THREE.CircleGeometry(4.2,128),portalMat);endG.ad
 const frame6=new THREE.Group();[C.teal,C.mag,C.org,C.vio,C.gold,C.blue].forEach((c,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(4.45,.1,10,90,Math.PI/3-.05),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0}));m.rotation.z=i*Math.PI/3;frame6.add(m);});endG.add(frame6);
 const frame6b=frame6.clone();frame6b.scale.setScalar(1.12);frame6b.children.forEach(m=>{m.material=m.material.clone()});endG.add(frame6b);
 endG.visible=false;
-function endTick(t,T){const o=objs.finale;if(!o||o.userData.t==null){endG.visible=false;return;}const d=t-o.userData.t+.09;const e=Math.min(1,Math.max(0,d/.07));endG.visible=e>.001;if(!endG.visible)return;
+function endTick(t,T){endG.visible=false;return;const o=objs.finale;if(!o||o.userData.t==null){endG.visible=false;return;}const d=t-o.userData.t+.09;const e=Math.min(1,Math.max(0,d/.07));endG.visible=e>.001;if(!endG.visible)return;
   const k=e*e*(3-2*e);endG.position.copy(o.position).addScaledVector(UP,-.4);endG.lookAt(camera.position);const sc=(mobile?.62:1)*(.7+.3*k);endG.scale.setScalar(sc);
   portalMat.uniforms.uT.value=T;portalMat.uniforms.uO.value=k;portal.position.z=-2.2;frame6.position.z=-2.1;frame6b.position.z=-2.3;
   frame6.rotation.z=T*.18;frame6b.rotation.z=-T*.11;frame6.children.forEach(m=>m.material.opacity=k);frame6b.children.forEach(m=>m.material.opacity=k*.45);}
